@@ -1,0 +1,43 @@
+// Anothen design tokens, matched to the prototype's neon look.
+// Color rules: cyan = actions, gold = milestones, magenta = community only.
+export const C = {
+  bg: '#010206',
+  bg2: '#050b14',
+  ink: '#eaf7f9',
+  mute: '#8eaeb7',
+  faint: '#4d6670',
+  glass: 'rgba(120,200,255,0.055)',
+  glass2: 'rgba(120,200,255,0.10)',
+  line: 'rgba(120,200,255,0.16)',
+  cyan: '#00f0ff',
+  mint: '#9ff8ff',
+  magenta: '#ff2bd6',
+  gold: '#ffd27a',
+  violet: '#8f3bff',
+  danger: '#ff6b81',
+} as const;
+
+export type StageId = 'rooted' | 'growing' | 'established' | 'sent';
+
+// Each stage world has its own light: Garden soft green, Vineyard amber,
+// Mountain cold blue, Road warm white.
+export const STAGE_LOOK: Record<StageId, { color: string; rgb: string; glow: string; world: string }> = {
+  rooted: { color: '#7dffa8', rgb: '125,255,168', glow: 'rgba(125,255,168,0.17)', world: 'Garden' },
+  growing: { color: '#ffb347', rgb: '255,179,71', glow: 'rgba(255,170,70,0.17)', world: 'Vineyard' },
+  established: { color: '#6fb8ff', rgb: '111,184,255', glow: 'rgba(90,150,255,0.18)', world: 'Mountain' },
+  sent: { color: '#fff1c9', rgb: '255,241,201', glow: 'rgba(255,236,190,0.17)', world: 'Road' },
+};
+
+export const F = {
+  display: 'Sora_700Bold',
+  displayHeavy: 'Sora_800ExtraBold',
+  displayMed: 'Sora_600SemiBold',
+  body: 'Manrope_500Medium',
+  bodyBold: 'Manrope_700Bold',
+  bodySemi: 'Manrope_600SemiBold',
+  serif: 'Literata_400Regular',
+  serifMed: 'Literata_500Medium',
+  serifItalic: 'Literata_400Regular_Italic',
+} as const;
+
+export const MAX_W = 560;

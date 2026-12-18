@@ -1,0 +1,262 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { Session } from '@supabase/supabase-js';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+
+import { LESSONS, QUIZ_DAY, STAGES, STEPS, type Lesson, type StepKey } from '@/content';
+import { supabase } from './supabase';
+import type { StageId } from './theme';
+
+export type LessonProgress = {
+  steps: Partial<Record<StepKey, true>>;
+  quiz: Record<string, boolean>; // question index -> revealed and marked
+  challenge: { level?: string; required?: boolean };
+  talk?: string;
+  completedAt?: string;
+};
+export type JournalEntry = { reflection: string; testimony: string; updatedAt: string };
+
+export type AppState = {
+  name: string;
+  email: string;
+  answers: Record<string, string>;
+  onboarded: boolean;
+  progress: Record<string, LessonProgress>;
+  journal: Record<string, JournalEntry>;
+  activeDays: string[]; // yyyy-mm-dd days with any activity (for grace streaks)
+  sound: boolean;
+};
+
+const KEY = 'anothen-v1';
+const fresh = (): AppState => ({
+  name: '', email: '', answers: {}, onboarded: false, progress: {}, journal: {}, activeDays: [], sound: true,
+});
+const emptyProgress = (): LessonProgress => ({ steps: {}, quiz: {}, challenge: {} });
+const today = () => new Date().toISOString().slice(0, 10);
+
+type Ctx = {
+  ready: boolean;
+  /** False while a signed-in account's cloud data is still loading. */
+  synced: boolean;
+  state: AppState;
+  session: Session | null;
+  update: (fn: (s: AppState) => void) => void;
+  progressOf: (id: string) => LessonProgress;
+  setStep: (lessonId: string, step: StepKey, on: boolean) => void;
+  patchProgress: (lessonId: string, fn: (p: LessonProgress) => void) => void;
+  saveJournal: (lessonId: string, entry: Partial<JournalEntry>) => void;
+  completeLesson: (lessonId: string) => void;
+  signOut: () => Promise<void>;
+  resetAll: () => Promise<void>;
+};
+
+const StoreCtx = createContext<Ctx | null>(null);
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<AppState>(fresh);
+  const [ready, setReady] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
+  const [syncedFor, setSyncedFor] = useState<string | null>(null);
+  const stateRef = useRef(state);
+  useEffect(() => { stateRef.current = state; }, [state]);
+
+  // Load local copy first so the app opens instantly, even offline.
+  useEffect(() => {
+    (async () => {
+      try {
+        const raw = await AsyncStorage.getItem(KEY);
+        if (raw) setState({ ...fresh(), ...JSON.parse(raw) });
+      } catch {}
+      setReady(true);
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (ready) AsyncStorage.setItem(KEY, JSON.stringify(state)).catch(() => {});
+  }, [state, ready]);
+
+  // Supabase session + pull cloud progress on sign-in.
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!supabase || !session) return;
+    const uid = session.user.id;
+    (async () => {
+      const [prof, prog, jour] = await Promise.all([
+        supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
+        supabase.from('lesson_progress').select('*').eq('user_id', uid),
+        supabase.from('journal_entries').select('*').eq('user_id', uid),
+      ]);
+      setState((s) => {
+        const n = { ...s, email: session.user.email ?? s.email };
+        if (prof.data) {
+          n.name = prof.data.display_name || s.name;
+          if (prof.data.answers && Object.keys(prof.data.answers).length) {
+            n.answers = prof.data.answers;
+            n.onboarded = true;
+          }
+        }
+        const progress = { ...s.progress };
+        for (const r of prog.data ?? []) {
+          progress[r.lesson_id] = {
+            steps: r.steps ?? {}, quiz: r.quiz ?? {}, challenge: r.challenge ?? {},
+            talk: r.talk ?? undefined, completedAt: r.completed_at ?? undefined,
+          };
+        }
+        const journal = { ...s.journal };
+        for (const r of jour.data ?? []) {
+          journal[r.lesson_id] = { reflection: r.reflection, testimony: r.testimony, updatedAt: r.updated_at };
+        }
+        return { ...n, progress, journal };
+      });
+      setSyncedFor(uid);
+    })();
+  }, [session]);
+
+  // Debounced write-through to Supabase.
+  const pending = useRef<{ progress: Set<string>; journal: Set<string>; profile: boolean }>({
+    progress: new Set(), journal: new Set(), profile: false,
+  });
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flush = useCallback(async () => {
+    if (!supabase || !session) return;
+    const uid = session.user.id;
+    const s = stateRef.current;
+    const p = pending.current;
+    pending.current = { progress: new Set(), journal: new Set(), profile: false };
+    const jobs: PromiseLike<unknown>[] = [];
+    if (p.profile) {
+      jobs.push(supabase.from('profiles').update({ display_name: s.name, answers: s.answers, sound_on: s.sound }).eq('id', uid));
+    }
+    if (p.progress.size) {
+      jobs.push(supabase.from('lesson_progress').upsert([...p.progress].map((id) => {
+        const r = s.progress[id] ?? emptyProgress();
+        return { user_id: uid, lesson_id: id, steps: r.steps, quiz: r.quiz, challenge: r.challenge, talk: r.talk ?? null, completed_at: r.completedAt ?? null };
+      })));
+    }
+    if (p.journal.size) {
+      jobs.push(supabase.from('journal_entries').upsert([...p.journal].map((id) => ({
+        user_id: uid, lesson_id: id, reflection: s.journal[id]?.reflection ?? '', testimony: s.journal[id]?.testimony ?? '',
+      })), { onConflict: 'user_id,lesson_id' }));
+    }
+    await Promise.all(jobs);
+  }, [session]);
+  const queue = useCallback((kind: 'progress' | 'journal' | 'profile', id?: string) => {
+    if (!supabase) return;
+    if (kind === 'profile') pending.current.profile = true;
+    else if (id) pending.current[kind].add(id);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(flush, 800);
+  }, [flush]);
+
+  const update = useCallback((fn: (s: AppState) => void) => {
+    setState((s) => { const n = structuredClone(s); fn(n); return n; });
+    queue('profile');
+  }, [queue]);
+
+  const touchDay = (s: AppState) => { const d = today(); if (!s.activeDays.includes(d)) s.activeDays = [...s.activeDays, d].slice(-400); };
+
+  const patchProgress = useCallback((lessonId: string, fn: (p: LessonProgress) => void) => {
+    setState((s) => {
+      const n = structuredClone(s);
+      const p = n.progress[lessonId] ?? emptyProgress();
+      fn(p);
+      n.progress[lessonId] = p;
+      touchDay(n);
+      return n;
+    });
+    queue('progress', lessonId);
+  }, [queue]);
+
+  const setStep = useCallback((lessonId: string, step: StepKey, on: boolean) => {
+    patchProgress(lessonId, (p) => { if (on) p.steps[step] = true; else delete p.steps[step]; });
+  }, [patchProgress]);
+
+  const saveJournal = useCallback((lessonId: string, entry: Partial<JournalEntry>) => {
+    setState((s) => {
+      const n = structuredClone(s);
+      const cur = n.journal[lessonId] ?? { reflection: '', testimony: '', updatedAt: '' };
+      n.journal[lessonId] = { ...cur, ...entry, updatedAt: new Date().toISOString() };
+      return n;
+    });
+    queue('journal', lessonId);
+  }, [queue]);
+
+  const completeLesson = useCallback((lessonId: string) => {
+    patchProgress(lessonId, (p) => { p.completedAt = new Date().toISOString(); });
+  }, [patchProgress]);
+
+  const signOut = useCallback(async () => {
+    if (timer.current) { clearTimeout(timer.current); await flush(); }
+    if (supabase) await supabase.auth.signOut();
+    setState(fresh());
+  }, [flush]);
+
+  const resetAll = useCallback(async () => {
+    await AsyncStorage.removeItem(KEY);
+    setState(fresh());
+  }, []);
+
+  const value = useMemo<Ctx>(() => ({
+    ready, synced: !session || syncedFor === session.user.id, state, session, update, setStep, patchProgress, saveJournal, completeLesson, signOut, resetAll,
+    progressOf: (id) => state.progress[id] ?? emptyProgress(),
+  }), [ready, syncedFor, state, session, update, setStep, patchProgress, saveJournal, completeLesson, signOut, resetAll]);
+
+  return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
+}
+
+export function useStore() {
+  const c = useContext(StoreCtx);
+  if (!c) throw new Error('useStore outside StoreProvider');
+  return c;
+}
+
+// ---------- derived helpers ----------
+export const isDone = (s: AppState, id: string) => !!s.progress[id]?.completedAt;
+export const stepsDone = (s: AppState, id: string) => STEPS.filter((x) => s.progress[id]?.steps[x.key]).length;
+export const reviewLeft = (s: AppState, l: Lesson) =>
+  l.quiz.slice(QUIZ_DAY).filter((_, j) => !s.progress[l.id]?.quiz[String(QUIZ_DAY + j)]).length;
+export const canComplete = (s: AppState, l: Lesson) => stepsDone(s, l.id) === STEPS.length && reviewLeft(s, l) === 0;
+
+export function currentLesson(s: AppState): Lesson {
+  return LESSONS.find((l) => !isDone(s, l.id)) ?? LESSONS[LESSONS.length - 1];
+}
+export function stageOpen(s: AppState, stage: StageId) {
+  const i = STAGES.findIndex((x) => x.id === stage);
+  return i <= 0 || STAGES[i - 1].lessons.every((id) => isDone(s, id));
+}
+export function lessonOpen(s: AppState, l: Lesson) {
+  return isDone(s, l.id) || currentLesson(s).id === l.id;
+}
+export const doneCount = (s: AppState) => LESSONS.filter((l) => isDone(s, l.id)).length;
+
+// "Light" grows as you progress. The map brightens with it.
+export function lightLevel(s: AppState) {
+  const cur = currentLesson(s);
+  const partial = isDone(s, cur.id) ? 0 : stepsDone(s, cur.id) / STEPS.length;
+  return Math.min(1, (doneCount(s) + partial) / LESSONS.length);
+}
+
+// Grace streak: one missed day per week is forgiven instead of resetting.
+export function graceStreak(s: AppState) {
+  const days = new Set(s.activeDays);
+  let streak = 0, graceUsed = 0;
+  const d = new Date();
+  if (!days.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1); // today not done yet is fine
+  for (let i = 0; i < 400; i++) {
+    const k = d.toISOString().slice(0, 10);
+    if (days.has(k)) streak++;
+    else if (graceUsed < Math.floor(streak / 7) + 1 && streak > 0) graceUsed++;
+    else break;
+    d.setDate(d.getDate() - 1);
+  }
+  return streak;
+}
+
+export function nextStep(s: AppState, l: Lesson): StepKey {
+  return STEPS.find((x) => !s.progress[l.id]?.steps[x.key])?.key ?? 'talk';
+}

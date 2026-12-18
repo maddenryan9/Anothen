@@ -1,0 +1,2130 @@
+{
+ "stages": [
+  {
+   "id": "rooted",
+   "land": "The Garden",
+   "name": "Rooted",
+   "when": "Months 1 to 2",
+   "lessons": [
+    "made-new",
+    "the-exchange",
+    "adopted",
+    "turn-around",
+    "fire-power"
+   ],
+   "goal": "receive new life in Jesus and know who you are in Him.",
+   "verse": "2 Corinthians 5:17"
+  },
+  {
+   "id": "growing",
+   "land": "The Vineyard",
+   "name": "Growing",
+   "when": "Months 3 to 5",
+   "lessons": [
+    "daily-bread",
+    "look-at-jesus",
+    "truth-wins",
+    "open-line",
+    "the-table",
+    "love-walk",
+    "the-circle"
+   ],
+   "goal": "build daily habits and put down roots in a church family.",
+   "verse": "John 15:5"
+  },
+  {
+   "id": "established",
+   "land": "The Mountain",
+   "name": "Established",
+   "when": "Months 6 to 9",
+   "lessons": [
+    "free-indeed",
+    "renewed-mind",
+    "seated-with-him",
+    "faith-speaks",
+    "led-by-the-spirit",
+    "no-condemnation",
+    "pure-path",
+    "gifted",
+    "the-narrow-road",
+    "summit-story"
+   ],
+   "goal": "walk free, stand in your authority, and become steady and fruitful.",
+   "verse": "Colossians 2:6–7"
+  },
+  {
+   "id": "sent",
+   "land": "The Road",
+   "name": "Sent and Multiplying",
+   "when": "Month 10 onward",
+   "lessons": [
+    "go-light",
+    "healing-hands",
+    "pass-it-on"
+   ],
+   "goal": "take Jesus to others, heal the sick, and make disciples who make disciples.",
+   "verse": "Matthew 28:19–20"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "made-new",
+   "num": 1,
+   "title": "Made New",
+   "stage": "rooted",
+   "milestone": true,
+   "finale": false,
+   "bigIdea": "When you received Jesus, the old you died with Him and a new you was raised to life. Water baptism is how you show it.",
+   "hook": "\"The day the old me died.\" Ryan tells his own story of being made new.",
+   "teachFrom": [
+    "2 Corinthians 5:17–21",
+    "Romans 6:1–11",
+    "Galatians 2:20",
+    "Colossians 1:27",
+    "Acts 8:26–40"
+   ],
+   "memory": {
+    "ref": "2 Corinthians 5:17",
+    "text": "Therefore if anyone is in Christ, he is a new creation. The old things have passed away. Behold, all things have become new."
+   },
+   "keyPoints": [
+    "You are not a better version of the old you. You are a brand new creation, the new man.",
+    "You are united with Christ: crucified, buried and raised with Him (Romans 6).",
+    "Christ lives in you, the hope of glory (Colossians 1:27).",
+    "Water baptism is the next step after believing. It declares your new life to everyone (Acts 2:38, 8:36)."
+   ],
+   "quiz": [
+    {
+     "q": "What does 2 Corinthians 5:17 say you are in Christ?",
+     "a": "A new creation. The old is gone and the new has come."
+    },
+    {
+     "q": "According to Romans 6:4, what does baptism picture?",
+     "a": "Being buried with Christ and raised to walk in new life."
+    },
+    {
+     "q": "In Galatians 2:20, who lives in you now?",
+     "a": "Christ."
+    },
+    {
+     "q": "In Acts 8, what did the Ethiopian official do right after believing?",
+     "a": "He asked to be baptized, and was baptized that day."
+    },
+    {
+     "q": "What is the \"mystery\" in Colossians 1:27?",
+     "a": "Christ in you, the hope of glory."
+    },
+    {
+     "q": "Is being made new something you work toward, or something God did?",
+     "a": "Something God did when you received Jesus."
+    },
+    {
+     "q": "What does God give us, according to 2 Corinthians 5:18?",
+     "a": "The ministry of reconciliation."
+    }
+   ],
+   "journal": "Write your \"old me\" and your \"new me.\" Where do you still believe an old lie about yourself?",
+   "prayer": "Jesus, I receive You as my Lord and Savior. Thank You for going to the cross for me and rising again so I could have new life. I believe that when I said yes to You, the old me died with You and a brand new me was raised up. I am a new creation. The old is gone and the new is here. I let go of my past, my shame and every label I used to carry, and I take hold of who You say I am. Christ lives in me now. Fill me with Your Spirit, give me courage to follow You all the way, and lead me into the water so everyone can see what You have done in me. In Jesus' name, amen.",
+   "challenge": {
+    "required": "Get baptized in water, book the date with your pastor, or start the baptism process at your church.",
+    "alt": "Tell your baptism story. Record a 60-second clip or write it out: when and where you were baptized, and what it meant to you. Post it in the Garden room, then pray for someone in the room who is getting ready to be baptized. (Baptized as a baby? See the FAQ in Go deeper and talk with your pastor.)",
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write down the day you received Jesus, or today if it's today, and share it in the Garden room."
+     },
+     {
+      "level": "Medium",
+      "text": "Tell one friend or family member that you've given your life to Jesus and plan to be baptized."
+     },
+     {
+      "level": "Hard",
+      "text": "Invite people to your baptism and share your story there."
+     }
+    ]
+   },
+   "talk": "What made you say yes to Jesus?",
+   "deeper": "Acts 8:26–40, the Ethiopian's baptism; a lesson on what baptism is and isn't; FAQ: \"I was baptized as a child. Do I need to be again?\"",
+   "badge": {
+    "name": "The Ethiopian",
+    "ref": "Acts 8:36"
+   }
+  },
+  {
+   "id": "the-exchange",
+   "num": 2,
+   "title": "The Exchange",
+   "stage": "rooted",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "On the cross Jesus took what we deserved, so we could receive what He deserved.",
+   "hook": "\"The great trade.\"",
+   "teachFrom": [
+    "Isaiah 53:4–6",
+    "2 Corinthians 5:21",
+    "Romans 5:6–11",
+    "1 Peter 2:24",
+    "Galatians 3:13–14",
+    "Ephesians 2:8–9"
+   ],
+   "memory": {
+    "ref": "2 Corinthians 5:21",
+    "text": "For him who knew no sin he made to be sin on our behalf, so that in him we might become the righteousness of God."
+   },
+   "keyPoints": [
+    "Jesus took our sin and gave us His righteousness.",
+    "Grace is a gift. You can't earn it, only receive it (Ephesians 2:8–9).",
+    "What Jesus paid for includes forgiveness, freedom and healing: \"by his wounds you were healed\" (Isaiah 53:5, 1 Peter 2:24).",
+    "It is finished (John 19:30). Nothing is left to add."
+   ],
+   "quiz": [
+    {
+     "q": "According to Isaiah 53:5, why was Jesus wounded?",
+     "a": "For our transgressions. By His wounds we are healed."
+    },
+    {
+     "q": "What did God make Jesus become for us, in 2 Corinthians 5:21?",
+     "a": "Sin, so that we could become the righteousness of God in Him."
+    },
+    {
+     "q": "When did Christ die for us, according to Romans 5:8?",
+     "a": "While we were still sinners."
+    },
+    {
+     "q": "What does 1 Peter 2:24 say Jesus carried in His body on the cross?",
+     "a": "Our sins."
+    },
+    {
+     "q": "What did Christ redeem us from, according to Galatians 3:13?",
+     "a": "The curse of the law."
+    },
+    {
+     "q": "Are we saved by works or by grace through faith?",
+     "a": "By grace through faith. It is God's gift, Ephesians 2:8–9."
+    },
+    {
+     "q": "Name one thing Jesus took and one thing He gave you in exchange.",
+     "a": "For example, He took sin and gave righteousness, or took sickness and gave healing."
+    }
+   ],
+   "journal": "What did you think you had to do to earn God's love?",
+   "prayer": "Jesus, thank You for taking my place on the cross. You took my sin so I could have Your righteousness. You took my sickness so I could walk in Your healing. You took my shame so I could share in Your glory. I don't earn any of this, and I can't pay it back. I simply receive it with an open heart. Thank You that it is finished and nothing more needs to be added. Help me live every day from what You have already done, not from what I try to do. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write the exchange as a simple two-column list: what Jesus took and what He gave you."
+     },
+     {
+      "level": "Medium",
+      "text": "Explain the gospel in 60 seconds."
+     },
+     {
+      "level": "Hard",
+      "text": "Share the exchange with someone who doesn't know Jesus."
+     }
+    ]
+   },
+   "talk": "How would you explain grace to a friend who has never been to church?",
+   "deeper": "Isaiah 53; Galatians 3:13–14, redeemed from the curse",
+   "badge": null
+  },
+  {
+   "id": "adopted",
+   "num": 3,
+   "title": "Adopted",
+   "stage": "rooted",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "In Christ you are accepted, secure and significant. You are God's son or daughter, and He is a loving Father.",
+   "hook": "\"You have a Father.\"",
+   "teachFrom": [
+    "Romans 8:14–17",
+    "Galatians 4:4–7",
+    "Ephesians 1:3–14",
+    "John 1:12",
+    "1 John 3:1",
+    "2 Corinthians 6:18"
+   ],
+   "memory": {
+    "ref": "Romans 8:15",
+    "text": "For you didn't receive the spirit of bondage again to fear, but you received the Spirit of adoption, by whom we cry, 'Abba! Father!'"
+   },
+   "keyPoints": [
+    "Accepted: you are God's son or daughter, chosen by Him (John 1:12, Ephesians 1:5, 2 Corinthians 6:18).",
+    "Secure: there is no condemnation, and nothing can separate you from His love (Romans 8:1, 8:35–39).",
+    "Significant: you are His workmanship, made for good works (Ephesians 2:10, John 15:16).",
+    "You don't work for His love. You work from it."
+   ],
+   "quiz": [
+    {
+     "q": "What does the Spirit of adoption lead us to cry out, in Romans 8:15?",
+     "a": "\"Abba, Father.\""
+    },
+    {
+     "q": "What right does John 1:12 give to those who receive Jesus?",
+     "a": "The right to become children of God."
+    },
+    {
+     "q": "According to Galatians 4:7, are you a slave or a son?",
+     "a": "A son, and so an heir. In Christ, daughters are heirs too: \"You will be my sons and daughters,\" 2 Corinthians 6:18."
+    },
+    {
+     "q": "When did God choose you, according to Ephesians 1:4?",
+     "a": "Before the foundation of the world."
+    },
+    {
+     "q": "What does 1 John 3:1 say about the Father's love?",
+     "a": "He lavished it on us, so we are called children of God."
+    },
+    {
+     "q": "Whose heirs are we, according to Romans 8:17?",
+     "a": "Heirs of God and joint heirs with Christ."
+    },
+    {
+     "q": "Does God adopt you because you earn it?",
+     "a": "No. It is by His good pleasure and grace, Ephesians 1:5–6."
+    }
+   ],
+   "journal": "What was your picture of a father growing up? How is God the Father healing it?",
+   "prayer": "Abba, Father, I am Yours. Thank You that I am not an orphan or a slave. I am Your son, I am Your daughter, chosen before the foundation of the world. Thank You that I belong in Your family and that nothing can take me out of Your hands. Heal every place where I learned to feel unwanted or not enough. Where my earthly father fell short, show me who You really are. Let Your Spirit inside me keep crying \"Abba, Father\" until I know Your love deep in my bones. I don't work for Your love. I live from it. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write \"I am a son of God\" or \"I am a daughter of God\" somewhere you'll see it every day this week."
+     },
+     {
+      "level": "Medium",
+      "text": "Read an \"In Christ I am\" list out loud every morning for 7 days."
+     },
+     {
+      "level": "Hard",
+      "text": "Write a letter to your Father God about what being His son or daughter means to you, and read it to your circle."
+     }
+    ]
+   },
+   "talk": "What does it mean to you that God calls you His son or daughter?",
+   "deeper": "Luke 15 from the father's side; Ephesians 1:3–14",
+   "badge": null
+  },
+  {
+   "id": "turn-around",
+   "num": 4,
+   "title": "Turn Around",
+   "stage": "rooted",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Repentance is turning around to go God's way, every day. Forgiveness flows to you and through you.",
+   "hook": "\"Coming home.\"",
+   "teachFrom": [
+    "Luke 15:11–32",
+    "Acts 3:19",
+    "1 John 1:9",
+    "Matthew 6:12–15",
+    "Ephesians 4:31–32",
+    "Romans 6:12–13"
+   ],
+   "memory": {
+    "ref": "1 John 1:9",
+    "text": "If we confess our sins, he is faithful and righteous to forgive us the sins, and to cleanse us from all unrighteousness."
+   },
+   "keyPoints": [
+    "Repentance means a change of mind that leads to a change of direction.",
+    "The Father runs to meet you. He doesn't make you earn your way back.",
+    "We forgive because we've been forgiven. Forgiveness is a choice, not a feeling.",
+    "Following Jesus is a daily choice: offer yourself to God, not to sin (Romans 6:13)."
+   ],
+   "quiz": [
+    {
+     "q": "In Luke 15, what did the father do when he saw his son coming home?",
+     "a": "He ran to him, hugged him and kissed him."
+    },
+    {
+     "q": "What does Acts 3:19 say comes after we repent?",
+     "a": "Our sins are blotted out and times of refreshing come."
+    },
+    {
+     "q": "What does God do when we confess our sins, according to 1 John 1:9?",
+     "a": "He is faithful and just to forgive us and cleanse us."
+    },
+    {
+     "q": "What does repentance mean?",
+     "a": "A change of mind that turns you around toward God."
+    },
+    {
+     "q": "How are we told to forgive in Ephesians 4:32?",
+     "a": "As God in Christ forgave us."
+    },
+    {
+     "q": "What did the son plan to ask for, and what did the father give him?",
+     "a": "To be a servant. The father gave him a robe, a ring and a feast."
+    },
+    {
+     "q": "In Romans 6:13, what do we present to God instead of to sin?",
+     "a": "Ourselves and our bodies, as instruments of righteousness."
+    }
+   ],
+   "journal": "Who do you need to forgive? What do you need to turn from?",
+   "prayer": "Father, I turn around and come home. Like the son in Luke 15, I find You already running toward me. I turn from the ways that pulled me away from You, and I turn toward Your goodness. Thank You that Your kindness is what leads me to change. Right now I choose to forgive the one who hurt me, as You forgave me. I release them into Your hands, and I release myself from carrying it any longer. Wash me clean, restore me, and set my feet on Your path. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Ask the Holy Spirit to show you one thing to turn from, and tell God you're turning."
+     },
+     {
+      "level": "Medium",
+      "text": "Forgive one person and tell God about it out loud."
+     },
+     {
+      "level": "Hard",
+      "text": "Remove one thing that keeps pulling you back, like an app, habit or contact, and tell your Barnabas."
+     }
+    ]
+   },
+   "talk": "What is one thing God has turned you away from since you met Him?",
+   "deeper": "Psalm 51; Matthew 18:21–35",
+   "badge": null
+  },
+  {
+   "id": "fire-power",
+   "num": 5,
+   "title": "Fire & Power",
+   "stage": "rooted",
+   "milestone": false,
+   "finale": true,
+   "bigIdea": "Jesus baptizes believers in the Holy Spirit and gives them power to be His witnesses.",
+   "hook": "\"The promise of the Father.\"",
+   "teachFrom": [
+    "Acts 1:4–8",
+    "Acts 2:1–21, 38–39",
+    "Acts 19:1–6",
+    "Luke 11:9–13",
+    "John 14:16–17"
+   ],
+   "memory": {
+    "ref": "Acts 1:8",
+    "text": "But you will receive power when the Holy Spirit has come upon you. You will be witnesses to me in Jerusalem, in all Judea and Samaria, and to the uttermost parts of the earth."
+   },
+   "keyPoints": [
+    "The Holy Spirit lives in every believer (John 14:17) and also comes upon believers with power (Acts 1:8).",
+    "The promise is for you and your children (Acts 2:39).",
+    "Ask and receive. The Father gives the Spirit to those who ask (Luke 11:13).",
+    "In Acts, people spoke in tongues, prophesied and spoke boldly when the Spirit came."
+   ],
+   "quiz": [
+    {
+     "q": "What did Jesus tell the disciples to wait for in Acts 1:4?",
+     "a": "The promise of the Father."
+    },
+    {
+     "q": "What did Jesus say they would receive when the Holy Spirit came on them, in Acts 1:8?",
+     "a": "Power to be His witnesses."
+    },
+    {
+     "q": "What happened on the day of Pentecost in Acts 2:4?",
+     "a": "They were all filled with the Holy Spirit and spoke in other tongues."
+    },
+    {
+     "q": "Who is the promise for, according to Acts 2:39?",
+     "a": "You, your children and all who are far off."
+    },
+    {
+     "q": "What happened when Paul laid hands on the believers in Ephesus?",
+     "a": "The Holy Spirit came on them, and they spoke in tongues and prophesied."
+    },
+    {
+     "q": "What does the Father give to those who ask, according to Luke 11:13?",
+     "a": "The Holy Spirit."
+    },
+    {
+     "q": "What does Jesus call the Holy Spirit in John 14:16?",
+     "a": "Another Helper, or Comforter, who stays with you forever."
+    }
+   ],
+   "journal": "What are you hoping for as you ask God to fill you with His Spirit?",
+   "prayer": "Holy Spirit, I welcome You. Jesus promised that You would come, and I believe Your promise is for me. Baptize me with Your fire and power. Fill me to overflowing, until rivers of living water flow out of me. I open my mouth and my heart to receive everything You have for me, including a new language of prayer. Give me boldness to be a witness like the first believers in Acts. I don't want to live this life in my own strength. I want to live it full of You. In Jesus' name, amen.",
+   "challenge": {
+    "required": "Ask to be baptized in the Holy Spirit, with a leader praying over you.",
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Read Acts 2 out loud and thank God for the gift of the Spirit."
+     },
+     {
+      "level": "Medium",
+      "text": "Read Acts 2, 8, 10 and 19 and note what happened each time the Spirit came."
+     },
+     {
+      "level": "Hard",
+      "text": "Pray in the Spirit for 15 minutes every day for a week."
+     }
+    ]
+   },
+   "talk": "How has the Holy Spirit been moving in your life this week?",
+   "deeper": "Acts 10:44–48; 1 Corinthians 12 on the gifts of the Spirit; FAQ: what is speaking in tongues?",
+   "badge": {
+    "name": "Cornelius",
+    "ref": "Acts 10:44"
+   }
+  },
+  {
+   "id": "daily-bread",
+   "num": 6,
+   "title": "Daily Bread",
+   "stage": "growing",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "God's Word is your daily food and your final authority.",
+   "hook": "\"Settled in heaven.\"",
+   "teachFrom": [
+    "Psalm 1",
+    "Psalm 119:89, 97–105",
+    "Matthew 4:4",
+    "2 Timothy 3:16–17",
+    "Joshua 1:8"
+   ],
+   "memory": {
+    "ref": "Psalm 119:105",
+    "text": "Your word is a lamp to my feet, and a light for my path."
+   },
+   "keyPoints": [
+    "God's Word is forever settled (Psalm 119:89). It has the final say over feelings and opinions.",
+    "A little every day beats a lot once in a while.",
+    "Meditate on it: read it, think on it, speak it and do it (Joshua 1:8).",
+    "A simple method: read a passage, write one verse, apply it, pray it."
+   ],
+   "quiz": [
+    {
+     "q": "In Psalm 1, what is the blessed person like?",
+     "a": "A tree planted by streams of water."
+    },
+    {
+     "q": "What does Psalm 1:2 say the blessed person delights in?",
+     "a": "The law of the Lord, meditating on it day and night."
+    },
+    {
+     "q": "Where is God's Word settled forever, according to Psalm 119:89?",
+     "a": "In heaven."
+    },
+    {
+     "q": "What did Jesus say we live by, in Matthew 4:4?",
+     "a": "Every word that comes from the mouth of God."
+    },
+    {
+     "q": "According to 2 Timothy 3:16, how much Scripture is inspired by God?",
+     "a": "All of it."
+    },
+    {
+     "q": "What does Joshua 1:8 say to do with God's Word?",
+     "a": "Meditate on it day and night and do what it says."
+    },
+    {
+     "q": "What makes a good daily rhythm?",
+     "a": "A little every day."
+    }
+   ],
+   "journal": "When and where will you meet God in His Word each day?",
+   "prayer": "Lord, give me a hunger for Your Word. I don't want to live on yesterday's bread. Speak to me every morning as I open the Bible. Open my eyes to see wonderful things in it, and open my heart to obey what I read. Let Your Word become a lamp to my feet and a light to my path. When I'm busy or tired, draw me back to the table You've set for me. Make Your Word more real to me than my feelings, my news feed or my fears. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Read one Psalm a day for 7 days."
+     },
+     {
+      "level": "Medium",
+      "text": "Read a section of Psalm 119 every day for a month."
+     },
+     {
+      "level": "Hard",
+      "text": "Read the whole book of Acts in 28 days and share one thing it taught you."
+     }
+    ]
+   },
+   "talk": "What verse jumped out at you this week?",
+   "deeper": "a 28-day reading plan through Acts",
+   "badge": {
+    "name": "The Bereans",
+    "ref": "Acts 17:11"
+   }
+  },
+  {
+   "id": "look-at-jesus",
+   "num": 7,
+   "title": "Look at Jesus",
+   "stage": "growing",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Jesus shows us exactly what the Father is like and what His will is.",
+   "hook": "\"If you've seen Him.\"",
+   "teachFrom": [
+    "John 14:7–11",
+    "Hebrews 1:1–3",
+    "Colossians 1:15–19",
+    "Acts 10:38",
+    "John 5:19"
+   ],
+   "memory": {
+    "ref": "John 14:9",
+    "text": "He who has seen me has seen the Father."
+   },
+   "keyPoints": [
+    "Jesus is the exact picture of who God is (Hebrews 1:3).",
+    "To know God's will, look at what Jesus did. He went about doing good and healing all who were oppressed by the devil (Acts 10:38).",
+    "Jesus did only what He saw the Father doing (John 5:19).",
+    "Build what you believe about God on Jesus, not on your experiences."
+   ],
+   "quiz": [
+    {
+     "q": "What did Jesus tell Philip in John 14:9?",
+     "a": "\"He who has seen Me has seen the Father.\""
+    },
+    {
+     "q": "What does Hebrews 1:3 say Jesus is?",
+     "a": "The exact representation of God's being."
+    },
+    {
+     "q": "Who did Jesus heal in Acts 10:38?",
+     "a": "All who were oppressed by the devil."
+    },
+    {
+     "q": "What did Jesus do, according to John 5:19?",
+     "a": "Only what He saw the Father doing."
+    },
+    {
+     "q": "What does Colossians 1:15 call Jesus?",
+     "a": "The image of the invisible God."
+    },
+    {
+     "q": "If you want to know God's will, where should you look?",
+     "a": "At Jesus: what He said and did."
+    },
+    {
+     "q": "According to Acts 10:38, why could Jesus do good and heal?",
+     "a": "God anointed Him with the Holy Spirit and power, and God was with Him."
+    }
+   ],
+   "journal": "What is one thing you believe about God that doesn't look like Jesus?",
+   "prayer": "Jesus, show me the Father. You said that anyone who has seen You has seen Him. As I read how You healed the sick, forgave sinners and welcomed the outcast, let me see the Father's heart in You. Clear away every wrong picture of God I've carried, every idea that He is distant, angry or hard to please. Let me see His goodness in Your face. Make me more like You as I look at You, and let others see You in me. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Read one healing story in Mark each day for 5 days."
+     },
+     {
+      "level": "Medium",
+      "text": "Read the Gospel of Mark in two weeks. Note every time Jesus heals, forgives or welcomes someone."
+     },
+     {
+      "level": "Hard",
+      "text": "Write a page on what Jesus shows you about the Father, and share it with your circle."
+     }
+    ]
+   },
+   "talk": "Which story of Jesus surprised you most?",
+   "deeper": "John 5:19–30",
+   "badge": null
+  },
+  {
+   "id": "truth-wins",
+   "num": 8,
+   "title": "Truth Wins",
+   "stage": "growing",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Faith is choosing to believe what God says is true, even when your feelings or the world say otherwise.",
+   "hook": "\"Feelings are real, but they're not the truth.\"",
+   "teachFrom": [
+    "John 8:31–32",
+    "John 17:17",
+    "Romans 12:2",
+    "Hebrews 11:1, 6",
+    "Psalm 119:9–16",
+    "Matthew 4:1–11"
+   ],
+   "memory": {
+    "ref": "John 8:32",
+    "text": "You will know the truth, and the truth will make you free."
+   },
+   "keyPoints": [
+    "Feelings are real, but they don't decide what is true. God's Word does (John 17:17).",
+    "The world has its own version of truth. Don't be shaped by it (Romans 12:2).",
+    "Faith is only as strong as what you put it in. Put it in God's Word.",
+    "Jesus answered every lie with Scripture (Matthew 4). Hide the Word in your heart so you can too."
+   ],
+   "quiz": [
+    {
+     "q": "What does John 8:32 say the truth will do?",
+     "a": "Make you free."
+    },
+    {
+     "q": "What did Jesus say God's Word is, in John 17:17?",
+     "a": "Truth."
+    },
+    {
+     "q": "How did Jesus answer temptation in Matthew 4?",
+     "a": "With Scripture: \"It is written.\""
+    },
+    {
+     "q": "What does Romans 12:2 tell us not to be conformed to?",
+     "a": "This world."
+    },
+    {
+     "q": "According to Psalm 119:11, why hide God's Word in your heart?",
+     "a": "So that you won't sin against Him."
+    },
+    {
+     "q": "Who decides what is true, your feelings or God's Word?",
+     "a": "God's Word."
+    },
+    {
+     "q": "What is faith, according to Hebrews 11:1?",
+     "a": "Assurance of things hoped for, proof of things not seen."
+    }
+   ],
+   "journal": "What lie do you believe when you feel low? Write the truth that answers it.",
+   "prayer": "Father, Your Word is truth. Today I choose to believe You over my feelings, my past and every lie the enemy has whispered. Where I've believed I'm unloved, You say I'm loved. Where I've believed I'm stuck, You say I'm free. Hide Your Word in my heart so I'm ready when the lies come. Holy Spirit, remind me of the right verse at the right moment. Let the truth set me free and keep me free. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write down one lie you've believed and the verse that answers it."
+     },
+     {
+      "level": "Medium",
+      "text": "Memorize 5 truth verses."
+     },
+     {
+      "level": "Hard",
+      "text": "Memorize 10 truth verses and teach one to someone else."
+     }
+    ]
+   },
+   "talk": "Which verse do you want to memorize first, and why?",
+   "deeper": "Romans 12:1–2; a list of five starter truth verses",
+   "badge": null
+  },
+  {
+   "id": "open-line",
+   "num": 9,
+   "title": "Open Line",
+   "stage": "growing",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Prayer and worship are an open line to your Father. Talk to Him about everything, and praise Him before you see the answer.",
+   "hook": "\"Our Father.\"",
+   "teachFrom": [
+    "Matthew 6:5–18",
+    "Philippians 4:6–7",
+    "1 Thessalonians 5:16–18",
+    "Luke 18:1–8",
+    "Acts 16:25–26",
+    "Psalm 100"
+   ],
+   "memory": {
+    "ref": "Philippians 4:6",
+    "text": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."
+   },
+   "keyPoints": [
+    "Jesus taught us to pray to \"our Father,\" not to a distant power.",
+    "Pray about everything, with thanks, and don't give up (Luke 18:1).",
+    "Worship isn't just a song. Paul and Silas praised God at midnight in chains, and the doors opened (Acts 16:25–26).",
+    "Jesus said \"when you fast,\" not \"if\" (Matthew 6:16). Fasting is choosing hunger for God over food.",
+    "Keep a prayer list and write down the answers."
+   ],
+   "quiz": [
+    {
+     "q": "Who did Jesus teach us to pray to?",
+     "a": "\"Our Father.\""
+    },
+    {
+     "q": "What does Philippians 4:6 say to pray about?",
+     "a": "Everything."
+    },
+    {
+     "q": "What comes with prayer and thanksgiving, in Philippians 4:7?",
+     "a": "The peace of God that guards your heart and mind."
+    },
+    {
+     "q": "What was the point of the parable in Luke 18:1?",
+     "a": "To always pray and not give up."
+    },
+    {
+     "q": "What were Paul and Silas doing at midnight in Acts 16?",
+     "a": "Praying and singing hymns."
+    },
+    {
+     "q": "What happened while they worshiped?",
+     "a": "An earthquake opened the doors and loosed their chains."
+    },
+    {
+     "q": "Did Jesus say \"if you fast\" or \"when you fast\"?",
+     "a": "\"When you fast.\""
+    }
+   ],
+   "journal": "What have you been carrying instead of praying about?",
+   "prayer": "Father, I bring You everything today: my plans, my fears and my people. You are worthy of all my praise, so I praise You before I see the answer. Thank You that I can come boldly to Your throne of grace at any time. Teach me to pray without ceasing and to listen as much as I speak. When I fast, let my hunger for You grow stronger than my hunger for anything else. Make my life a house of prayer and worship. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Pray through the Lord's Prayer line by line, and spend 10 minutes in worship."
+     },
+     {
+      "level": "Medium",
+      "text": "Take a prayer walk around your block and pray for every house."
+     },
+     {
+      "level": "Hard",
+      "text": "Fast one meal a week for a month and spend that time in prayer and worship."
+     }
+    ]
+   },
+   "talk": "What is one prayer God has answered for you?",
+   "deeper": "pray through the Lord's Prayer line by line; fast one meal and spend that time with God; build a worship playlist",
+   "badge": null
+  },
+  {
+   "id": "the-table",
+   "num": 10,
+   "title": "The Table",
+   "stage": "growing",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "You were made for a church family that shares teaching, fellowship, bread, prayer and what it has.",
+   "hook": "\"Pull up a chair.\"",
+   "teachFrom": [
+    "Acts 2:42–47",
+    "Acts 4:32–37",
+    "1 Corinthians 11:23–26",
+    "Hebrews 10:24–25",
+    "2 Corinthians 9:6–8"
+   ],
+   "memory": {
+    "ref": "Acts 2:42",
+    "text": "They continued steadfastly in the apostles' teaching and fellowship, in the breaking of bread, and prayer."
+   },
+   "keyPoints": [
+    "The first church gave itself to four things: teaching, fellowship, breaking bread and prayer.",
+    "Communion remembers Jesus' body and blood, given for you, and proclaims His death until He comes.",
+    "The believers shared so no one was in need. God loves a cheerful giver (2 Corinthians 9:7).",
+    "Don't give up meeting together (Hebrews 10:25)."
+   ],
+   "quiz": [
+    {
+     "q": "What four things did the early church devote itself to in Acts 2:42?",
+     "a": "Teaching, fellowship, breaking bread and prayer."
+    },
+    {
+     "q": "What does communion help us remember?",
+     "a": "Jesus' body and blood, given for us."
+    },
+    {
+     "q": "What does Hebrews 10:25 tell us not to give up?",
+     "a": "Meeting together."
+    },
+    {
+     "q": "What did the believers do in Acts 4 so no one was in need?",
+     "a": "They shared what they had."
+    },
+    {
+     "q": "What kind of giver does God love?",
+     "a": "A cheerful one."
+    },
+    {
+     "q": "What did Barnabas do in Acts 4:37?",
+     "a": "He sold a field and gave the money to the apostles."
+    },
+    {
+     "q": "What does 2 Corinthians 9:6 say about sowing?",
+     "a": "Whoever sows generously will also reap generously."
+    }
+   ],
+   "journal": "Who are the believers you do life with, and how could you give to your church family?",
+   "prayer": "Jesus, thank You for Your body given for me and Your blood poured out for me. Every time I take communion, remind me of what You did and who I am because of it. Plant me in Your family, the church. Help me show up, be known and love people well. Make me generous with my time, my gifts and my money, because You have been so generous with me. Let our table be a place where others find You. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Go to church this week and meet one new person."
+     },
+     {
+      "level": "Medium",
+      "text": "Share a meal with other believers, and meet one real need."
+     },
+     {
+      "level": "Hard",
+      "text": "Host a meal for your circle, take communion together, and start regular giving."
+     }
+    ]
+   },
+   "talk": "What does a healthy church family look like to you?",
+   "deeper": "find a church near you; a lesson on tithing and giving",
+   "badge": {
+    "name": "Barnabas",
+    "ref": "Acts 4:36–37"
+   }
+  },
+  {
+   "id": "love-walk",
+   "num": 11,
+   "title": "Love Walk",
+   "stage": "growing",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Love is the mark of a disciple. God's love in you is what moves you toward people.",
+   "hook": "\"They'll know by this.\"",
+   "teachFrom": [
+    "John 13:34–35",
+    "1 Corinthians 13:1–8",
+    "1 John 4:7–19",
+    "Galatians 5:6",
+    "Matthew 9:35–36",
+    "Romans 5:5"
+   ],
+   "memory": {
+    "ref": "John 13:35",
+    "text": "By this everyone will know that you are my disciples, if you have love for one another."
+   },
+   "keyPoints": [
+    "God is love, and He poured His love into your heart by the Holy Spirit (Romans 5:5). You don't have to make it up.",
+    "Gifts without love are just noise (1 Corinthians 13:1–3).",
+    "Faith works through love (Galatians 5:6).",
+    "Jesus was moved with compassion, and then He healed (Matthew 9:36). Compassion is where ministry starts.",
+    "Perfect love casts out fear (1 John 4:18)."
+   ],
+   "quiz": [
+    {
+     "q": "How will people know we are Jesus' disciples?",
+     "a": "By our love for one another."
+    },
+    {
+     "q": "What does faith work through, according to Galatians 5:6?",
+     "a": "Love."
+    },
+    {
+     "q": "Who poured God's love into our hearts, according to Romans 5:5?",
+     "a": "The Holy Spirit."
+    },
+    {
+     "q": "What are gifts without love, according to 1 Corinthians 13:1?",
+     "a": "Just noise, like a clanging cymbal."
+    },
+    {
+     "q": "What moved Jesus before He ministered in Matthew 9:36?",
+     "a": "Compassion."
+    },
+    {
+     "q": "What does perfect love cast out, in 1 John 4:18?",
+     "a": "Fear."
+    },
+    {
+     "q": "Name three things love is, from 1 Corinthians 13:4–7.",
+     "a": "For example: patient, kind and not self-seeking."
+    }
+   ],
+   "journal": "Read 1 Corinthians 13:4–7 and put your name in place of \"love.\" Where does it ring true, and where doesn't it?",
+   "prayer": "Father, thank You for pouring Your love into my heart by the Holy Spirit. I didn't have to earn it, and I can't lose it. Because You first loved me, I can love others. Love people through me today: the easy ones and the hard ones. Make me patient and kind. Keep me from keeping score. When I want to react, help me respond with Your love. Let people know I belong to You by the way I love. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Encourage three people this week with a message or a word."
+     },
+     {
+      "level": "Medium",
+      "text": "Do one hidden act of love for someone hard to love."
+     },
+     {
+      "level": "Hard",
+      "text": "Serve someone in need every week for a month, like a neighbor, a shut-in or a single parent."
+     }
+    ]
+   },
+   "talk": "Who showed you God's love when you didn't deserve it?",
+   "deeper": "1 John 4 read slowly",
+   "badge": null
+  },
+  {
+   "id": "the-circle",
+   "num": 12,
+   "title": "The Circle",
+   "stage": "growing",
+   "milestone": false,
+   "finale": true,
+   "bigIdea": "No one grows alone. Join a circle, and find your Barnabas.",
+   "hook": "\"Two are better than one.\"",
+   "teachFrom": [
+    "Acts 9:26–28",
+    "Acts 11:22–26",
+    "Ecclesiastes 4:9–12",
+    "Romans 12:9–18",
+    "2 Timothy 2:1–2"
+   ],
+   "memory": {
+    "ref": "Ecclesiastes 4:9–10",
+    "text": "Two are better than one, because they have a good reward for their labor. For if they fall, the one will lift up his fellow."
+   },
+   "keyPoints": [
+    "Barnabas saw who Saul could become and stood up for him.",
+    "Relationships take humility. Own your part, and honor others above yourself (Romans 12:10).",
+    "A small group and a mentor keep you growing when life gets hard."
+   ],
+   "quiz": [
+    {
+     "q": "When did Barnabas bring Saul to the apostles?",
+     "a": "When everyone was afraid of him."
+    },
+    {
+     "q": "Why walk with others, according to Ecclesiastes 4:10?",
+     "a": "When one falls, the other lifts them up."
+    },
+    {
+     "q": "What is not quickly broken, according to Ecclesiastes 4:12?",
+     "a": "A threefold cord."
+    },
+    {
+     "q": "What did Barnabas see when he came to Antioch in Acts 11:23?",
+     "a": "The grace of God."
+    },
+    {
+     "q": "Where were the disciples first called Christians?",
+     "a": "In Antioch."
+    },
+    {
+     "q": "What does Romans 12:10 say about honor?",
+     "a": "Outdo one another in showing honor."
+    },
+    {
+     "q": "What does a Barnabas do?",
+     "a": "Encourages, believes in you and walks with you."
+    }
+   ],
+   "journal": "Who could be your Barnabas? Who could you encourage?",
+   "prayer": "Lord, You never meant for me to walk alone. Give me a circle of believers who will pray with me, speak truth to me and cheer me on. Give me a Barnabas, someone who will believe in me before I see it in myself. And make me a Barnabas too. Show me who needs encouragement, and give me the right words at the right time. Knit our hearts together in love, and let our circle be a place where You are present. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Visit a small group or Bible study once."
+     },
+     {
+      "level": "Medium",
+      "text": "Join a small group and name your Barnabas."
+     },
+     {
+      "level": "Hard",
+      "text": "Meet with your Barnabas every week for a month and encourage one newer believer."
+     }
+    ]
+   },
+   "talk": "What do you need most from a mentor right now?",
+   "deeper": "how to be mentored",
+   "badge": {
+    "name": "Lydia",
+    "ref": "Acts 16:15"
+   }
+  },
+  {
+   "id": "free-indeed",
+   "num": 13,
+   "title": "Free Indeed",
+   "stage": "established",
+   "milestone": true,
+   "finale": false,
+   "bigIdea": "Jesus has already set you free. Now you take hold of that freedom by bringing everything into the light.",
+   "hook": "\"Nothing left in the dark.\"",
+   "teachFrom": [
+    "John 8:31–36",
+    "Galatians 5:1",
+    "James 4:7",
+    "1 John 1:9",
+    "2 Corinthians 2:10–11",
+    "Colossians 2:13–15"
+   ],
+   "memory": {
+    "ref": "John 8:36",
+    "text": "If therefore the Son makes you free, you will be free indeed."
+   },
+   "keyPoints": [
+    "Freedom isn't earned. Jesus won it on the cross and disarmed the enemy (Colossians 2:15).",
+    "We keep it by submitting to God and resisting the devil (James 4:7), and by closing doors we opened.",
+    "Walk through seven choices with a trusted leader, in this order:",
+    "Real over counterfeit: renounce anything occult or false.",
+    "Truth over lies: reject the lies you believed and speak truth.",
+    "Forgiveness over bitterness: forgive from the heart, by name.",
+    "Submission over rebellion: honor the authorities God placed in your life.",
+    "Humility over pride: let God be the source of your life.",
+    "Freedom over habitual sin: confess it and close the door.",
+    "Blessing over generational patterns: break family patterns and take your new family line in Christ.",
+    "Finish by declaring who you are in Christ."
+   ],
+   "quiz": [
+    {
+     "q": "What two things does James 4:7 say to do?",
+     "a": "Submit to God and resist the devil."
+    },
+    {
+     "q": "Who makes you free, according to John 8:36?",
+     "a": "The Son."
+    },
+    {
+     "q": "What does Galatians 5:1 tell us to do with our freedom?",
+     "a": "Stand firm and don't take on a yoke of slavery again."
+    },
+    {
+     "q": "What did Jesus do to the powers on the cross, according to Colossians 2:15?",
+     "a": "He disarmed them and triumphed over them."
+    },
+    {
+     "q": "Why forgive, according to 2 Corinthians 2:11?",
+     "a": "So that Satan won't take advantage of us."
+    },
+    {
+     "q": "What happens when we confess our sins, in 1 John 1:9?",
+     "a": "God forgives and cleanses us."
+    },
+    {
+     "q": "Name three of the seven choices in Free Indeed.",
+     "a": "Any three: real over counterfeit, truth over lies, forgiveness over bitterness, submission over rebellion, humility over pride, freedom over habitual sin, blessing over generational patterns."
+    }
+   ],
+   "journal": "Which of the seven choices feels hardest for you? Why?",
+   "prayer": "Lord, search me and know my heart. Show me anything that needs to come into the light: lies I've believed, people I haven't forgiven, doors I've opened that need to be closed. I'm not afraid of what You'll find, because You already love me completely. I renounce every lie, and I choose Your truth. I break agreement with fear, shame and the enemy's accusations. Whom the Son sets free is free indeed, so today I choose freedom. In Jesus' name, amen.",
+   "challenge": {
+    "required": "Walk through a Free Indeed session with your leader.",
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Pray Psalm 139:23–24 every day for a week and write what God shows you."
+     },
+     {
+      "level": "Medium",
+      "text": "Write out the lies you've believed and the truth that replaces each one."
+     },
+     {
+      "level": "Hard",
+      "text": "After your session, declare who you are in Christ every day for 30 days."
+     }
+    ]
+   },
+   "talk": "Share one thing God set you free from. (Keep details private if you want.)",
+   "deeper": "Psalm 139:23–24; a leader's guide for running the session",
+   "badge": {
+    "name": "Set Free (Galatians 5:1). Suggested; rename if you like.",
+    "ref": ""
+   }
+  },
+  {
+   "id": "renewed-mind",
+   "num": 14,
+   "title": "Renewed Mind",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "You are a new creation. Now you renew your mind until you think like who you really are.",
+   "hook": "\"Don't be conformed.\"",
+   "teachFrom": [
+    "Romans 12:1–2",
+    "Ephesians 4:22–24",
+    "2 Corinthians 10:3–5",
+    "Philippians 4:6–8",
+    "Colossians 3:1–3",
+    "Ephesians 6:10–18",
+    "Psalm 62:8"
+   ],
+   "memory": {
+    "ref": "Romans 12:2",
+    "text": "Don't be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God."
+   },
+   "keyPoints": [
+    "You are already new on the inside (2 Corinthians 5:17). Renewing your mind is learning to think like the new you.",
+    "Transformation comes by renewing the mind, not by trying harder (Romans 12:2).",
+    "Put off the old man and put on the new man (Ephesians 4:22–24).",
+    "Not every thought is yours. Take it captive: notice it, test it against the Word, replace it with truth (2 Corinthians 10:5).",
+    "Emotions follow thoughts. Feelings are real but not in charge. Pour out your heart to God, then fix your mind on what's true (Psalm 62:8, Philippians 4:8).",
+    "The armor of God guards your mind: truth, righteousness, peace, faith, salvation and the Word."
+   ],
+   "quiz": [
+    {
+     "q": "How are we transformed, according to Romans 12:2?",
+     "a": "By the renewing of our minds."
+    },
+    {
+     "q": "What does Romans 12:2 say a renewed mind can prove?",
+     "a": "The good, acceptable and perfect will of God."
+    },
+    {
+     "q": "What do we put off and put on, in Ephesians 4:22–24?",
+     "a": "Put off the old man and put on the new man."
+    },
+    {
+     "q": "What do we do with every thought, in 2 Corinthians 10:5?",
+     "a": "Bring it captive to obey Christ."
+    },
+    {
+     "q": "Name three things Philippians 4:8 says to think about.",
+     "a": "For example: whatever is true, honorable and pure."
+    },
+    {
+     "q": "Which piece of the armor is the Word of God?",
+     "a": "The sword of the Spirit."
+    },
+    {
+     "q": "What does Psalm 62:8 tell us to do with our hearts?",
+     "a": "Pour them out before God."
+    }
+   ],
+   "journal": "What thought about yourself still belongs to the old you?",
+   "prayer": "Father, I won't be conformed to this world. I offer You my body as a living sacrifice, and I ask You to renew my mind. Help me catch every thought that doesn't line up with who You say I am, and replace it with Your truth. Calm my anxious thoughts with Your peace. Fill my mind with whatever is true, noble, right, pure, lovely and admirable. Transform me from the inside out so I can know and live Your good and perfect will. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Each day this week, catch one thought and replace it with a verse."
+     },
+     {
+      "level": "Medium",
+      "text": "For 7 days, write down one lie each day and the verse that replaces it, and speak the verse out loud."
+     },
+     {
+      "level": "Hard",
+      "text": "Memorize Romans 12:1–2 and Philippians 4:8, and go a week with no complaining."
+     }
+    ]
+   },
+   "talk": "What helps you most when your thoughts or feelings get loud?",
+   "deeper": "Colossians 3:1–17; a guided armor prayer; Psalm 13 and 42 for hard emotions",
+   "badge": null
+  },
+  {
+   "id": "seated-with-him",
+   "num": 15,
+   "title": "Seated With Him",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "You are seated with Christ, far above every power. Learn to use the authority He gave you.",
+   "hook": "\"Seated, not striving.\"",
+   "teachFrom": [
+    "Ephesians 1:19–23",
+    "Ephesians 2:4–6",
+    "Luke 10:17–20",
+    "Matthew 28:18–20",
+    "Mark 11:22–24"
+   ],
+   "memory": {
+    "ref": "Luke 10:19",
+    "text": "Behold, I give you authority to tread on serpents and scorpions, and over all the power of the enemy. Nothing will in any way hurt you."
+   },
+   "keyPoints": [
+    "All authority was given to Jesus, and He sends us in His name (Matthew 28:18–19).",
+    "You are seated with Him already (Ephesians 2:6). You fight from victory, not for it.",
+    "Authority is used by speaking: Jesus spoke to the storm, the fig tree and the fever. Speak to the mountain (Mark 11:23).",
+    "Rejoice most that your name is written in heaven (Luke 10:20)."
+   ],
+   "quiz": [
+    {
+     "q": "Where are you seated, according to Ephesians 2:6?",
+     "a": "With Christ in the heavenly places."
+    },
+    {
+     "q": "What authority did Jesus give in Luke 10:19?",
+     "a": "Authority over all the power of the enemy."
+    },
+    {
+     "q": "What did Jesus say to rejoice in most, in Luke 10:20?",
+     "a": "That your names are written in heaven."
+    },
+    {
+     "q": "How much authority was given to Jesus, according to Matthew 28:18?",
+     "a": "All authority in heaven and on earth."
+    },
+    {
+     "q": "How did Jesus use authority?",
+     "a": "He spoke to things: storms, fevers, fig trees and demons."
+    },
+    {
+     "q": "What does Mark 11:23 tell us to do with the mountain?",
+     "a": "Speak to it."
+    },
+    {
+     "q": "Where is Jesus seated, according to Ephesians 1:20–21?",
+     "a": "At God's right hand, far above every power."
+    }
+   ],
+   "journal": "Where have you been asking God to do something He told you to do in His name?",
+   "prayer": "Jesus, thank You that I am seated with You in heavenly places, far above every power and name. Thank You for the authority You gave me in Your name. I don't fight for victory. I fight from victory, because You already won. Teach me to use Your authority with confidence and in love: over sickness, fear and the works of the enemy. Keep me humble, keep me close to You, and let everything I do bring You glory. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write \"I am seated with Christ\" on a card and read it every morning this week."
+     },
+     {
+      "level": "Medium",
+      "text": "Speak to one problem in Jesus' name this week, out loud, and notice what happens."
+     },
+     {
+      "level": "Hard",
+      "text": "Pray with authority for someone else's situation, and follow up a week later."
+     }
+    ]
+   },
+   "talk": "How does knowing you're seated with Christ change how you pray?",
+   "deeper": "Ephesians 1 and 2 read in one sitting",
+   "badge": null
+  },
+  {
+   "id": "faith-speaks",
+   "num": 16,
+   "title": "Faith Speaks",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Faith comes by hearing God's Word, and it speaks. You believe in your heart and say it with your mouth.",
+   "hook": "\"Say to this mountain.\"",
+   "teachFrom": [
+    "Romans 10:8–10, 17",
+    "Mark 11:22–24",
+    "Hebrews 11:1, 6",
+    "2 Corinthians 4:13",
+    "Matthew 8:5–13"
+   ],
+   "memory": {
+    "ref": "Romans 10:17",
+    "text": "So faith comes by hearing, and hearing by the word of God."
+   },
+   "keyPoints": [
+    "Faith comes by hearing the Word. Feed on it and faith grows (Romans 10:17).",
+    "Faith is the evidence of what you can't see yet (Hebrews 11:1).",
+    "Faith speaks: \"I believed, and therefore I spoke\" (2 Corinthians 4:13). Jesus said to speak to the mountain (Mark 11:23).",
+    "The centurion believed Jesus' word was enough (Matthew 8:8). Faith trusts what God said, not what you see."
+   ],
+   "quiz": [
+    {
+     "q": "How does faith come, according to Romans 10:17?",
+     "a": "By hearing, and hearing by the Word of God."
+    },
+    {
+     "q": "What is faith, according to Hebrews 11:1?",
+     "a": "Assurance of things hoped for, proof of things not seen."
+    },
+    {
+     "q": "What is impossible without faith, according to Hebrews 11:6?",
+     "a": "Pleasing God."
+    },
+    {
+     "q": "What did Jesus say to do with the mountain?",
+     "a": "Speak to it."
+    },
+    {
+     "q": "Complete 2 Corinthians 4:13: \"I believed, and therefore...\"",
+     "a": "\"...I spoke.\""
+    },
+    {
+     "q": "What did the centurion ask Jesus to do in Matthew 8:8?",
+     "a": "Only speak the word, and his servant would be healed."
+    },
+    {
+     "q": "According to Romans 10:10, where do we believe and where do we confess?",
+     "a": "We believe with the heart and confess with the mouth."
+    }
+   ],
+   "journal": "What are you saying about your situation, and does it agree with God's Word?",
+   "prayer": "Lord, I believe Your Word over what I see. Faith comes by hearing, so I fill my ears and my heart with Your promises. Let my words agree with Yours. Set a guard over my mouth so I stop speaking fear, doubt and defeat over my life. Help me call things according to Your promises, not according to my circumstances. Grow my faith like a mustard seed that becomes a tree. Thank You that You are faithful to everything You have promised. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Find one promise for something you're facing and say it out loud each morning."
+     },
+     {
+      "level": "Medium",
+      "text": "Find 3 promises for something you're facing and speak them out loud every day for a week."
+     },
+     {
+      "level": "Hard",
+      "text": "Go a week without speaking negatively about your situation, and replace every complaint with a promise."
+     }
+    ]
+   },
+   "talk": "When did you see God keep a promise?",
+   "deeper": "Hebrews 11 read in one sitting",
+   "badge": null
+  },
+  {
+   "id": "led-by-the-spirit",
+   "num": 17,
+   "title": "Led by the Spirit",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "God's children are led by His Spirit. You can hear His voice.",
+   "hook": "\"My sheep hear My voice.\"",
+   "teachFrom": [
+    "Romans 8:14–16",
+    "John 10:27",
+    "John 16:13",
+    "Acts 8:29",
+    "Acts 13:2",
+    "Acts 16:6–10",
+    "1 Kings 19:11–12",
+    "Colossians 3:15"
+   ],
+   "memory": {
+    "ref": "John 10:27",
+    "text": "My sheep hear my voice, and I know them, and they follow me."
+   },
+   "keyPoints": [
+    "Being led by the Spirit is normal for every child of God (Romans 8:14).",
+    "He leads into all truth, and He never contradicts the Word (John 16:13).",
+    "He often speaks in a still, small voice, an inner knowing, or peace that rules your heart (1 Kings 19:12, Colossians 3:15).",
+    "In Acts, the Spirit told Philip where to go, set apart Paul and Barnabas, and redirected Paul to Macedonia.",
+    "Test what you hear: does it agree with Scripture, look like Jesus and bring peace?"
+   ],
+   "quiz": [
+    {
+     "q": "Who are the children of God, according to Romans 8:14?",
+     "a": "Those led by the Spirit of God."
+    },
+    {
+     "q": "What did Jesus say about His sheep in John 10:27?",
+     "a": "They hear His voice and follow Him."
+    },
+    {
+     "q": "What does the Spirit lead us into, according to John 16:13?",
+     "a": "All truth."
+    },
+    {
+     "q": "What does the Holy Spirit never contradict?",
+     "a": "God's Word."
+    },
+    {
+     "q": "How did God speak to Elijah in 1 Kings 19:12?",
+     "a": "In a still, small voice."
+    },
+    {
+     "q": "What did the Spirit tell Philip to do in Acts 8:29?",
+     "a": "Go near the chariot."
+    },
+    {
+     "q": "Name one way to test what you hear.",
+     "a": "Does it agree with Scripture, look like Jesus and bring peace?"
+    }
+   ],
+   "journal": "When have you sensed the Holy Spirit nudge you?",
+   "prayer": "Holy Spirit, I want to hear You. Jesus said His sheep know His voice, and I am one of His sheep. Quiet the noise around me and inside me. Speak to me through Your Word, through peace in my heart and through the gentle nudges I so often miss. Give me courage to obey even when I don't understand it all. Lead me step by step, and I will follow. Thank You that I never walk alone. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Each day, ask the Holy Spirit \"What do You want me to know today?\" and write it down."
+     },
+     {
+      "level": "Medium",
+      "text": "Spend 10 minutes in quiet each day for a week, write what you sense, and act on one nudge."
+     },
+     {
+      "level": "Hard",
+      "text": "Ask the Holy Spirit for an encouraging word for someone, and share it with them."
+     }
+    ]
+   },
+   "talk": "How do you tell God's voice from your own thoughts?",
+   "deeper": "every time the Spirit speaks in Acts",
+   "badge": null
+  },
+  {
+   "id": "no-condemnation",
+   "num": 18,
+   "title": "No Condemnation",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "You live under grace, not law. You are righteous because of Jesus, not because of your performance.",
+   "hook": "\"Not guilty.\"",
+   "teachFrom": [
+    "Romans 8:1–4",
+    "2 Corinthians 5:21",
+    "Romans 5:1–2, 17",
+    "Galatians 2:16–21",
+    "Galatians 5:1–4",
+    "Hebrews 10:14–22",
+    "Titus 2:11–12"
+   ],
+   "memory": {
+    "ref": "Romans 8:1",
+    "text": "There is therefore now no condemnation to those who are in Christ Jesus."
+   },
+   "keyPoints": [
+    "Righteousness is a gift you received, not a wage you earn (Romans 5:17, 2 Corinthians 5:21).",
+    "Trying to be right with God by keeping rules cuts you off from grace (Galatians 5:4).",
+    "Conviction from the Spirit draws you to God. Condemnation pushes you away, and it doesn't come from Him.",
+    "Grace isn't a license to sin. Grace teaches us to say no to ungodliness (Titus 2:11–12).",
+    "Come boldly to God with a clean conscience (Hebrews 10:22)."
+   ],
+   "quiz": [
+    {
+     "q": "How much condemnation is there for those in Christ, according to Romans 8:1?",
+     "a": "None."
+    },
+    {
+     "q": "What did God make us, according to 2 Corinthians 5:21?",
+     "a": "The righteousness of God in Christ."
+    },
+    {
+     "q": "What do we have with God, according to Romans 5:1?",
+     "a": "Peace."
+    },
+    {
+     "q": "What does Romans 5:17 call righteousness?",
+     "a": "A gift."
+    },
+    {
+     "q": "What happens when we try to be right with God by keeping the law, according to Galatians 5:4?",
+     "a": "We fall away from grace."
+    },
+    {
+     "q": "What does grace teach us, according to Titus 2?",
+     "a": "To say no to ungodliness."
+    },
+    {
+     "q": "What's the difference between conviction and condemnation?",
+     "a": "Conviction draws you to God. Condemnation pushes you away."
+    }
+   ],
+   "journal": "Where do you still try to earn God's love?",
+   "prayer": "Father, thank You that there is now no condemnation for me, because I am in Christ Jesus. I am righteous, not because of what I've done, but because of what Jesus did. I receive Your grace, and I let go of guilt, shame and the need to prove myself. When the accuser reminds me of my past, remind me of the cross. Teach me to run to You when I fall, not away from You. Let Your grace make me strong. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Each morning this week, say \"I am the righteousness of God in Christ.\""
+     },
+     {
+      "level": "Medium",
+      "text": "Write a letter from God to you based on Romans 8, and read it aloud."
+     },
+     {
+      "level": "Hard",
+      "text": "Read Galatians in one sitting and write down every lie about earning God's love that it answers."
+     }
+    ]
+   },
+   "talk": "What's the difference between conviction and condemnation in your life?",
+   "deeper": "Galatians read in one sitting",
+   "badge": null
+  },
+  {
+   "id": "pure-path",
+   "num": 19,
+   "title": "Pure Path",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Holiness isn't a list of rules. It's living as who you are now.",
+   "hook": "\"Clean hands, clear heart.\"",
+   "teachFrom": [
+    "1 Thessalonians 4:3–8",
+    "1 Corinthians 6:18–20",
+    "Psalm 119:9–11",
+    "Galatians 5:16–25"
+   ],
+   "memory": {
+    "ref": "1 Corinthians 6:19–20",
+    "text": "Or don't you know that your body is a temple of the Holy Spirit which is in you, which you have from God? You are not your own, for you were bought with a price."
+   },
+   "keyPoints": [
+    "Your body is the Holy Spirit's temple.",
+    "Walk by the Spirit and you won't fulfill the desires of the flesh (Galatians 5:16).",
+    "Set guardrails ahead of time and bring someone you trust into it."
+   ],
+   "quiz": [
+    {
+     "q": "Whose temple is your body?",
+     "a": "The Holy Spirit's."
+    },
+    {
+     "q": "What is God's will, according to 1 Thessalonians 4:3?",
+     "a": "Your sanctification. Stay away from sexual immorality."
+    },
+    {
+     "q": "What does 1 Corinthians 6:18 tell us to do with sexual immorality?",
+     "a": "Flee from it."
+    },
+    {
+     "q": "How can a young person keep their way pure, according to Psalm 119:9?",
+     "a": "By living according to God's Word."
+    },
+    {
+     "q": "How do we overcome the flesh, according to Galatians 5:16?",
+     "a": "By walking in the Spirit."
+    },
+    {
+     "q": "Name three fruits of the Spirit.",
+     "a": "Any three: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control."
+    },
+    {
+     "q": "Why are you not your own, according to 1 Corinthians 6:20?",
+     "a": "You were bought with a price."
+    }
+   ],
+   "journal": "What guardrail would protect you best right now?",
+   "prayer": "Holy Spirit, I belong to You. My body is Your temple. Keep my heart and my eyes pure. Give me the strength to walk away from what pulls me down, and the wisdom to set up guardrails before temptation comes. Where I've failed, wash me clean and lift my head. I want a heart that is fully Yours, with nothing hidden. Surround me with people who help me stay on the path, and let my life honor You. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Memorize Psalm 119:9–11."
+     },
+     {
+      "level": "Medium",
+      "text": "Set up one practical guardrail and tell your accountability partner."
+     },
+     {
+      "level": "Hard",
+      "text": "Do a 30-day reset with weekly check-ins with your accountability partner."
+     }
+    ]
+   },
+   "talk": "What helps you stay pure?",
+   "deeper": "Galatians 5",
+   "badge": null
+  },
+  {
+   "id": "gifted",
+   "num": 20,
+   "title": "Gifted",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "The Holy Spirit gives gifts to every believer, to build up others.",
+   "hook": "\"Made to build.\"",
+   "teachFrom": [
+    "1 Corinthians 12:4–11",
+    "Romans 12:6–8",
+    "1 Peter 4:10–11",
+    "1 Corinthians 14:1"
+   ],
+   "memory": {
+    "ref": "1 Peter 4:10",
+    "text": "As each has received a gift, employ it in serving one another, as good managers of the grace of God in its various forms."
+   },
+   "keyPoints": [
+    "Every believer has gifts from the same Spirit.",
+    "Eagerly desire spiritual gifts, especially prophecy (1 Corinthians 14:1).",
+    "Gifts are for serving others, and they grow as you use them."
+   ],
+   "quiz": [
+    {
+     "q": "Who gives the gifts?",
+     "a": "The Holy Spirit."
+    },
+    {
+     "q": "What are gifts for?",
+     "a": "Serving and building up others."
+    },
+    {
+     "q": "What does 1 Corinthians 14:1 tell us to desire, especially?",
+     "a": "Spiritual gifts, especially prophecy."
+    },
+    {
+     "q": "Name three gifts from 1 Corinthians 12:8–10.",
+     "a": "Any three: wisdom, knowledge, faith, healing, miracles, prophecy, discerning spirits, tongues, interpretation."
+    },
+    {
+     "q": "Name two gifts from Romans 12:6–8.",
+     "a": "Any two: prophecy, serving, teaching, encouraging, giving, leading, mercy."
+    },
+    {
+     "q": "What does 1 Peter 4:10 say to do with your gift?",
+     "a": "Use it to serve one another."
+    },
+    {
+     "q": "Who gets gifts, according to 1 Corinthians 12:7?",
+     "a": "Each one."
+    }
+   ],
+   "journal": "Where do people say you bring life? What do you love to do for others?",
+   "prayer": "Holy Spirit, thank You for the gifts You have placed in me. I don't want to bury them out of fear or comparison. Stir up Your gifts in me, the natural ones and the spiritual ones. Show me where You want me to serve, and give me joy in doing it. Let Your gifts flow through me to strengthen the church and to reach people who don't know You yet. I make myself available. Use me. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Ask three people what gift they see in you."
+     },
+     {
+      "level": "Medium",
+      "text": "Serve on a team at church for a month."
+     },
+     {
+      "level": "Hard",
+      "text": "Use a spiritual gift outside church, like praying for or prophesying over someone."
+     }
+    ]
+   },
+   "talk": "What gift do you see in someone else here?",
+   "deeper": "a spiritual gifts assessment",
+   "badge": {
+    "name": "Dorcas",
+    "ref": "Acts 9:36"
+   }
+  },
+  {
+   "id": "the-narrow-road",
+   "num": 21,
+   "title": "The Narrow Road",
+   "stage": "established",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Following Jesus costs something, and He is worth it.",
+   "hook": "\"Worth it.\"",
+   "teachFrom": [
+    "Acts 5:40–42",
+    "Matthew 7:13–14",
+    "2 Timothy 3:12",
+    "Romans 8:18, 35–39",
+    "James 1:2–4"
+   ],
+   "memory": {
+    "ref": "Romans 8:18",
+    "text": "For I consider that the sufferings of this present time are not worthy to be compared with the glory which will be revealed toward us."
+   },
+   "keyPoints": [
+    "The apostles rejoiced that they were counted worthy to suffer for His name.",
+    "Trials grow endurance and maturity (James 1:2–4).",
+    "Nothing can separate you from God's love (Romans 8:38–39)."
+   ],
+   "quiz": [
+    {
+     "q": "How did the apostles react to being beaten in Acts 5:41?",
+     "a": "They rejoiced that they were counted worthy to suffer for His name."
+    },
+    {
+     "q": "What does 2 Timothy 3:12 say will happen to all who live godly lives?",
+     "a": "They will be persecuted."
+    },
+    {
+     "q": "What does Matthew 7:14 say about the narrow gate?",
+     "a": "It leads to life, and few find it."
+    },
+    {
+     "q": "What can separate us from God's love, according to Romans 8:39?",
+     "a": "Nothing."
+    },
+    {
+     "q": "How should we count trials, according to James 1:2?",
+     "a": "As all joy."
+    },
+    {
+     "q": "What does the testing of faith produce, according to James 1:3?",
+     "a": "Endurance."
+    },
+    {
+     "q": "How does Paul compare our sufferings to the glory to come, in Romans 8:18?",
+     "a": "They aren't worth comparing."
+    }
+   ],
+   "journal": "What has following Jesus cost you, and what has it given you?",
+   "prayer": "Lord, the road is narrow, but it leads to life, and I choose it. Give me courage to stand for You, whatever it costs. When people misunderstand me or mock my faith, let me respond with love and not fear. Strengthen my brothers and sisters around the world who suffer for Your name. Keep me faithful when it's hard, and help me remember that You are with me in every trial. My life is Yours. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Pray this week for persecuted believers in another country."
+     },
+     {
+      "level": "Medium",
+      "text": "Stand for your faith in a hard moment, and write about it."
+     },
+     {
+      "level": "Hard",
+      "text": "Read a story of the persecuted church and share what it taught you with your circle."
+     }
+    ]
+   },
+   "talk": "When was it hard to follow Jesus, and how did He meet you?",
+   "deeper": "a story of the persecuted church",
+   "badge": {
+    "name": "Paul and Silas",
+    "ref": "Acts 16:25"
+   }
+  },
+  {
+   "id": "summit-story",
+   "num": 22,
+   "title": "Summit Story",
+   "stage": "established",
+   "milestone": false,
+   "finale": true,
+   "bigIdea": "Look back at how far God has brought you, and tell the story.",
+   "hook": "\"Look how far.\"",
+   "teachFrom": [
+    "Acts 7",
+    "Acts 22:1–16",
+    "Revelation 12:11",
+    "Psalm 66:16",
+    "1 Peter 3:15"
+   ],
+   "memory": {
+    "ref": "Revelation 12:11",
+    "text": "They overcame him because of the Lamb's blood, and because of the word of their testimony."
+   },
+   "keyPoints": [
+    "Stephen told the whole story of God's faithfulness, and Paul told his own story again and again.",
+    "Your testimony overcomes the enemy.",
+    "Be ready to share the hope you have, with gentleness (1 Peter 3:15).",
+    "A simple shape: before Jesus, meeting Jesus, life with Jesus."
+   ],
+   "quiz": [
+    {
+     "q": "How did they overcome, according to Revelation 12:11?",
+     "a": "By the blood of the Lamb and the word of their testimony."
+    },
+    {
+     "q": "What does 1 Peter 3:15 say to always be ready to do?",
+     "a": "Give an answer for the hope you have, with gentleness and respect."
+    },
+    {
+     "q": "What does Psalm 66:16 invite people to do?",
+     "a": "Come and hear what God has done for my soul."
+    },
+    {
+     "q": "What did Stephen do in Acts 7?",
+     "a": "He told the story of God's faithfulness through Israel's history."
+    },
+    {
+     "q": "Who did Paul tell his story to in Acts 22?",
+     "a": "A crowd in Jerusalem."
+    },
+    {
+     "q": "What is a simple shape for a testimony?",
+     "a": "Before Jesus, meeting Jesus, life with Jesus."
+    },
+    {
+     "q": "Why share your story?",
+     "a": "It points people to Jesus and overcomes the enemy."
+    }
+   ],
+   "journal": "Read back through My Story. What has God done?",
+   "prayer": "Thank You, God, for every step of this journey. You met me in the Garden, grew me in the Vineyard and brought me up this Mountain. I look back and see Your faithfulness everywhere. I am rooted, built up and established in my faith, and it's all because of You. Now use my story to bring others to You. Give me boldness to share what You've done, and let my testimony open doors for someone else's freedom. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Read back through My Story and write down three things God has done."
+     },
+     {
+      "level": "Medium",
+      "text": "Record a 3-minute testimony video and share it with your circle."
+     },
+     {
+      "level": "Hard",
+      "text": "Share your testimony with someone outside the church."
+     }
+    ]
+   },
+   "talk": "What's one part of your journey you never want to forget?",
+   "deeper": "Psalm 107",
+   "badge": {
+    "name": "Stephen",
+    "ref": "Acts 6:8"
+   }
+  },
+  {
+   "id": "go-light",
+   "num": 23,
+   "title": "Go Light",
+   "stage": "sent",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "You are sent. Share Jesus with the people already around you.",
+   "hook": "\"Already sent.\"",
+   "teachFrom": [
+    "Acts 1:8",
+    "Acts 8:26–40",
+    "Matthew 5:14–16",
+    "Romans 1:16",
+    "Colossians 4:5–6"
+   ],
+   "memory": {
+    "ref": "Romans 1:16",
+    "text": "For I am not ashamed of the Good News of Christ, for it is the power of God for salvation for everyone who believes."
+   },
+   "keyPoints": [
+    "The Holy Spirit gives you power to be a witness (Acts 1:8).",
+    "Philip followed the Spirit's lead to one person and shared Jesus from where the man was reading.",
+    "Start with your story and the people God has already placed near you.",
+    "The gospel is the power. Your job is to share it."
+   ],
+   "quiz": [
+    {
+     "q": "What does the Holy Spirit give you, according to Acts 1:8?",
+     "a": "Power to be a witness."
+    },
+    {
+     "q": "What did the Spirit tell Philip to do in Acts 8?",
+     "a": "Go near the chariot."
+    },
+    {
+     "q": "What is the power of God for salvation, according to Romans 1:16?",
+     "a": "The gospel."
+    },
+    {
+     "q": "What did Jesus call us in Matthew 5:14?",
+     "a": "The light of the world."
+    },
+    {
+     "q": "How should our speech be, according to Colossians 4:6?",
+     "a": "Gracious and seasoned with salt."
+    },
+    {
+     "q": "Where did Philip start when he shared Jesus?",
+     "a": "With the scripture the man was reading."
+    },
+    {
+     "q": "What happened when the official believed?",
+     "a": "He was baptized and went on his way rejoicing."
+    }
+   ],
+   "journal": "Write down three people you would love to see meet Jesus.",
+   "prayer": "Holy Spirit, lead me to someone today. Open my eyes to the people around me who need You: at work, at school, in my family and on my street. Give me boldness and love in equal measure. Give me the right words and the courage to speak them. Let my life shine so brightly that people ask about the hope I have. I'm not ashamed of the gospel, because it is Your power to save. Send me. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write down three people you'd love to see meet Jesus, and pray for them daily."
+     },
+     {
+      "level": "Medium",
+      "text": "Share your story or the gospel with one person."
+     },
+     {
+      "level": "Hard",
+      "text": "Share the gospel with three people this month and invite one to church."
+     }
+    ]
+   },
+   "talk": "What makes sharing your faith hard? What would make it easier?",
+   "deeper": "a simple way to share the gospel in three minutes",
+   "badge": {
+    "name": "Philip",
+    "ref": "Acts 8:35"
+   }
+  },
+  {
+   "id": "healing-hands",
+   "num": 24,
+   "title": "Healing Hands",
+   "stage": "sent",
+   "milestone": false,
+   "finale": false,
+   "bigIdea": "Jesus healed the sick and sent us to do the same. It's His will, His authority and His power working through you.",
+   "hook": "\"Such as I have.\"",
+   "teachFrom": [
+    "Mark 16:15–20",
+    "Matthew 10:7–8",
+    "Acts 3:1–16",
+    "Acts 10:38",
+    "James 5:14–16",
+    "1 Peter 2:24"
+   ],
+   "memory": {
+    "ref": "Mark 16:17–18",
+    "text": "These signs will accompany those who believe: in my name… they will lay hands on the sick, and they will recover."
+   },
+   "keyPoints": [
+    "The Word: God's will is shown in Jesus, who healed all who came to Him (Acts 10:38). Healing is part of what Jesus paid for (1 Peter 2:24).",
+    "Authority: Jesus gave us authority over sickness and sent us to heal (Matthew 10:8). Peter didn't ask God to heal. He spoke in Jesus' name (Acts 3:6).",
+    "Responsibility: we don't wait for the sick to come to church. Believers go to them, with compassion.",
+    "Union: the Spirit of the One who raised Jesus lives in you. You minister from union with Him, not from your own strength.",
+    "A simple way to pray: ask what's wrong, speak to it in Jesus' name, ask them to check it, and repeat. Always point them to Jesus."
+   ],
+   "quiz": [
+    {
+     "q": "What did Peter say to the man at the gate?",
+     "a": "\"In the name of Jesus Christ of Nazareth, get up and walk.\""
+    },
+    {
+     "q": "Who are the signs for, according to Mark 16:17?",
+     "a": "Those who believe."
+    },
+    {
+     "q": "What did Jesus tell the twelve to do in Matthew 10:8?",
+     "a": "Heal the sick, raise the dead, cleanse lepers and cast out demons."
+    },
+    {
+     "q": "What does 1 Peter 2:24 say about healing?",
+     "a": "By His wounds you were healed."
+    },
+    {
+     "q": "Who did Jesus heal in Acts 10:38?",
+     "a": "All who were oppressed by the devil."
+    },
+    {
+     "q": "Did Peter ask God to heal the man, or speak in Jesus' name?",
+     "a": "He spoke in Jesus' name."
+    },
+    {
+     "q": "What is a simple way to pray for healing?",
+     "a": "Ask what's wrong, speak to it in Jesus' name, have them check it, and repeat."
+    }
+   ],
+   "journal": "Who in your life needs healing right now?",
+   "prayer": "Jesus, fill me with Your compassion. You were moved when You saw people hurting, and You healed them. You said that believers would lay hands on the sick and they would recover, and I believe You. Let Your healing power flow through my hands. Take away my fear of what people will think, and give me boldness to pray. Use me to show people that You are the same yesterday, today and forever. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Read every healing in the Gospel of Luke this week."
+     },
+     {
+      "level": "Medium",
+      "text": "Pray for someone's healing, in person, and ask them to check."
+     },
+     {
+      "level": "Hard",
+      "text": "Pray for a stranger's healing in public, like at a store or a park."
+     }
+    ]
+   },
+   "talk": "What happened when you prayed? What did you learn?",
+   "deeper": "read every healing in the Gospel of Luke",
+   "badge": {
+    "name": "Peter and John",
+    "ref": "Acts 3:1"
+   }
+  },
+  {
+   "id": "pass-it-on",
+   "num": 25,
+   "title": "Pass It On",
+   "stage": "sent",
+   "milestone": false,
+   "finale": true,
+   "bigIdea": "The goal isn't just to be a disciple. It's to make disciples who make disciples.",
+   "hook": "\"Four generations.\"",
+   "teachFrom": [
+    "Matthew 28:18–20",
+    "2 Timothy 2:2",
+    "Acts 16:1–5",
+    "1 Thessalonians 2:8",
+    "Acts 19:9–10"
+   ],
+   "memory": {
+    "ref": "2 Timothy 2:2",
+    "text": "The things which you have heard from me among many witnesses, commit the same things to faithful men, who will be able to teach others also."
+   },
+   "keyPoints": [
+    "2 Timothy 2:2 shows four generations: Paul, Timothy, faithful people and others.",
+    "Paul shared his life, not just the message (1 Thessalonians 2:8).",
+    "You don't need to know everything. Walk one step ahead with someone.",
+    "Anothen gives you the path to walk them through."
+   ],
+   "quiz": [
+    {
+     "q": "How many generations are in 2 Timothy 2:2?",
+     "a": "Four."
+    },
+    {
+     "q": "What did Jesus tell us to do in Matthew 28:19?",
+     "a": "Go and make disciples of all nations."
+    },
+    {
+     "q": "What did Paul share besides the gospel, according to 1 Thessalonians 2:8?",
+     "a": "His own life."
+    },
+    {
+     "q": "Who did Paul take with him in Acts 16:1–3?",
+     "a": "Timothy."
+    },
+    {
+     "q": "What happened when Paul taught daily in Ephesus, in Acts 19:10?",
+     "a": "Everyone in Asia heard the word of the Lord."
+    },
+    {
+     "q": "What did Jesus promise in Matthew 28:20?",
+     "a": "To be with us always, to the end of the age."
+    },
+    {
+     "q": "Do you need to know everything to disciple someone?",
+     "a": "No. Walk one step ahead and point them to Jesus."
+    }
+   ],
+   "journal": "Who could you walk with through Anothen?",
+   "prayer": "Lord, someone walked with me so I could walk with You. Now give me someone to disciple. Show me who You've placed in my life to pour into. Make me faithful to pass on what I've received, the way Paul passed it on to Timothy. Give me patience, wisdom and love for the people I lead. Let what You've built in me be built in them, and through them in others. Let this go on for generations. In Jesus' name, amen.",
+   "challenge": {
+    "required": null,
+    "alt": null,
+    "options": [
+     {
+      "level": "Easy",
+      "text": "Write down the names of three people you could disciple, and pray for them this week."
+     },
+     {
+      "level": "Medium",
+      "text": "Invite someone to start Anothen and walk the Garden stage with them."
+     },
+     {
+      "level": "Hard",
+      "text": "Lead a discipleship circle of three or more through the Garden stage."
+     }
+    ]
+   },
+   "talk": "Who discipled you, and what did they do that made the difference?",
+   "deeper": "how to lead a discipleship circle",
+   "badge": {
+    "name": "Paul and Timothy",
+    "ref": "Acts 16:1–3"
+   }
+  }
+ ]
+}
