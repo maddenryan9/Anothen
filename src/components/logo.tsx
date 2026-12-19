@@ -1,11 +1,12 @@
 import { useId } from 'react';
-import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
-// The Anothen mark (master art in assets/brand): a gradient hexagon with a white
-// mountain "A" and a cross cut through it.
+// The Anothen mark (master art in assets/brand): one gradient line forms the
+// hexagon, the mountain "A" and the cross. The A's legs meet the frame and the
+// cross stem runs down to the bottom corner.
 const HEX = 'M256 52 L433 154 V358 L256 460 L79 358 V154 Z';
-const PEAK = 'M256 132 L358 366 H154 Z';
-const CROSS = 'M245 182 H267 V372 H245 Z M206 254 H306 V276 H206 Z';
+const LEGS = 'M152.9 400.6 L256 136 L359.1 400.6';
+const CROSS = 'M256 136 V460 M207 262 H305';
 
 export function Logo({ size = 48 }: { size?: number }) {
   // Unique gradient id: on web, a hidden screen's duplicate ids would break the gradient.
@@ -13,15 +14,18 @@ export function Logo({ size = 48 }: { size?: number }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 512 512">
       <Defs>
-        {/* one gradient across the whole mark, so the cross reads as a cut-out */}
-        <LinearGradient id={g} gradientUnits="userSpaceOnUse" x1="61" y1="34" x2="451" y2="478">
+        <LinearGradient id={g} gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="442" y2="472">
           <Stop offset="0" stopColor="#00e5ff" />
-          <Stop offset="1" stopColor="#7b3dff" />
+          <Stop offset="0.5" stopColor="#3d8bff" />
+          <Stop offset="1" stopColor="#8a3dff" />
         </LinearGradient>
       </Defs>
-      <Path d={HEX} fill={`url(#${g})`} stroke={`url(#${g})`} strokeWidth={36} strokeLinejoin="round" />
-      <Path d={PEAK} fill="#fff" stroke="#fff" strokeWidth={16} strokeLinejoin="round" />
-      <Path d={CROSS} fill={`url(#${g})`} />
+      {/* thicker line at small sizes so it stays crisp in the tab bar and header */}
+      <G fill="none" stroke={`url(#${g})`} strokeWidth={size < 40 ? 34 : 24} strokeLinecap="round" strokeLinejoin="round">
+        <Path d={HEX} />
+        <Path d={LEGS} />
+        <Path d={CROSS} />
+      </G>
     </Svg>
   );
 }

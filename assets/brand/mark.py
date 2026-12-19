@@ -1,18 +1,19 @@
-# Draws the Anothen logo family (Option 1, simplified 2026-12-19):
-# a gradient hexagon with a white mountain "A" and a cross cut through it.
+# Draws the Anothen logo family (2026-12-19, Ryan picked the line style, blended):
+# one gradient line forms the hexagon, the mountain "A" and the cross. The A's legs
+# meet the frame and the cross stem runs down to the bottom corner.
 #   python3 assets/brand/mark.py  -> writes the SVGs next to this file
 import pathlib
 HERE = pathlib.Path(__file__).parent
-GRAD = ('<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#00e5ff"/><stop offset="1" stop-color="#7b3dff"/></linearGradient>')
+GRAD = ('<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="442" y2="472">'
+        '<stop offset="0" stop-color="#00e5ff"/><stop offset="0.5" stop-color="#3d8bff"/><stop offset="1" stop-color="#8a3dff"/></linearGradient>')
 HEX = "M256 52 L433 154 V358 L256 460 L79 358 V154 Z"
-PEAK = "M256 132 L358 366 H154 Z"
-CROSS = "M245 182 H267 V372 H245 Z M206 254 H306 V276 H206 Z"
+LEGS = "M152.9 400.6 L256 136 L359.1 400.6"
+CROSS = "M256 136 V460 M207 262 H305"
+W = 24
 
-def mark(color="url(#g)", fg="#fff"):
-    return (f'<mask id="m"><rect width="512" height="512" fill="#fff"/><path d="{CROSS}" fill="#000"/></mask>'
-            f'<path d="{HEX}" fill="{color}" stroke="{color}" stroke-width="36" stroke-linejoin="round"/>'
-            f'<path d="{PEAK}" fill="{fg}" stroke="{fg}" stroke-width="16" stroke-linejoin="round" mask="url(#m)"/>')
+def mark(color="url(#g)"):
+    return (f'<g fill="none" stroke="{color}" stroke-width="{W}" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="{HEX}"/><path d="{LEGS}"/><path d="{CROSS}"/></g>')
 
 def svg(body, w=512, h=512):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
@@ -21,12 +22,8 @@ def svg(body, w=512, h=512):
 files = {
     "anothen-mark.svg": svg(mark()),
     "anothen-app-icon.svg": svg('<rect width="512" height="512" fill="#05070d"/>'
-                                '<g transform="translate(256 256) scale(0.78) translate(-256 -256)">' + mark() + '</g>'),
-    # one-color version: white hexagon, mountain and cross knocked out
-    "anothen-mark-mono.svg": svg(f'<mask id="k"><rect width="512" height="512" fill="#fff"/>'
-                                 f'<path d="{PEAK}" fill="#000" stroke="#000" stroke-width="16" stroke-linejoin="round"/>'
-                                 f'<path d="{CROSS}" fill="#fff"/></mask>'
-                                 f'<path d="{HEX}" fill="#fff" stroke="#fff" stroke-width="36" stroke-linejoin="round" mask="url(#k)"/>'),
+                                '<g transform="translate(256 256) scale(0.74) translate(-256 -256)">' + mark() + '</g>'),
+    "anothen-mark-mono.svg": svg(mark("#fff")),
     "android-foreground.svg": svg('<g transform="translate(256 256) scale(0.58) translate(-256 -256)">' + mark() + '</g>'),
     "android-background.svg": svg('<rect width="512" height="512" fill="#05070d"/>'),
     "anothen-lockup.svg": svg('<rect width="1600" height="512" fill="#05070d"/><g transform="translate(40 0)">' + mark() + '</g>'
