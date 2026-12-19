@@ -1,16 +1,16 @@
 // Anothen design tokens, matched to the prototype's neon look.
-// Color rules: cyan = actions, gold = milestones, magenta = community only.
+// Color rules: neon yellow-green (C.cyan, kept as the token name) = actions, gold = milestones, magenta = community only.
 export const C = {
   bg: '#010206',
   bg2: '#050b14',
   ink: '#eaf7f9',
   mute: '#8eaeb7',
   faint: '#4d6670',
-  glass: 'rgba(120,200,255,0.055)',
-  glass2: 'rgba(120,200,255,0.10)',
-  line: 'rgba(120,200,255,0.16)',
-  cyan: '#00f0ff',
-  mint: '#9ff8ff',
+  glass: 'rgba(190,255,150,0.055)',
+  glass2: 'rgba(190,255,150,0.10)',
+  line: 'rgba(190,255,150,0.16)',
+  cyan: '#c6ff3a',
+  mint: '#d9ffa8',
   magenta: '#ff2bd6',
   gold: '#ffd27a',
   violet: '#8f3bff',

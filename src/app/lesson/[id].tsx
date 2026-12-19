@@ -51,7 +51,7 @@ export default function LessonScreen() {
           <View style={{ flexDirection: 'row', gap: 4 }} accessibilityRole="tablist">
             {STEPS.map((x, j) => (
               <Pressable key={x.key} onPress={() => { tap(); setIdx(j); }} style={{ flex: 1, paddingVertical: 6 }} accessibilityLabel={`Step ${j + 1}, ${x.label}${p.steps[x.key] ? ', done' : ''}`}>
-                <View style={{ height: 4, borderRadius: 2, backgroundColor: p.steps[x.key] || done ? look.color : j === idx ? 'rgba(255,255,255,0.55)' : 'rgba(120,200,255,0.16)' }} />
+                <View style={{ height: 4, borderRadius: 2, backgroundColor: p.steps[x.key] || done ? look.color : j === idx ? 'rgba(255,255,255,0.55)' : 'rgba(190,255,150,0.16)' }} />
               </Pressable>
             ))}
           </View>

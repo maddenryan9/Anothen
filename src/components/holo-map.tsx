@@ -179,7 +179,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     const hemi = new THREE.HemisphereLight('#9fdcff', '#05121a', 0.7);
     const sun = new THREE.DirectionalLight('#fff1c9', 1.6);
     sun.position.set(2, 5, 3);
-    const rim = new THREE.DirectionalLight('#00f0ff', 0.6);
+    const rim = new THREE.DirectionalLight('#c6ff3a', 0.6);
     rim.position.set(-3, 1, -2);
     const summitLight = new THREE.PointLight('#ffd27a', 2.2, 3, 1.5);
     summitLight.position.set(0, HS * 1.08, 0);
@@ -321,7 +321,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
       scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.014, vertexColors: true })));
       // a pond at the foot of the garden
-      const pond = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), new THREE.MeshStandardMaterial({ color: '#0e6f86', emissive: '#00f0ff', emissiveIntensity: 0.25, roughness: 0.2, metalness: 0.4 }));
+      const pond = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), new THREE.MeshStandardMaterial({ color: '#0e6f86', emissive: '#c6ff3a', emissiveIntensity: 0.25, roughness: 0.2, metalness: 0.4 }));
       pond.rotation.x = -Math.PI / 2;
       pond.position.set(Math.cos(2.6) * 1.32, 0.005, Math.sin(2.6) * 1.32);
       scene.add(pond);
@@ -426,7 +426,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
 
     // ---- base platform ----
     {
-      const grid = new THREE.GridHelper(6, 24, '#00f0ff', '#00f0ff');
+      const grid = new THREE.GridHelper(6, 24, '#c6ff3a', '#c6ff3a');
       (grid.material as THREE.Material).transparent = true;
       (grid.material as THREE.Material).opacity = 0.07;
       grid.position.y = -0.01;
@@ -434,7 +434,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       [1.25, 1.42, 1.6].forEach((r, j) => {
         const pts: THREE.Vector3[] = [];
         for (let q = 0; q <= 128; q++) { const a = (q / 128) * Math.PI * 2; pts.push(new THREE.Vector3(r * Math.cos(a), -0.005, r * Math.sin(a))); }
-        scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#00f0ff', transparent: true, opacity: [0.5, 0.3, 0.18][j], blending: THREE.AdditiveBlending })));
+        scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: '#c6ff3a', transparent: true, opacity: [0.5, 0.3, 0.18][j], blending: THREE.AdditiveBlending })));
       });
     }
 
@@ -479,7 +479,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       nodePos.push(p);
       const si = STAGES.findIndex((s) => s.id === l.stage);
       const done = st0.done[i], cur = i === st0.current && !done, special = l.milestone || l.finale;
-      const color = cur ? '#00f0ff' : done ? STAGE_HEX[si] : '#22303f';
+      const color = cur ? '#c6ff3a' : done ? STAGE_HEX[si] : '#22303f';
       const geo = special ? new THREE.OctahedronGeometry(0.05, 0) : new THREE.SphereGeometry(0.034, 20, 14);
       const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
         color, emissive: done || cur ? color : STAGE_HEX[si], emissiveIntensity: done || cur ? 0.9 : 0.12, roughness: 0.35, metalness: 0.2,
@@ -506,7 +506,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
         scene.add(flag);
       }
       if (cur) {
-        curRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(0.6), color: '#00f0ff', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+        curRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(0.6), color: '#c6ff3a', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
         curRing.position.copy(p);
         scene.add(curRing);
       }
@@ -518,7 +518,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     });
 
     // "You are here": a floating hexagon above the current lesson
-    const avatar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 6), new THREE.MeshStandardMaterial({ color: '#00f0ff', emissive: '#00c8ff', emissiveIntensity: 1.2, metalness: 0.4, roughness: 0.25 }));
+    const avatar = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.012, 6), new THREE.MeshStandardMaterial({ color: '#c6ff3a', emissive: '#7dff3a', emissiveIntensity: 1.2, metalness: 0.4, roughness: 0.25 }));
     avatar.rotation.x = Math.PI / 2;
     const avatarLine = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.1, 4), new THREE.MeshBasicMaterial({ color: '#ffd27a' }));
     scene.add(avatar, avatarLine);

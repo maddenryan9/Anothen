@@ -21,7 +21,7 @@ export function StepRing({ done, size = 64, color = C.cyan, label }: {
             key={st.key}
             cx={size / 2} cy={size / 2} r={r}
             fill="none"
-            stroke={done[st.key] ? color : 'rgba(120,200,255,0.16)'}
+            stroke={done[st.key] ? color : 'rgba(190,255,150,0.16)'}
             strokeWidth={5}
             strokeLinecap="round"
             strokeDasharray={`${seg - gap} ${circ}`}

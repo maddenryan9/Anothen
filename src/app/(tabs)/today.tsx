@@ -64,7 +64,7 @@ export default function Today() {
             </View>
             <View style={{ flexDirection: 'row', gap: 4 }}>
               {STEPS.map((x) => (
-                <View key={x.key} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: p.steps[x.key] ? look.color : 'rgba(120,200,255,0.14)' }} />
+                <View key={x.key} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: p.steps[x.key] ? look.color : 'rgba(190,255,150,0.14)' }} />
               ))}
             </View>
             <Text style={{ fontFamily: F.bodySemi, color: C.mute }}>

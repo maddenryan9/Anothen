@@ -12,7 +12,7 @@ import { C, F, STAGE_LOOK } from '@/lib/theme';
 export default function Community() {
   const [view, setView] = useState<'rooms' | 'wall'>('rooms');
   return (
-    <Screen glow="rgba(255,43,214,0.14)" glow2="rgba(0,240,255,0.06)">
+    <Screen glow="rgba(255,43,214,0.14)" glow2="rgba(198,255,58,0.06)">
       <Eyebrow color={C.magenta}>Community</Eyebrow>
       <H1 style={{ marginTop: 6, marginBottom: 14 }}>You’re not alone</H1>
       <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>

@@ -25,6 +25,7 @@ def mark(color="url(#g)"):
         f'<g fill="none" stroke-width="{W}" stroke-linecap="round">'
         f'<path d="M256 136 V460" stroke="url(#sv)"/><path d="M207 262 H305" stroke="url(#sh)"/>'
         f'<path d="M256 250 V274" stroke="#fff"/></g>')
+    cross = ''  # Ryan (2026-12-19): all neon, no white
     return (f'<g fill="none" stroke="{color}" stroke-width="{W}" stroke-linecap="round" stroke-linejoin="round">'
             f'<path d="{HEX}"/><path d="{LEGS}"/><path d="{CROSS}"/></g>' + cross)
 
