@@ -14,6 +14,7 @@ export type LessonProgress = {
   completedAt?: string;
 };
 export type JournalEntry = { reflection: string; testimony: string; updatedAt: string };
+export type MomentEntry = { id: string; answer: string; doneAt: string };
 
 export type AppState = {
   name: string;
@@ -23,15 +24,21 @@ export type AppState = {
   progress: Record<string, LessonProgress>;
   journal: Record<string, JournalEntry>;
   activeDays: string[]; // yyyy-mm-dd days with any activity (for grace streaks)
+  moments: Record<string, MomentEntry>; // local yyyy-mm-dd -> today's 60-second moment
   sound: boolean;
 };
 
 const KEY = 'anothen-v1';
 const fresh = (): AppState => ({
-  name: '', email: '', answers: {}, onboarded: false, progress: {}, journal: {}, activeDays: [], sound: true,
+  name: '', email: '', answers: {}, onboarded: false, progress: {}, journal: {}, activeDays: [], moments: {}, sound: true,
 });
 const emptyProgress = (): LessonProgress => ({ steps: {}, quiz: {}, challenge: {} });
-const today = () => new Date().toISOString().slice(0, 10);
+// The person's local calendar day, yyyy-mm-dd.
+export function localDay(d = new Date()) {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+const today = () => localDay();
 
 type Ctx = {
   ready: boolean;
@@ -45,6 +52,7 @@ type Ctx = {
   patchProgress: (lessonId: string, fn: (p: LessonProgress) => void) => void;
   saveJournal: (lessonId: string, entry: Partial<JournalEntry>) => void;
   completeLesson: (lessonId: string) => void;
+  saveMoment: (momentId: string, answer: string) => void;
   signOut: () => Promise<void>;
   resetAll: () => Promise<void>;
 };
@@ -86,10 +94,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (!supabase || !session) return;
     const uid = session.user.id;
     (async () => {
-      const [prof, prog, jour] = await Promise.all([
+      const [prof, prog, jour, mom] = await Promise.all([
         supabase.from('profiles').select('*').eq('id', uid).maybeSingle(),
         supabase.from('lesson_progress').select('*').eq('user_id', uid),
         supabase.from('journal_entries').select('*').eq('user_id', uid),
+        supabase.from('daily_moments').select('*').eq('user_id', uid).order('day', { ascending: false }).limit(60),
       ]);
       setState((s) => {
         const n = { ...s, email: session.user.email ?? s.email };
@@ -111,15 +120,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         for (const r of jour.data ?? []) {
           journal[r.lesson_id] = { reflection: r.reflection, testimony: r.testimony, updatedAt: r.updated_at };
         }
-        return { ...n, progress, journal };
+        const moments = { ...s.moments };
+        for (const r of mom.data ?? []) moments[r.day] = { id: r.moment_id, answer: r.answer, doneAt: r.created_at };
+        const activeDays = [...new Set([...s.activeDays, ...Object.keys(moments)])].sort().slice(-400);
+        return { ...n, progress, journal, moments, activeDays };
       });
       setSyncedFor(uid);
     })();
   }, [session]);
 
   // Debounced write-through to Supabase.
-  const pending = useRef<{ progress: Set<string>; journal: Set<string>; profile: boolean }>({
-    progress: new Set(), journal: new Set(), profile: false,
+  const pending = useRef<{ progress: Set<string>; journal: Set<string>; moment: Set<string>; profile: boolean }>({
+    progress: new Set(), journal: new Set(), moment: new Set(), profile: false,
   });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flush = useCallback(async () => {
@@ -127,7 +139,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const uid = session.user.id;
     const s = stateRef.current;
     const p = pending.current;
-    pending.current = { progress: new Set(), journal: new Set(), profile: false };
+    pending.current = { progress: new Set(), journal: new Set(), moment: new Set(), profile: false };
     const jobs: PromiseLike<unknown>[] = [];
     if (p.profile) {
       jobs.push(supabase.from('profiles').update({ display_name: s.name, answers: s.answers, sound_on: s.sound }).eq('id', uid));
@@ -143,9 +155,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         user_id: uid, lesson_id: id, reflection: s.journal[id]?.reflection ?? '', testimony: s.journal[id]?.testimony ?? '',
       })), { onConflict: 'user_id,lesson_id' }));
     }
+    if (p.moment.size) {
+      jobs.push(supabase.from('daily_moments').upsert([...p.moment].filter((d) => s.moments[d]).map((d) => ({
+        user_id: uid, day: d, moment_id: s.moments[d].id, answer: s.moments[d].answer,
+      })), { onConflict: 'user_id,day' }));
+    }
     await Promise.all(jobs);
   }, [session]);
-  const queue = useCallback((kind: 'progress' | 'journal' | 'profile', id?: string) => {
+  const queue = useCallback((kind: 'progress' | 'journal' | 'moment' | 'profile', id?: string) => {
     if (!supabase) return;
     if (kind === 'profile') pending.current.profile = true;
     else if (id) pending.current[kind].add(id);
@@ -190,6 +207,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     patchProgress(lessonId, (p) => { p.completedAt = new Date().toISOString(); });
   }, [patchProgress]);
 
+  const saveMoment = useCallback((momentId: string, answer: string) => {
+    const d = today();
+    setState((s) => {
+      const n = structuredClone(s);
+      n.moments[d] = { id: momentId, answer, doneAt: n.moments[d]?.doneAt ?? new Date().toISOString() };
+      touchDay(n);
+      return n;
+    });
+    queue('moment', d);
+  }, [queue]);
+
   const signOut = useCallback(async () => {
     if (timer.current) { clearTimeout(timer.current); await flush(); }
     if (supabase) await supabase.auth.signOut();
@@ -202,9 +230,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Ctx>(() => ({
-    ready, synced: !session || syncedFor === session.user.id, state, session, update, setStep, patchProgress, saveJournal, completeLesson, signOut, resetAll,
+    ready, synced: !session || syncedFor === session.user.id, state, session, update, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll,
     progressOf: (id) => state.progress[id] ?? emptyProgress(),
-  }), [ready, syncedFor, state, session, update, setStep, patchProgress, saveJournal, completeLesson, signOut, resetAll]);
+  }), [ready, syncedFor, state, session, update, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll]);
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
@@ -246,9 +274,9 @@ export function graceStreak(s: AppState) {
   const days = new Set(s.activeDays);
   let streak = 0, graceUsed = 0;
   const d = new Date();
-  if (!days.has(d.toISOString().slice(0, 10))) d.setDate(d.getDate() - 1); // today not done yet is fine
+  if (!days.has(localDay(d))) d.setDate(d.getDate() - 1); // today not done yet is fine
   for (let i = 0; i < 400; i++) {
-    const k = d.toISOString().slice(0, 10);
+    const k = localDay(d);
     if (days.has(k)) streak++;
     else if (graceUsed < Math.floor(streak / 7) + 1 && streak > 0) graceUsed++;
     else break;

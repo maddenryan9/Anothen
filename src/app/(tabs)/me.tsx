@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
-import { Alert, Platform, Text, View } from 'react-native';
+import { Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { LESSONS, LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
+import { usePartners } from '@/lib/partners';
 import { currentLesson, doneCount, graceStreak, isDone, lightLevel, useStore } from '@/lib/store';
 import { cloudEnabled } from '@/lib/supabase';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
@@ -14,6 +15,7 @@ function confirm(msg: string, ok: () => void) {
 
 export default function Me() {
   const { state, session, signOut, resetAll, patchProgress } = useStore();
+  const partners = usePartners();
   const cur = currentLesson(state);
   const look = STAGE_LOOK[cur.stage];
   const badges = LESSONS.filter((l) => l.badge && isDone(state, l.id));
@@ -38,6 +40,21 @@ export default function Me() {
         <Stat n={String(graceStreak(state))} l="day streak" color={C.gold} />
         <Stat n={`${Math.round(lightLevel(state) * 100)}%`} l="light" color={look.color} />
       </View>
+
+      <Pressable onPress={() => router.push('/partner')} style={{ marginTop: 16 }}>
+        <Glass accent="rgba(255,43,214,0.4)" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Eyebrow color={C.magenta}>Discipleship partner</Eyebrow>
+            <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 16 }}>
+              {partners.partner ? `${partners.partner.otherName} walks with you` : 'Invite someone to walk with you'}
+            </Text>
+            {partners.disciples.length ? (
+              <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>You walk with {partners.disciples.map((d) => d.name).join(', ')}</Text>
+            ) : null}
+          </View>
+          <Text style={{ color: C.magenta, fontFamily: F.bodyBold }}>→</Text>
+        </Glass>
+      </Pressable>
 
       <Eyebrow color={C.gold}>{'\n'}Badges</Eyebrow>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>

@@ -2,7 +2,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
+import { DailyMoment } from '@/components/daily-moment';
 import { Logo } from '@/components/logo';
+import { PartnerToday } from '@/components/partner-cards';
 import { StepRing } from '@/components/step-ring';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
@@ -40,7 +42,11 @@ export default function Today() {
       </View>
 
       <Eyebrow color={look.color}>{greet()}{state.name ? `, ${state.name}` : ''}</Eyebrow>
-      <H1 style={{ marginTop: 6, marginBottom: 18 }}>Today’s step</H1>
+      <View style={{ marginTop: 12, gap: 12 }}>
+        <DailyMoment />
+        <PartnerToday />
+      </View>
+      <H1 style={{ marginTop: 22, marginBottom: 14 }}>Today’s step</H1>
 
       <Pressable onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: l.id, step: nStep } })}>
         <Glass accent={`rgba(${look.rgb},0.45)`} style={{ padding: 0, overflow: 'hidden' }}>

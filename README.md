@@ -23,7 +23,7 @@ rooms and testimony wall show sample content. That's enough to click through eve
 Use your **personal** Supabase account (not a work one).
 
 1. Create a project called `anothen` at supabase.com (free tier is fine).
-2. Open **SQL Editor**, paste the contents of `supabase/migrations/20261218000000_init.sql`, and run it.
+2. Open **SQL Editor** and run each file in `supabase/migrations/` in order (oldest first).
    (Or with the Supabase CLI: `supabase link` then `supabase db push`.)
 3. Copy `.env.example` to `.env` and fill in `EXPO_PUBLIC_SUPABASE_URL` and
    `EXPO_PUBLIC_SUPABASE_ANON_KEY` from **Project Settings → API**.
@@ -33,6 +33,20 @@ What the database holds: profiles (onboarding answers), lesson progress, My Stor
 stage rooms with live chat, and the testimony wall with "Praise God" reactions. Row level security
 keeps each person's progress and journal private, and a room only opens once you reach its stage
 (the Summit circle opens after Summit Story).
+
+## Daily 60-second moment
+
+Today opens with a short moment: one verse, a one-line prayer and one question, drawn from the
+person's current stage (12 per stage, a new one each day). Doing it counts toward the grace streak.
+Edit `tools/moments_source.py`, then run `npm run build-moments` to refresh the verse text from the
+World English Bible.
+
+## Discipleship partner
+
+Each person can invite one friend or mentor (Me → Discipleship partner). The partner enters a 6-letter
+code and then sees the person's progress, never their journal or moment answers. Partners get a card
+on Today when someone needs a nudge (3+ days away), seems stuck (10+ days on one lesson) or just
+finished a lesson, with one-tap encouragements. A mentor can walk with several people.
 
 ## Lesson videos (Cloudflare Stream)
 
