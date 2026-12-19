@@ -50,7 +50,8 @@
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "build:web": "expo export --platform web",
-    "import-guide": "python3 tools/import_guide.py tools/lesson-guide.txt src/content/lessons.json"
+    "import-guide": "python3 tools/import_guide.py tools/lesson-guide.txt src/content/lessons.json",
+    "build-moments": "npm pack world-english-bible --pack-destination /tmp && tar xzf /tmp/world-english-bible-*.tgz -C /tmp && python3 tools/build_moments.py /tmp/package/json src/content/moments.json"
   },
   "private": true
 }
