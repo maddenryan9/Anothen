@@ -8,7 +8,7 @@ import { PartnerToday } from '@/components/partner-cards';
 import { StepRing } from '@/components/step-ring';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
-import { currentLesson, doneCount, graceStreak, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
+import { currentLesson, graceStreak, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
 
 function greet() {
@@ -74,21 +74,6 @@ export default function Today() {
         </Glass>
       </Pressable>
 
-      <Glass style={{ marginTop: 16, gap: 6 }}>
-        <Eyebrow color={C.gold}>Memory verse · {l.memory.ref}</Eyebrow>
-        <Text style={{ fontFamily: F.serifItalic, color: C.ink, fontSize: 17, lineHeight: 27 }}>“{l.memory.text}”</Text>
-      </Glass>
-
-      <View style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
-        <Glass style={{ flex: 1, alignItems: 'center', gap: 2 }}>
-          <Text style={{ fontFamily: F.displayHeavy, fontSize: 26, color: C.ink }}>{doneCount(state)}</Text>
-          <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: C.mute }}>lessons done</Text>
-        </Glass>
-        <Glass style={{ flex: 1, alignItems: 'center', gap: 2 }}>
-          <Text style={{ fontFamily: F.displayHeavy, fontSize: 26, color: look.color }}>{stage.name}</Text>
-          <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: C.mute }}>current stage</Text>
-        </Glass>
-      </View>
     </Screen>
   );
 }
