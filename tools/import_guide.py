@@ -7,9 +7,10 @@ import json, re, sys
 src, out = sys.argv[1], sys.argv[2]
 lines = [l.strip() for l in open(src, encoding="utf-8").read().split("\n")]
 
-STAGE_RE = re.compile(r"^The (Garden|Vineyard|Mountain|Road) \(([^)]+)\), (.+)$")
+STAGE_RE = re.compile(r"^The (Garden|Vineyard|Ridge|Mountain|Summit|Road|Beacon) \(([^)]+)\), (.+)$")
 LESSON_RE = re.compile(r"^(\d+)\. (.+)$")
-STAGE_IDS = {"Garden": "rooted", "Vineyard": "growing", "Mountain": "established", "Road": "sent"}
+STAGE_IDS = {"Garden": "rooted", "Vineyard": "growing", "Ridge": "established", "Mountain": "established",
+             "Summit": "sent", "Road": "sent", "Beacon": "multiplying"}
 
 stages, lessons = [], []
 stage = lesson = None

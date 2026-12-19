@@ -9,7 +9,7 @@ import { StepRing } from '@/components/step-ring';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
 import { currentLesson, graceStreak, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
-import { C, F, STAGE_LOOK } from '@/lib/theme';
+import { C, F, STAGE_LOOK, TAGLINE } from '@/lib/theme';
 
 function greet() {
   const h = new Date().getHours();
@@ -42,6 +42,7 @@ export default function Today() {
       </View>
 
       <Eyebrow color={look.color}>{greet()}{state.name ? `, ${state.name}` : ''}</Eyebrow>
+      <Text style={{ fontFamily: F.serifItalic, color: C.mute, fontSize: 16, lineHeight: 24, marginTop: 6 }}>{TAGLINE}</Text>
       <View style={{ marginTop: 12, gap: 12 }}>
         <DailyMoment />
         <PartnerToday />
@@ -67,7 +68,7 @@ export default function Today() {
               ))}
             </View>
             <Text style={{ fontFamily: F.bodySemi, color: C.mute }}>
-              {allDone ? 'Lesson complete' : count === STEPS.length ? 'Finish the review to complete' : `Day ${stepIdx + 1} of 7 · ${STEPS[stepIdx].label}`}
+              {allDone ? 'Lesson complete' : count === STEPS.length ? 'Ready to complete' : `Step ${stepIdx + 1} of ${STEPS.length} · ${STEPS[stepIdx].label}`}
             </Text>
             <Button title={count === 0 ? 'Start' : 'Continue'} onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: l.id, step: nStep } })} />
           </LinearGradient>

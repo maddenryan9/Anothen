@@ -1,0 +1,4174 @@
+{
+ "translation": {
+  "code": "BSB",
+  "name": "Berean Standard Bible",
+  "notice": "Scripture from the Berean Standard Bible (BSB), public domain."
+ },
+ "lessons": {
+  "made-new": {
+   "memory": {
+    "ref": "2 Corinthians 5:17",
+    "verses": [
+     {
+      "c": 5,
+      "v": 17,
+      "t": "Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "2 Corinthians 5:17–21",
+     "verses": [
+      {
+       "c": 5,
+       "v": 17,
+       "t": "Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!"
+      },
+      {
+       "c": 5,
+       "v": 18,
+       "t": "All this is from God, who reconciled us to Himself through Christ and gave us the ministry of reconciliation:"
+      },
+      {
+       "c": 5,
+       "v": 19,
+       "t": "that God was reconciling the world to Himself in Christ, not counting men’s trespasses against them. And He has committed to us the message of reconciliation."
+      },
+      {
+       "c": 5,
+       "v": 20,
+       "t": "Therefore we are ambassadors for Christ, as though God were making His appeal through us. We implore you on behalf of Christ: Be reconciled to God."
+      },
+      {
+       "c": 5,
+       "v": 21,
+       "t": "God made Him who knew no sin to be sin on our behalf, so that in Him we might become the righteousness of God."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 6:1–11",
+     "verses": [
+      {
+       "c": 6,
+       "v": 1,
+       "t": "What then shall we say? Shall we continue in sin so that grace may increase?"
+      },
+      {
+       "c": 6,
+       "v": 2,
+       "t": "Certainly not! How can we who died to sin live in it any longer?"
+      },
+      {
+       "c": 6,
+       "v": 3,
+       "t": "Or aren’t you aware that all of us who were baptized into Christ Jesus were baptized into His death?"
+      },
+      {
+       "c": 6,
+       "v": 4,
+       "t": "We were therefore buried with Him through baptism into death, in order that, just as Christ was raised from the dead through the glory of the Father, we too may walk in newness of life."
+      },
+      {
+       "c": 6,
+       "v": 5,
+       "t": "For if we have been united with Him like this in His death, we will certainly also be united with Him in His resurrection."
+      },
+      {
+       "c": 6,
+       "v": 6,
+       "t": "We know that our old self was crucified with Him so that the body of sin might be rendered powerless, that we should no longer be slaves to sin."
+      },
+      {
+       "c": 6,
+       "v": 7,
+       "t": "For anyone who has died has been freed from sin."
+      },
+      {
+       "c": 6,
+       "v": 8,
+       "t": "Now if we died with Christ, we believe that we will also live with Him."
+      },
+      {
+       "c": 6,
+       "v": 9,
+       "t": "For we know that since Christ was raised from the dead, He cannot die again; death no longer has dominion over Him."
+      },
+      {
+       "c": 6,
+       "v": 10,
+       "t": "The death He died, He died to sin once for all; but the life He lives, He lives to God."
+      },
+      {
+       "c": 6,
+       "v": 11,
+       "t": "So you too must count yourselves dead to sin, but alive to God in Christ Jesus."
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 2:20",
+     "verses": [
+      {
+       "c": 2,
+       "v": 20,
+       "t": "I have been crucified with Christ, and I no longer live, but Christ lives in me. The life I live in the body, I live by faith in the Son of God, who loved me and gave Himself up for me."
+      }
+     ]
+    },
+    {
+     "ref": "Colossians 1:27",
+     "verses": [
+      {
+       "c": 1,
+       "v": 27,
+       "t": "To them God has chosen to make known among the Gentiles the glorious riches of this mystery, which is Christ in you, the hope of glory."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 8:26–40",
+     "verses": [
+      {
+       "c": 8,
+       "v": 26,
+       "t": "Now an angel of the Lord said to Philip, “Get up and go south to the desert road that goes down from Jerusalem to Gaza.”"
+      },
+      {
+       "c": 8,
+       "v": 27,
+       "t": "So he started out, and on his way he met an Ethiopian eunuch, a court official in charge of the entire treasury of Candace, queen of the Ethiopians. He had gone to Jerusalem to worship,"
+      },
+      {
+       "c": 8,
+       "v": 28,
+       "t": "and on his return was sitting in his chariot reading Isaiah the prophet."
+      },
+      {
+       "c": 8,
+       "v": 29,
+       "t": "The Spirit said to Philip, “Go over to that chariot and stay by it.”"
+      },
+      {
+       "c": 8,
+       "v": 30,
+       "t": "So Philip ran up and heard the man reading Isaiah the prophet. “Do you understand what you are reading?” Philip asked."
+      },
+      {
+       "c": 8,
+       "v": 31,
+       "t": "“How can I,” he said, “unless someone guides me?” And he invited Philip to come up and sit with him."
+      },
+      {
+       "c": 8,
+       "v": 32,
+       "t": "The eunuch was reading this passage of Scripture: “He was led like a sheep to the slaughter, and as a lamb before the shearer is silent, so He did not open His mouth."
+      },
+      {
+       "c": 8,
+       "v": 33,
+       "t": "In His humiliation He was deprived of justice. Who can recount His descendants? For His life was removed from the earth.”"
+      },
+      {
+       "c": 8,
+       "v": 34,
+       "t": "“Tell me,” said the eunuch, “who is the prophet talking about, himself or someone else?”"
+      },
+      {
+       "c": 8,
+       "v": 35,
+       "t": "Then Philip began with this very Scripture and told him the good news about Jesus."
+      },
+      {
+       "c": 8,
+       "v": 36,
+       "t": "As they traveled along the road and came to some water, the eunuch said, “Look, here is water! What is there to prevent me from being baptized?”"
+      },
+      {
+       "c": 8,
+       "v": 37,
+       "t": ""
+      },
+      {
+       "c": 8,
+       "v": 38,
+       "t": "And he gave orders to stop the chariot. Then both Philip and the eunuch went down into the water, and Philip baptized him."
+      },
+      {
+       "c": 8,
+       "v": 39,
+       "t": "When they came up out of the water, the Spirit of the Lord carried Philip away, and the eunuch saw him no more, but went on his way rejoicing."
+      },
+      {
+       "c": 8,
+       "v": 40,
+       "t": "But Philip appeared at Azotus and traveled through that region, preaching the gospel in all the towns until he came to Caesarea."
+      }
+     ]
+    }
+   ]
+  },
+  "the-exchange": {
+   "memory": {
+    "ref": "2 Corinthians 5:21",
+    "verses": [
+     {
+      "c": 5,
+      "v": 21,
+      "t": "God made Him who knew no sin to be sin on our behalf, so that in Him we might become the righteousness of God."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Isaiah 53:4–6",
+     "verses": [
+      {
+       "c": 53,
+       "v": 4,
+       "t": "Surely He took up our infirmities and carried our sorrows; yet we considered Him stricken, struck down by God, and afflicted."
+      },
+      {
+       "c": 53,
+       "v": 5,
+       "t": "But He was pierced for our transgressions, He was crushed for our iniquities; the punishment that brought us peace was upon Him, and by His stripes we are healed."
+      },
+      {
+       "c": 53,
+       "v": 6,
+       "t": "We all like sheep have gone astray, each one has turned to his own way; and the LORD has laid upon Him the iniquity of us all."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 5:21",
+     "verses": [
+      {
+       "c": 5,
+       "v": 21,
+       "t": "God made Him who knew no sin to be sin on our behalf, so that in Him we might become the righteousness of God."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 5:6–11",
+     "verses": [
+      {
+       "c": 5,
+       "v": 6,
+       "t": "For at just the right time, while we were still powerless, Christ died for the ungodly."
+      },
+      {
+       "c": 5,
+       "v": 7,
+       "t": "Very rarely will anyone die for a righteous man, though for a good man someone might possibly dare to die."
+      },
+      {
+       "c": 5,
+       "v": 8,
+       "t": "But God proves His love for us in this: While we were still sinners, Christ died for us."
+      },
+      {
+       "c": 5,
+       "v": 9,
+       "t": "Therefore, since we have now been justified by His blood, how much more shall we be saved from wrath through Him!"
+      },
+      {
+       "c": 5,
+       "v": 10,
+       "t": "For if, when we were enemies of God, we were reconciled to Him through the death of His Son, how much more, having been reconciled, shall we be saved through His life!"
+      },
+      {
+       "c": 5,
+       "v": 11,
+       "t": "Not only that, but we also rejoice in God through our Lord Jesus Christ, through whom we have now received reconciliation."
+      }
+     ]
+    },
+    {
+     "ref": "1 Peter 2:24",
+     "verses": [
+      {
+       "c": 2,
+       "v": 24,
+       "t": "He Himself bore our sins in His body on the tree, so that we might die to sin and live to righteousness. “By His stripes you are healed.”"
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 3:13–14",
+     "verses": [
+      {
+       "c": 3,
+       "v": 13,
+       "t": "Christ redeemed us from the curse of the law by becoming a curse for us. For it is written: “Cursed is everyone who is hung on a tree.”"
+      },
+      {
+       "c": 3,
+       "v": 14,
+       "t": "He redeemed us in order that the blessing promised to Abraham would come to the Gentiles in Christ Jesus, so that by faith we might receive the promise of the Spirit."
+      }
+     ]
+    },
+    {
+     "ref": "Ephesians 2:8–9",
+     "verses": [
+      {
+       "c": 2,
+       "v": 8,
+       "t": "For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God,"
+      },
+      {
+       "c": 2,
+       "v": 9,
+       "t": "not by works, so that no one can boast."
+      }
+     ]
+    }
+   ]
+  },
+  "adopted": {
+   "memory": {
+    "ref": "Romans 8:15",
+    "verses": [
+     {
+      "c": 8,
+      "v": 15,
+      "t": "For you did not receive a spirit of slavery that returns you to fear, but you received the Spirit of adoption to sonship, by whom we cry, “Abba! Father!”"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Romans 8:14–17",
+     "verses": [
+      {
+       "c": 8,
+       "v": 14,
+       "t": "For all who are led by the Spirit of God are sons of God."
+      },
+      {
+       "c": 8,
+       "v": 15,
+       "t": "For you did not receive a spirit of slavery that returns you to fear, but you received the Spirit of adoption to sonship, by whom we cry, “Abba! Father!”"
+      },
+      {
+       "c": 8,
+       "v": 16,
+       "t": "The Spirit Himself testifies with our spirit that we are God’s children."
+      },
+      {
+       "c": 8,
+       "v": 17,
+       "t": "And if we are children, then we are heirs: heirs of God and co-heirs with Christ—if indeed we suffer with Him, so that we may also be glorified with Him."
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 4:4–7",
+     "verses": [
+      {
+       "c": 4,
+       "v": 4,
+       "t": "But when the time had fully come, God sent His Son, born of a woman, born under the law,"
+      },
+      {
+       "c": 4,
+       "v": 5,
+       "t": "to redeem those under the law, that we might receive our adoption as sons."
+      },
+      {
+       "c": 4,
+       "v": 6,
+       "t": "And because you are sons, God sent the Spirit of His Son into our hearts, crying out, “Abba, Father!”"
+      },
+      {
+       "c": 4,
+       "v": 7,
+       "t": "So you are no longer a slave, but a son; and since you are a son, you are also an heir through God."
+      }
+     ]
+    },
+    {
+     "ref": "Ephesians 1:3–14",
+     "verses": [
+      {
+       "c": 1,
+       "v": 3,
+       "t": "Blessed be the God and Father of our Lord Jesus Christ, who has blessed us in Christ with every spiritual blessing in the heavenly realms."
+      },
+      {
+       "c": 1,
+       "v": 4,
+       "t": "For He chose us in Him before the foundation of the world to be holy and blameless in His presence. In love"
+      },
+      {
+       "c": 1,
+       "v": 5,
+       "t": "He predestined us for adoption as His sons through Jesus Christ, according to the good pleasure of His will,"
+      },
+      {
+       "c": 1,
+       "v": 6,
+       "t": "to the praise of His glorious grace, which He has freely given us in the Beloved One."
+      },
+      {
+       "c": 1,
+       "v": 7,
+       "t": "In Him we have redemption through His blood, the forgiveness of our trespasses, according to the riches of His grace"
+      },
+      {
+       "c": 1,
+       "v": 8,
+       "t": "that He lavished on us with all wisdom and understanding."
+      },
+      {
+       "c": 1,
+       "v": 9,
+       "t": "And He has made known to us the mystery of His will according to His good pleasure, which He purposed in Christ"
+      },
+      {
+       "c": 1,
+       "v": 10,
+       "t": "as a plan for the fullness of time, to bring all things in heaven and on earth together in Christ."
+      },
+      {
+       "c": 1,
+       "v": 11,
+       "t": "In Him we were also chosen as God’s own, having been predestined according to the plan of Him who works out everything by the counsel of His will,"
+      },
+      {
+       "c": 1,
+       "v": 12,
+       "t": "in order that we, who were the first to hope in Christ, would be for the praise of His glory."
+      },
+      {
+       "c": 1,
+       "v": 13,
+       "t": "And in Him, having heard and believed the word of truth—the gospel of your salvation—you were sealed with the promised Holy Spirit,"
+      },
+      {
+       "c": 1,
+       "v": 14,
+       "t": "who is the pledge of our inheritance until the redemption of those who are God’s possession, to the praise of His glory."
+      }
+     ]
+    },
+    {
+     "ref": "John 1:12",
+     "verses": [
+      {
+       "c": 1,
+       "v": 12,
+       "t": "But to all who did receive Him, to those who believed in His name, He gave the right to become children of God—"
+      }
+     ]
+    },
+    {
+     "ref": "1 John 3:1",
+     "verses": [
+      {
+       "c": 3,
+       "v": 1,
+       "t": "Behold what manner of love the Father has given to us, that we should be called children of God. And that is what we are! The reason the world does not know us is that it did not know Him."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 6:18",
+     "verses": [
+      {
+       "c": 6,
+       "v": 18,
+       "t": "And: “I will be a Father to you, and you will be My sons and daughters, says the Lord Almighty.”"
+      }
+     ]
+    }
+   ]
+  },
+  "turn-around": {
+   "memory": {
+    "ref": "1 John 1:9",
+    "verses": [
+     {
+      "c": 1,
+      "v": 9,
+      "t": "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Luke 15:11–32",
+     "verses": [
+      {
+       "c": 15,
+       "v": 11,
+       "t": "Then Jesus said, “There was a man who had two sons."
+      },
+      {
+       "c": 15,
+       "v": 12,
+       "t": "The younger son said to him, ‘Father, give me my share of the estate.’ So he divided his property between them."
+      },
+      {
+       "c": 15,
+       "v": 13,
+       "t": "After a few days, the younger son got everything together and journeyed to a distant country, where he squandered his wealth in wild living."
+      },
+      {
+       "c": 15,
+       "v": 14,
+       "t": "After he had spent all he had, a severe famine swept through that country, and he began to be in need."
+      },
+      {
+       "c": 15,
+       "v": 15,
+       "t": "So he went and hired himself out to a citizen of that country, who sent him into his fields to feed the pigs."
+      },
+      {
+       "c": 15,
+       "v": 16,
+       "t": "He longed to fill his belly with the pods the pigs were eating, but no one would give him a thing."
+      },
+      {
+       "c": 15,
+       "v": 17,
+       "t": "Finally he came to his senses and said, ‘How many of my father’s hired servants have plenty of food, but here I am, starving to death!"
+      },
+      {
+       "c": 15,
+       "v": 18,
+       "t": "I will get up and go back to my father and say to him, “Father, I have sinned against heaven and against you."
+      },
+      {
+       "c": 15,
+       "v": 19,
+       "t": "I am no longer worthy to be called your son. Make me like one of your hired servants.”’"
+      },
+      {
+       "c": 15,
+       "v": 20,
+       "t": "So he got up and went to his father. But while he was still in the distance, his father saw him and was filled with compassion. He ran to his son, embraced him, and kissed him."
+      },
+      {
+       "c": 15,
+       "v": 21,
+       "t": "The son declared, ‘Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.’"
+      },
+      {
+       "c": 15,
+       "v": 22,
+       "t": "But the father said to his servants, ‘Quick! Bring the best robe and put it on him. Put a ring on his finger and sandals on his feet."
+      },
+      {
+       "c": 15,
+       "v": 23,
+       "t": "Bring the fattened calf and kill it. Let us feast and celebrate."
+      },
+      {
+       "c": 15,
+       "v": 24,
+       "t": "For this son of mine was dead and is alive again! He was lost and is found!’ So they began to celebrate."
+      },
+      {
+       "c": 15,
+       "v": 25,
+       "t": "Meanwhile the older son was in the field, and as he approached the house, he heard music and dancing."
+      },
+      {
+       "c": 15,
+       "v": 26,
+       "t": "So he called one of the servants and asked what was going on."
+      },
+      {
+       "c": 15,
+       "v": 27,
+       "t": "‘Your brother has returned,’ he said, ‘and your father has killed the fattened calf, because he has him back safe and sound.’"
+      },
+      {
+       "c": 15,
+       "v": 28,
+       "t": "The older son became angry and refused to go in. So his father came out and pleaded with him."
+      },
+      {
+       "c": 15,
+       "v": 29,
+       "t": "But he answered his father, ‘Look, all these years I have served you and never disobeyed a commandment of yours. Yet you never gave me even a young goat so I could celebrate with my friends."
+      },
+      {
+       "c": 15,
+       "v": 30,
+       "t": "But when this son of yours returns from squandering your wealth with prostitutes, you kill the fattened calf for him!’"
+      },
+      {
+       "c": 15,
+       "v": 31,
+       "t": "‘Son, you are always with me,’ the father said, ‘and all that is mine is yours."
+      },
+      {
+       "c": 15,
+       "v": 32,
+       "t": "But it was fitting to celebrate and be glad, because this brother of yours was dead and is alive again; he was lost and is found.’”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 3:19",
+     "verses": [
+      {
+       "c": 3,
+       "v": 19,
+       "t": "Repent, then, and turn back, so that your sins may be wiped away,"
+      }
+     ]
+    },
+    {
+     "ref": "1 John 1:9",
+     "verses": [
+      {
+       "c": 1,
+       "v": 9,
+       "t": "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 6:12–15",
+     "verses": [
+      {
+       "c": 6,
+       "v": 12,
+       "t": "And forgive us our debts, as we also have forgiven our debtors."
+      },
+      {
+       "c": 6,
+       "v": 13,
+       "t": "And lead us not into temptation, but deliver us from the evil one.’"
+      },
+      {
+       "c": 6,
+       "v": 14,
+       "t": "For if you forgive men their trespasses, your heavenly Father will also forgive you."
+      },
+      {
+       "c": 6,
+       "v": 15,
+       "t": "But if you do not forgive men their trespasses, neither will your Father forgive yours."
+      }
+     ]
+    },
+    {
+     "ref": "Ephesians 4:31–32",
+     "verses": [
+      {
+       "c": 4,
+       "v": 31,
+       "t": "Get rid of all bitterness, rage and anger, outcry and slander, along with every form of malice."
+      },
+      {
+       "c": 4,
+       "v": 32,
+       "t": "Be kind and tenderhearted to one another, forgiving each other just as in Christ God forgave you."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 6:12–13",
+     "verses": [
+      {
+       "c": 6,
+       "v": 12,
+       "t": "Therefore do not let sin reign in your mortal body so that you obey its desires."
+      },
+      {
+       "c": 6,
+       "v": 13,
+       "t": "Do not present the parts of your body to sin as instruments of wickedness, but present yourselves to God as those who have been brought from death to life; and present the parts of your body to Him as instruments of righteousness."
+      }
+     ]
+    }
+   ]
+  },
+  "fire-power": {
+   "memory": {
+    "ref": "Acts 1:8",
+    "verses": [
+     {
+      "c": 1,
+      "v": 8,
+      "t": "But you will receive power when the Holy Spirit comes upon you, and you will be My witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Acts 1:4–8",
+     "verses": [
+      {
+       "c": 1,
+       "v": 4,
+       "t": "And while they were gathered together, He commanded them: “Do not leave Jerusalem, but wait for the gift the Father promised, which you have heard Me discuss."
+      },
+      {
+       "c": 1,
+       "v": 5,
+       "t": "For John baptized with water, but in a few days you will be baptized with the Holy Spirit.”"
+      },
+      {
+       "c": 1,
+       "v": 6,
+       "t": "So when they came together, they asked Him, “Lord, will You at this time restore the kingdom to Israel?”"
+      },
+      {
+       "c": 1,
+       "v": 7,
+       "t": "Jesus replied, “It is not for you to know times or seasons that the Father has fixed by His own authority."
+      },
+      {
+       "c": 1,
+       "v": 8,
+       "t": "But you will receive power when the Holy Spirit comes upon you, and you will be My witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 2:1–21, 38–39",
+     "verses": [
+      {
+       "c": 2,
+       "v": 1,
+       "t": "When the day of Pentecost came, they were all together in one place."
+      },
+      {
+       "c": 2,
+       "v": 2,
+       "t": "Suddenly a sound like a mighty rushing wind came from heaven and filled the whole house where they were sitting."
+      },
+      {
+       "c": 2,
+       "v": 3,
+       "t": "They saw tongues like flames of fire that separated and came to rest on each of them."
+      },
+      {
+       "c": 2,
+       "v": 4,
+       "t": "And they were all filled with the Holy Spirit and began to speak in other tongues as the Spirit enabled them."
+      },
+      {
+       "c": 2,
+       "v": 5,
+       "t": "Now there were dwelling in Jerusalem God-fearing Jews from every nation under heaven."
+      },
+      {
+       "c": 2,
+       "v": 6,
+       "t": "And when this sound rang out, a crowd came together in bewilderment, because each one heard them speaking his own language."
+      },
+      {
+       "c": 2,
+       "v": 7,
+       "t": "Astounded and amazed, they asked, “Are not all these who are speaking Galileans?"
+      },
+      {
+       "c": 2,
+       "v": 8,
+       "t": "How is it then that each of us hears them in his own native language?"
+      },
+      {
+       "c": 2,
+       "v": 9,
+       "t": "Parthians, Medes, and Elamites; residents of Mesopotamia, Judea and Cappadocia, Pontus and Asia,"
+      },
+      {
+       "c": 2,
+       "v": 10,
+       "t": "Phrygia and Pamphylia, Egypt and the parts of Libya near Cyrene; visitors from Rome,"
+      },
+      {
+       "c": 2,
+       "v": 11,
+       "t": "both Jews and converts to Judaism; Cretans and Arabs—we hear them declaring the wonders of God in our own tongues!”"
+      },
+      {
+       "c": 2,
+       "v": 12,
+       "t": "Astounded and perplexed, they asked one another, “What does this mean?”"
+      },
+      {
+       "c": 2,
+       "v": 13,
+       "t": "But others mocked them and said, “They are drunk on new wine!”"
+      },
+      {
+       "c": 2,
+       "v": 14,
+       "t": "Then Peter stood up with the Eleven, lifted up his voice, and addressed the crowd: “Men of Judea and all who dwell in Jerusalem, let this be known to you, and listen carefully to my words."
+      },
+      {
+       "c": 2,
+       "v": 15,
+       "t": "These men are not drunk, as you suppose. It is only the third hour of the day!"
+      },
+      {
+       "c": 2,
+       "v": 16,
+       "t": "No, this is what was spoken by the prophet Joel:"
+      },
+      {
+       "c": 2,
+       "v": 17,
+       "t": "‘In the last days, God says, I will pour out My Spirit on all people. Your sons and daughters will prophesy, your young men will see visions, your old men will dream dreams."
+      },
+      {
+       "c": 2,
+       "v": 18,
+       "t": "Even on My menservants and maidservants I will pour out My Spirit in those days, and they will prophesy."
+      },
+      {
+       "c": 2,
+       "v": 19,
+       "t": "I will show wonders in the heavens above and signs on the earth below, blood and fire and billows of smoke."
+      },
+      {
+       "c": 2,
+       "v": 20,
+       "t": "The sun will be turned to darkness, and the moon to blood, before the coming of the great and glorious Day of the Lord."
+      },
+      {
+       "c": 2,
+       "v": 21,
+       "t": "And everyone who calls on the name of the Lord will be saved.’"
+      },
+      {
+       "c": 2,
+       "v": 38,
+       "t": "Peter replied, “Repent and be baptized, every one of you, in the name of Jesus Christ for the forgiveness of your sins, and you will receive the gift of the Holy Spirit."
+      },
+      {
+       "c": 2,
+       "v": 39,
+       "t": "This promise belongs to you and your children and to all who are far off—to all whom the Lord our God will call to Himself.”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 19:1–6",
+     "verses": [
+      {
+       "c": 19,
+       "v": 1,
+       "t": "While Apollos was at Corinth, Paul passed through the interior and came to Ephesus. There he found some disciples"
+      },
+      {
+       "c": 19,
+       "v": 2,
+       "t": "and asked them, “Did you receive the Holy Spirit when you became believers?” “No,” they answered, “we have not even heard that there is a Holy Spirit.”"
+      },
+      {
+       "c": 19,
+       "v": 3,
+       "t": "“Into what, then, were you baptized?” Paul asked. “The baptism of John,” they replied."
+      },
+      {
+       "c": 19,
+       "v": 4,
+       "t": "Paul explained: “John’s baptism was a baptism of repentance. He told the people to believe in the One coming after him, that is, in Jesus.”"
+      },
+      {
+       "c": 19,
+       "v": 5,
+       "t": "On hearing this, they were baptized into the name of the Lord Jesus."
+      },
+      {
+       "c": 19,
+       "v": 6,
+       "t": "And when Paul laid his hands on them, the Holy Spirit came upon them, and they spoke in tongues and prophesied."
+      }
+     ]
+    },
+    {
+     "ref": "Luke 11:9–13",
+     "verses": [
+      {
+       "c": 11,
+       "v": 9,
+       "t": "So I tell you: Ask, and it will be given to you; seek, and you will find; knock, and the door will be opened to you."
+      },
+      {
+       "c": 11,
+       "v": 10,
+       "t": "For everyone who asks receives; he who seeks finds; and to him who knocks, the door will be opened."
+      },
+      {
+       "c": 11,
+       "v": 11,
+       "t": "What father among you, if his son asks for a fish, will give him a snake instead?"
+      },
+      {
+       "c": 11,
+       "v": 12,
+       "t": "Or if he asks for an egg, will give him a scorpion?"
+      },
+      {
+       "c": 11,
+       "v": 13,
+       "t": "So if you who are evil know how to give good gifts to your children, how much more will your Father in heaven give the Holy Spirit to those who ask Him!”"
+      }
+     ]
+    },
+    {
+     "ref": "John 14:16–17",
+     "verses": [
+      {
+       "c": 14,
+       "v": 16,
+       "t": "And I will ask the Father, and He will give you another Advocate to be with you forever—"
+      },
+      {
+       "c": 14,
+       "v": 17,
+       "t": "the Spirit of truth. The world cannot receive Him, because it neither sees Him nor knows Him. But you do know Him, for He abides with you and will be in you."
+      }
+     ]
+    }
+   ]
+  },
+  "daily-bread": {
+   "memory": {
+    "ref": "Psalm 119:105",
+    "verses": [
+     {
+      "c": 119,
+      "v": 105,
+      "t": "Your word is a lamp to my feet and a light to my path."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Psalm 1",
+     "verses": [
+      {
+       "c": 1,
+       "v": 1,
+       "t": "Blessed is the man who does not walk in the counsel of the wicked, or set foot on the path of sinners, or sit in the seat of mockers."
+      },
+      {
+       "c": 1,
+       "v": 2,
+       "t": "But his delight is in the Law of the LORD, and on His law he meditates day and night."
+      },
+      {
+       "c": 1,
+       "v": 3,
+       "t": "He is like a tree planted by streams of water, yielding its fruit in season, whose leaf does not wither, and who prospers in all he does."
+      },
+      {
+       "c": 1,
+       "v": 4,
+       "t": "Not so the wicked! For they are like chaff driven off by the wind."
+      },
+      {
+       "c": 1,
+       "v": 5,
+       "t": "Therefore the wicked will not stand in the judgment, nor sinners in the assembly of the righteous."
+      },
+      {
+       "c": 1,
+       "v": 6,
+       "t": "For the LORD guards the path of the righteous, but the way of the wicked will perish."
+      }
+     ]
+    },
+    {
+     "ref": "Psalm 119:89, 97–105",
+     "verses": [
+      {
+       "c": 119,
+       "v": 89,
+       "t": "Your word, O LORD, is everlasting; it is firmly fixed in the heavens."
+      },
+      {
+       "c": 119,
+       "v": 97,
+       "t": "Oh, how I love Your law! All day long it is my meditation."
+      },
+      {
+       "c": 119,
+       "v": 98,
+       "t": "Your commandments make me wiser than my enemies, for they are always with me."
+      },
+      {
+       "c": 119,
+       "v": 99,
+       "t": "I have more insight than all my teachers, for Your testimonies are my meditation."
+      },
+      {
+       "c": 119,
+       "v": 100,
+       "t": "I discern more than the elders, for I obey Your precepts."
+      },
+      {
+       "c": 119,
+       "v": 101,
+       "t": "I have kept my feet from every evil path, that I may keep Your word."
+      },
+      {
+       "c": 119,
+       "v": 102,
+       "t": "I have not departed from Your ordinances, for You Yourself have taught me."
+      },
+      {
+       "c": 119,
+       "v": 103,
+       "t": "How sweet are Your words to my taste—sweeter than honey in my mouth!"
+      },
+      {
+       "c": 119,
+       "v": 104,
+       "t": "I gain understanding from Your precepts; therefore I hate every false way."
+      },
+      {
+       "c": 119,
+       "v": 105,
+       "t": "Your word is a lamp to my feet and a light to my path."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 4:4",
+     "verses": [
+      {
+       "c": 4,
+       "v": 4,
+       "t": "But Jesus answered, “It is written: ‘Man shall not live on bread alone, but on every word that comes from the mouth of God.’”"
+      }
+     ]
+    },
+    {
+     "ref": "2 Timothy 3:16–17",
+     "verses": [
+      {
+       "c": 3,
+       "v": 16,
+       "t": "All Scripture is God-breathed and is useful for instruction, for conviction, for correction, and for training in righteousness,"
+      },
+      {
+       "c": 3,
+       "v": 17,
+       "t": "so that the man of God may be complete, fully equipped for every good work."
+      }
+     ]
+    },
+    {
+     "ref": "Joshua 1:8",
+     "verses": [
+      {
+       "c": 1,
+       "v": 8,
+       "t": "This Book of the Law must not depart from your mouth; meditate on it day and night, so that you may be careful to do everything written in it. For then you will prosper and succeed in all you do."
+      }
+     ]
+    }
+   ]
+  },
+  "look-at-jesus": {
+   "memory": {
+    "ref": "John 14:9",
+    "verses": [
+     {
+      "c": 14,
+      "v": 9,
+      "t": "Jesus replied, “Philip, I have been with you all this time, and still you do not know Me? Anyone who has seen Me has seen the Father. How can you say, ‘Show us the Father’?"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "John 14:7–11",
+     "verses": [
+      {
+       "c": 14,
+       "v": 7,
+       "t": "If you had known Me, you would know My Father as well. From now on you do know Him and have seen Him.”"
+      },
+      {
+       "c": 14,
+       "v": 8,
+       "t": "Philip said to Him, “Lord, show us the Father, and that will be enough for us.”"
+      },
+      {
+       "c": 14,
+       "v": 9,
+       "t": "Jesus replied, “Philip, I have been with you all this time, and still you do not know Me? Anyone who has seen Me has seen the Father. How can you say, ‘Show us the Father’?"
+      },
+      {
+       "c": 14,
+       "v": 10,
+       "t": "Do you not believe that I am in the Father and the Father is in Me? The words I say to you, I do not speak on My own. Instead, it is the Father dwelling in Me, performing His works."
+      },
+      {
+       "c": 14,
+       "v": 11,
+       "t": "Believe Me that I am in the Father and the Father is in Me—or at least believe on account of the works themselves."
+      }
+     ]
+    },
+    {
+     "ref": "Hebrews 1:1–3",
+     "verses": [
+      {
+       "c": 1,
+       "v": 1,
+       "t": "On many past occasions and in many different ways, God spoke to our fathers through the prophets."
+      },
+      {
+       "c": 1,
+       "v": 2,
+       "t": "But in these last days He has spoken to us by His Son, whom He appointed heir of all things, and through whom He made the universe."
+      },
+      {
+       "c": 1,
+       "v": 3,
+       "t": "The Son is the radiance of God’s glory and the exact representation of His nature, upholding all things by His powerful word. After He had provided purification for sins, He sat down at the right hand of the Majesty on high."
+      }
+     ]
+    },
+    {
+     "ref": "Colossians 1:15–19",
+     "verses": [
+      {
+       "c": 1,
+       "v": 15,
+       "t": "The Son is the image of the invisible God, the firstborn over all creation."
+      },
+      {
+       "c": 1,
+       "v": 16,
+       "t": "For in Him all things were created, things in heaven and on earth, visible and invisible, whether thrones or dominions or rulers or authorities. All things were created through Him and for Him."
+      },
+      {
+       "c": 1,
+       "v": 17,
+       "t": "He is before all things, and in Him all things hold together."
+      },
+      {
+       "c": 1,
+       "v": 18,
+       "t": "And He is the head of the body, the church; He is the beginning and firstborn from among the dead, so that in all things He may have preeminence."
+      },
+      {
+       "c": 1,
+       "v": 19,
+       "t": "For God was pleased to have all His fullness dwell in Him,"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 10:38",
+     "verses": [
+      {
+       "c": 10,
+       "v": 38,
+       "t": "how God anointed Jesus of Nazareth with the Holy Spirit and with power, and how Jesus went around doing good and healing all who were oppressed by the devil, because God was with Him."
+      }
+     ]
+    },
+    {
+     "ref": "John 5:19",
+     "verses": [
+      {
+       "c": 5,
+       "v": 19,
+       "t": "So Jesus replied, “Truly, truly, I tell you, the Son can do nothing by Himself, unless He sees the Father doing it. For whatever the Father does, the Son also does."
+      }
+     ]
+    }
+   ]
+  },
+  "truth-wins": {
+   "memory": {
+    "ref": "John 8:32",
+    "verses": [
+     {
+      "c": 8,
+      "v": 32,
+      "t": "Then you will know the truth, and the truth will set you free.”"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "John 8:31–32",
+     "verses": [
+      {
+       "c": 8,
+       "v": 31,
+       "t": "So He said to the Jews who had believed Him, “If you continue in My word, you are truly My disciples."
+      },
+      {
+       "c": 8,
+       "v": 32,
+       "t": "Then you will know the truth, and the truth will set you free.”"
+      }
+     ]
+    },
+    {
+     "ref": "John 17:17",
+     "verses": [
+      {
+       "c": 17,
+       "v": 17,
+       "t": "Sanctify them by the truth; Your word is truth."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 12:2",
+     "verses": [
+      {
+       "c": 12,
+       "v": 2,
+       "t": "Do not be conformed to this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what is the good, pleasing, and perfect will of God."
+      }
+     ]
+    },
+    {
+     "ref": "Hebrews 11:1, 6",
+     "verses": [
+      {
+       "c": 11,
+       "v": 1,
+       "t": "Now faith is the assurance of what we hope for and the certainty of what we do not see."
+      },
+      {
+       "c": 11,
+       "v": 6,
+       "t": "And without faith it is impossible to please God. For anyone who approaches Him must believe that He exists and that He rewards those who earnestly seek Him."
+      }
+     ]
+    },
+    {
+     "ref": "Psalm 119:9–16",
+     "verses": [
+      {
+       "c": 119,
+       "v": 9,
+       "t": "How can a young man keep his way pure? By guarding it according to Your word."
+      },
+      {
+       "c": 119,
+       "v": 10,
+       "t": "With all my heart I have sought You; do not let me stray from Your commandments."
+      },
+      {
+       "c": 119,
+       "v": 11,
+       "t": "I have hidden Your word in my heart that I might not sin against You."
+      },
+      {
+       "c": 119,
+       "v": 12,
+       "t": "Blessed are You, O LORD; teach me Your statutes."
+      },
+      {
+       "c": 119,
+       "v": 13,
+       "t": "With my lips I proclaim all the judgments of Your mouth."
+      },
+      {
+       "c": 119,
+       "v": 14,
+       "t": "I rejoice in the way of Your testimonies as much as in all riches."
+      },
+      {
+       "c": 119,
+       "v": 15,
+       "t": "I will meditate on Your precepts and regard Your ways."
+      },
+      {
+       "c": 119,
+       "v": 16,
+       "t": "I will delight in Your statutes; I will not forget Your word."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 4:1–11",
+     "verses": [
+      {
+       "c": 4,
+       "v": 1,
+       "t": "Then Jesus was led by the Spirit into the wilderness to be tempted by the devil."
+      },
+      {
+       "c": 4,
+       "v": 2,
+       "t": "After fasting forty days and forty nights, He was hungry."
+      },
+      {
+       "c": 4,
+       "v": 3,
+       "t": "The tempter came to Him and said, “If You are the Son of God, tell these stones to become bread.”"
+      },
+      {
+       "c": 4,
+       "v": 4,
+       "t": "But Jesus answered, “It is written: ‘Man shall not live on bread alone, but on every word that comes from the mouth of God.’”"
+      },
+      {
+       "c": 4,
+       "v": 5,
+       "t": "Then the devil took Him to the holy city and set Him on the pinnacle of the temple."
+      },
+      {
+       "c": 4,
+       "v": 6,
+       "t": "“If You are the Son of God,” he said, “throw Yourself down. For it is written: ‘He will command His angels concerning You, and they will lift You up in their hands, so that You will not strike Your foot against a stone.’”"
+      },
+      {
+       "c": 4,
+       "v": 7,
+       "t": "Jesus replied, “It is also written: ‘Do not put the Lord your God to the test.’”"
+      },
+      {
+       "c": 4,
+       "v": 8,
+       "t": "Again, the devil took Him to a very high mountain and showed Him all the kingdoms of the world and their glory."
+      },
+      {
+       "c": 4,
+       "v": 9,
+       "t": "“All this I will give You,” he said, “if You will fall down and worship me.”"
+      },
+      {
+       "c": 4,
+       "v": 10,
+       "t": "“Away from Me, Satan!” Jesus told him. “For it is written: ‘Worship the Lord your God and serve Him only.’”"
+      },
+      {
+       "c": 4,
+       "v": 11,
+       "t": "Then the devil left Him, and angels came and ministered to Him."
+      }
+     ]
+    }
+   ]
+  },
+  "open-line": {
+   "memory": {
+    "ref": "Philippians 4:6",
+    "verses": [
+     {
+      "c": 4,
+      "v": 6,
+      "t": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Matthew 6:5–18",
+     "verses": [
+      {
+       "c": 6,
+       "v": 5,
+       "t": "And when you pray, do not be like the hypocrites. For they love to pray standing in the synagogues and on the street corners to be seen by men. Truly I tell you, they already have their full reward."
+      },
+      {
+       "c": 6,
+       "v": 6,
+       "t": "But when you pray, go into your inner room, shut your door, and pray to your Father, who is unseen. And your Father, who sees what is done in secret, will reward you."
+      },
+      {
+       "c": 6,
+       "v": 7,
+       "t": "And when you pray, do not babble on like pagans, for they think that by their many words they will be heard."
+      },
+      {
+       "c": 6,
+       "v": 8,
+       "t": "Do not be like them, for your Father knows what you need before you ask Him."
+      },
+      {
+       "c": 6,
+       "v": 9,
+       "t": "So then, this is how you should pray: ‘Our Father in heaven, hallowed be Your name."
+      },
+      {
+       "c": 6,
+       "v": 10,
+       "t": "Your kingdom come, Your will be done, on earth as it is in heaven."
+      },
+      {
+       "c": 6,
+       "v": 11,
+       "t": "Give us this day our daily bread."
+      },
+      {
+       "c": 6,
+       "v": 12,
+       "t": "And forgive us our debts, as we also have forgiven our debtors."
+      },
+      {
+       "c": 6,
+       "v": 13,
+       "t": "And lead us not into temptation, but deliver us from the evil one.’"
+      },
+      {
+       "c": 6,
+       "v": 14,
+       "t": "For if you forgive men their trespasses, your heavenly Father will also forgive you."
+      },
+      {
+       "c": 6,
+       "v": 15,
+       "t": "But if you do not forgive men their trespasses, neither will your Father forgive yours."
+      },
+      {
+       "c": 6,
+       "v": 16,
+       "t": "When you fast, do not be somber like the hypocrites, for they disfigure their faces to show men they are fasting. Truly I tell you, they already have their full reward."
+      },
+      {
+       "c": 6,
+       "v": 17,
+       "t": "But when you fast, anoint your head and wash your face,"
+      },
+      {
+       "c": 6,
+       "v": 18,
+       "t": "so that your fasting will not be obvious to men, but only to your Father, who is unseen. And your Father, who sees what is done in secret, will reward you."
+      }
+     ]
+    },
+    {
+     "ref": "Philippians 4:6–7",
+     "verses": [
+      {
+       "c": 4,
+       "v": 6,
+       "t": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God."
+      },
+      {
+       "c": 4,
+       "v": 7,
+       "t": "And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."
+      }
+     ]
+    },
+    {
+     "ref": "1 Thessalonians 5:16–18",
+     "verses": [
+      {
+       "c": 5,
+       "v": 16,
+       "t": "Rejoice at all times."
+      },
+      {
+       "c": 5,
+       "v": 17,
+       "t": "Pray without ceasing."
+      },
+      {
+       "c": 5,
+       "v": 18,
+       "t": "Give thanks in every circumstance, for this is God’s will for you in Christ Jesus."
+      }
+     ]
+    },
+    {
+     "ref": "Luke 18:1–8",
+     "verses": [
+      {
+       "c": 18,
+       "v": 1,
+       "t": "Then Jesus told them a parable about their need to pray at all times and not lose heart:"
+      },
+      {
+       "c": 18,
+       "v": 2,
+       "t": "“In a certain town there was a judge who neither feared God nor respected men."
+      },
+      {
+       "c": 18,
+       "v": 3,
+       "t": "And there was a widow in that town who kept appealing to him, ‘Give me justice against my adversary.’"
+      },
+      {
+       "c": 18,
+       "v": 4,
+       "t": "For a while he refused, but later he said to himself, ‘Though I neither fear God nor respect men,"
+      },
+      {
+       "c": 18,
+       "v": 5,
+       "t": "yet because this widow keeps pestering me, I will give her justice. Otherwise, she will wear me out with her perpetual requests.’”"
+      },
+      {
+       "c": 18,
+       "v": 6,
+       "t": "And the Lord said, “Listen to the words of the unjust judge."
+      },
+      {
+       "c": 18,
+       "v": 7,
+       "t": "Will not God bring about justice for His elect who cry out to Him day and night? Will He delay in helping them?"
+      },
+      {
+       "c": 18,
+       "v": 8,
+       "t": "I tell you, He will promptly carry out justice on their behalf. Nevertheless, when the Son of Man comes, will He find faith on earth?”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 16:25–26",
+     "verses": [
+      {
+       "c": 16,
+       "v": 25,
+       "t": "About midnight Paul and Silas were praying and singing hymns to God, and the other prisoners were listening to them."
+      },
+      {
+       "c": 16,
+       "v": 26,
+       "t": "Suddenly a strong earthquake shook the foundations of the prison. At once all the doors flew open and everyone’s chains came loose."
+      }
+     ]
+    },
+    {
+     "ref": "Psalm 100",
+     "verses": [
+      {
+       "c": 100,
+       "v": 1,
+       "t": "A Psalm of thanksgiving. Make a joyful noise to the LORD, all the earth."
+      },
+      {
+       "c": 100,
+       "v": 2,
+       "t": "Serve the LORD with gladness; come into His presence with joyful songs."
+      },
+      {
+       "c": 100,
+       "v": 3,
+       "t": "Know that the LORD is God. It is He who made us, and we are His; we are His people, and the sheep of His pasture."
+      },
+      {
+       "c": 100,
+       "v": 4,
+       "t": "Enter His gates with thanksgiving and His courts with praise; give thanks to Him and bless His name."
+      },
+      {
+       "c": 100,
+       "v": 5,
+       "t": "For the LORD is good, and His loving devotion endures forever; His faithfulness continues to all generations."
+      }
+     ]
+    }
+   ]
+  },
+  "the-table": {
+   "memory": {
+    "ref": "Acts 2:42",
+    "verses": [
+     {
+      "c": 2,
+      "v": 42,
+      "t": "They devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of bread and to prayer."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Acts 2:42–47",
+     "verses": [
+      {
+       "c": 2,
+       "v": 42,
+       "t": "They devoted themselves to the apostles’ teaching and to the fellowship, to the breaking of bread and to prayer."
+      },
+      {
+       "c": 2,
+       "v": 43,
+       "t": "A sense of awe came over everyone, and the apostles performed many wonders and signs."
+      },
+      {
+       "c": 2,
+       "v": 44,
+       "t": "All the believers were together and had everything in common."
+      },
+      {
+       "c": 2,
+       "v": 45,
+       "t": "Selling their possessions and goods, they shared with anyone who was in need."
+      },
+      {
+       "c": 2,
+       "v": 46,
+       "t": "With one accord they continued to meet daily in the temple courts and to break bread from house to house, sharing their meals with gladness and sincerity of heart,"
+      },
+      {
+       "c": 2,
+       "v": 47,
+       "t": "praising God and enjoying the favor of all the people. And the Lord added to their number daily those who were being saved."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 4:32–37",
+     "verses": [
+      {
+       "c": 4,
+       "v": 32,
+       "t": "The multitude of believers was one in heart and soul. No one claimed that any of his possessions was his own, but they shared everything they owned."
+      },
+      {
+       "c": 4,
+       "v": 33,
+       "t": "With great power the apostles continued to give their testimony about the resurrection of the Lord Jesus. And abundant grace was upon them all."
+      },
+      {
+       "c": 4,
+       "v": 34,
+       "t": "There were no needy ones among them, because those who owned lands or houses would sell their property, bring the proceeds from the sales,"
+      },
+      {
+       "c": 4,
+       "v": 35,
+       "t": "and lay them at the apostles’ feet for distribution to anyone as he had need."
+      },
+      {
+       "c": 4,
+       "v": 36,
+       "t": "Joseph, a Levite from Cyprus, whom the apostles called Barnabas (meaning Son of Encouragement),"
+      },
+      {
+       "c": 4,
+       "v": 37,
+       "t": "sold a field he owned, brought the money, and laid it at the apostles’ feet."
+      }
+     ]
+    },
+    {
+     "ref": "1 Corinthians 11:23–26",
+     "verses": [
+      {
+       "c": 11,
+       "v": 23,
+       "t": "For I received from the Lord what I also passed on to you: The Lord Jesus, on the night He was betrayed, took bread,"
+      },
+      {
+       "c": 11,
+       "v": 24,
+       "t": "and when He had given thanks, He broke it and said, “This is My body, which is for you; do this in remembrance of Me.”"
+      },
+      {
+       "c": 11,
+       "v": 25,
+       "t": "In the same way, after supper He took the cup, saying, “This cup is the new covenant in My blood; do this, as often as you drink it, in remembrance of Me.”"
+      },
+      {
+       "c": 11,
+       "v": 26,
+       "t": "For as often as you eat this bread and drink this cup, you proclaim the Lord’s death until He comes."
+      }
+     ]
+    },
+    {
+     "ref": "Hebrews 10:24–25",
+     "verses": [
+      {
+       "c": 10,
+       "v": 24,
+       "t": "And let us consider how to spur one another on to love and good deeds."
+      },
+      {
+       "c": 10,
+       "v": 25,
+       "t": "Let us not neglect meeting together, as some have made a habit, but let us encourage one another, and all the more as you see the Day approaching."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 9:6–8",
+     "verses": [
+      {
+       "c": 9,
+       "v": 6,
+       "t": "Remember this: Whoever sows sparingly will also reap sparingly, and whoever sows generously will also reap generously."
+      },
+      {
+       "c": 9,
+       "v": 7,
+       "t": "Each one should give what he has decided in his heart to give, not out of regret or compulsion. For God loves a cheerful giver."
+      },
+      {
+       "c": 9,
+       "v": 8,
+       "t": "And God is able to make all grace abound to you, so that in all things, at all times, having all that you need, you will abound in every good work."
+      }
+     ]
+    }
+   ]
+  },
+  "love-walk": {
+   "memory": {
+    "ref": "John 13:35",
+    "verses": [
+     {
+      "c": 13,
+      "v": 35,
+      "t": "By this everyone will know that you are My disciples, if you love one another.”"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "John 13:34–35",
+     "verses": [
+      {
+       "c": 13,
+       "v": 34,
+       "t": "A new commandment I give you: Love one another. As I have loved you, so you also must love one another."
+      },
+      {
+       "c": 13,
+       "v": 35,
+       "t": "By this everyone will know that you are My disciples, if you love one another.”"
+      }
+     ]
+    },
+    {
+     "ref": "1 Corinthians 13:1–8",
+     "verses": [
+      {
+       "c": 13,
+       "v": 1,
+       "t": "If I speak in the tongues of men and of angels, but have not love, I am only a ringing gong or a clanging cymbal."
+      },
+      {
+       "c": 13,
+       "v": 2,
+       "t": "If I have the gift of prophecy and can fathom all mysteries and all knowledge, and if I have absolute faith so as to move mountains, but have not love, I am nothing."
+      },
+      {
+       "c": 13,
+       "v": 3,
+       "t": "If I give all I possess to the poor and exult in the surrender of my body, but have not love, I gain nothing."
+      },
+      {
+       "c": 13,
+       "v": 4,
+       "t": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud."
+      },
+      {
+       "c": 13,
+       "v": 5,
+       "t": "It is not rude, it is not self-seeking, it is not easily angered, it keeps no account of wrongs."
+      },
+      {
+       "c": 13,
+       "v": 6,
+       "t": "Love takes no pleasure in evil, but rejoices in the truth."
+      },
+      {
+       "c": 13,
+       "v": 7,
+       "t": "It bears all things, believes all things, hopes all things, endures all things."
+      },
+      {
+       "c": 13,
+       "v": 8,
+       "t": "Love never fails. But where there are prophecies, they will cease; where there are tongues, they will be restrained; where there is knowledge, it will be dismissed."
+      }
+     ]
+    },
+    {
+     "ref": "1 John 4:7–19",
+     "verses": [
+      {
+       "c": 4,
+       "v": 7,
+       "t": "Beloved, let us love one another, because love comes from God. Everyone who loves has been born of God and knows God."
+      },
+      {
+       "c": 4,
+       "v": 8,
+       "t": "Whoever does not love does not know God, because God is love."
+      },
+      {
+       "c": 4,
+       "v": 9,
+       "t": "This is how God’s love was revealed among us: God sent His one and only Son into the world, so that we might live through Him."
+      },
+      {
+       "c": 4,
+       "v": 10,
+       "t": "And love consists in this: not that we loved God, but that He loved us and sent His Son as the atoning sacrifice for our sins."
+      },
+      {
+       "c": 4,
+       "v": 11,
+       "t": "Beloved, if God so loved us, we also ought to love one another."
+      },
+      {
+       "c": 4,
+       "v": 12,
+       "t": "No one has ever seen God; but if we love one another, God remains in us, and His love is perfected in us."
+      },
+      {
+       "c": 4,
+       "v": 13,
+       "t": "By this we know that we remain in Him, and He in us: He has given us of His Spirit."
+      },
+      {
+       "c": 4,
+       "v": 14,
+       "t": "And we have seen and testify that the Father has sent His Son to be the Savior of the world."
+      },
+      {
+       "c": 4,
+       "v": 15,
+       "t": "If anyone confesses that Jesus is the Son of God, God abides in him, and he in God."
+      },
+      {
+       "c": 4,
+       "v": 16,
+       "t": "And we have come to know and believe the love that God has for us. God is love; whoever abides in love abides in God, and God in him."
+      },
+      {
+       "c": 4,
+       "v": 17,
+       "t": "In this way, love has been perfected among us, so that we may have confidence on the day of judgment; for in this world we are just like Him."
+      },
+      {
+       "c": 4,
+       "v": 18,
+       "t": "There is no fear in love, but perfect love drives out fear, because fear involves punishment. The one who fears has not been perfected in love."
+      },
+      {
+       "c": 4,
+       "v": 19,
+       "t": "We love because He first loved us."
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 5:6",
+     "verses": [
+      {
+       "c": 5,
+       "v": 6,
+       "t": "For in Christ Jesus neither circumcision nor uncircumcision has any value. What matters is faith expressing itself through love."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 9:35–36",
+     "verses": [
+      {
+       "c": 9,
+       "v": 35,
+       "t": "Jesus went through all the towns and villages, teaching in their synagogues, preaching the gospel of the kingdom, and healing every disease and sickness."
+      },
+      {
+       "c": 9,
+       "v": 36,
+       "t": "When He saw the crowds, He was moved with compassion for them, because they were harassed and helpless, like sheep without a shepherd."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 5:5",
+     "verses": [
+      {
+       "c": 5,
+       "v": 5,
+       "t": "And hope does not disappoint us, because God has poured out His love into our hearts through the Holy Spirit, whom He has given us."
+      }
+     ]
+    }
+   ]
+  },
+  "the-circle": {
+   "memory": {
+    "ref": "Ecclesiastes 4:9–10",
+    "verses": [
+     {
+      "c": 4,
+      "v": 9,
+      "t": "Two are better than one, because they have a good return for their labor."
+     },
+     {
+      "c": 4,
+      "v": 10,
+      "t": "For if one falls down, his companion can lift him up; but pity the one who falls without another to help him up!"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Acts 9:26–28",
+     "verses": [
+      {
+       "c": 9,
+       "v": 26,
+       "t": "When Saul arrived in Jerusalem, he tried to join the disciples, but they were all afraid of him, not believing that he was a disciple."
+      },
+      {
+       "c": 9,
+       "v": 27,
+       "t": "Then Barnabas brought him to the apostles and described how Saul had seen the Lord, who had spoken to him on the road to Damascus, and how Saul had spoken boldly in that city in the name of Jesus."
+      },
+      {
+       "c": 9,
+       "v": 28,
+       "t": "So Saul stayed with them, moving about freely in Jerusalem and speaking boldly in the name of the Lord."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 11:22–26",
+     "verses": [
+      {
+       "c": 11,
+       "v": 22,
+       "t": "When news of this reached the ears of the church in Jerusalem, they sent Barnabas to Antioch."
+      },
+      {
+       "c": 11,
+       "v": 23,
+       "t": "When he arrived and saw the grace of God, he rejoiced and encouraged them all to abide in the Lord with all their hearts."
+      },
+      {
+       "c": 11,
+       "v": 24,
+       "t": "Barnabas was a good man, full of the Holy Spirit and faith, and a great number of people were brought to the Lord."
+      },
+      {
+       "c": 11,
+       "v": 25,
+       "t": "Then Barnabas went to Tarsus to look for Saul,"
+      },
+      {
+       "c": 11,
+       "v": 26,
+       "t": "and when he found him, he brought him back to Antioch. So for a full year they met together with the church and taught large numbers of people. The disciples were first called Christians at Antioch."
+      }
+     ]
+    },
+    {
+     "ref": "Ecclesiastes 4:9–12",
+     "verses": [
+      {
+       "c": 4,
+       "v": 9,
+       "t": "Two are better than one, because they have a good return for their labor."
+      },
+      {
+       "c": 4,
+       "v": 10,
+       "t": "For if one falls down, his companion can lift him up; but pity the one who falls without another to help him up!"
+      },
+      {
+       "c": 4,
+       "v": 11,
+       "t": "Again, if two lie down together, they will keep warm; but how can one keep warm alone?"
+      },
+      {
+       "c": 4,
+       "v": 12,
+       "t": "And though one may be overpowered, two can resist. Moreover, a cord of three strands is not quickly broken."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 12:9–18",
+     "verses": [
+      {
+       "c": 12,
+       "v": 9,
+       "t": "Love must be sincere. Detest what is evil; cling to what is good."
+      },
+      {
+       "c": 12,
+       "v": 10,
+       "t": "Be devoted to one another in brotherly love. Outdo yourselves in honoring one another."
+      },
+      {
+       "c": 12,
+       "v": 11,
+       "t": "Do not let your zeal subside; keep your spiritual fervor, serving the Lord."
+      },
+      {
+       "c": 12,
+       "v": 12,
+       "t": "Be joyful in hope, patient in affliction, persistent in prayer."
+      },
+      {
+       "c": 12,
+       "v": 13,
+       "t": "Share with the saints who are in need. Practice hospitality."
+      },
+      {
+       "c": 12,
+       "v": 14,
+       "t": "Bless those who persecute you. Bless and do not curse."
+      },
+      {
+       "c": 12,
+       "v": 15,
+       "t": "Rejoice with those who rejoice; weep with those who weep."
+      },
+      {
+       "c": 12,
+       "v": 16,
+       "t": "Live in harmony with one another. Do not be proud, but associate with the lowly. Do not be conceited."
+      },
+      {
+       "c": 12,
+       "v": 17,
+       "t": "Do not repay anyone evil for evil. Carefully consider what is right in the eyes of everybody."
+      },
+      {
+       "c": 12,
+       "v": 18,
+       "t": "If it is possible on your part, live at peace with everyone."
+      }
+     ]
+    },
+    {
+     "ref": "2 Timothy 2:1–2",
+     "verses": [
+      {
+       "c": 2,
+       "v": 1,
+       "t": "You therefore, my child, be strong in the grace that is in Christ Jesus."
+      },
+      {
+       "c": 2,
+       "v": 2,
+       "t": "And the things that you have heard me say among many witnesses, entrust these to faithful men who will be qualified to teach others as well."
+      }
+     ]
+    }
+   ]
+  },
+  "free-indeed": {
+   "memory": {
+    "ref": "John 8:36",
+    "verses": [
+     {
+      "c": 8,
+      "v": 36,
+      "t": "So if the Son sets you free, you will be free indeed."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "John 8:31–36",
+     "verses": [
+      {
+       "c": 8,
+       "v": 31,
+       "t": "So He said to the Jews who had believed Him, “If you continue in My word, you are truly My disciples."
+      },
+      {
+       "c": 8,
+       "v": 32,
+       "t": "Then you will know the truth, and the truth will set you free.”"
+      },
+      {
+       "c": 8,
+       "v": 33,
+       "t": "“We are Abraham’s descendants,” they answered. “We have never been slaves to anyone. How can You say we will be set free?”"
+      },
+      {
+       "c": 8,
+       "v": 34,
+       "t": "Jesus replied, “Truly, truly, I tell you, everyone who sins is a slave to sin."
+      },
+      {
+       "c": 8,
+       "v": 35,
+       "t": "A slave does not remain in the house forever, but a son remains forever."
+      },
+      {
+       "c": 8,
+       "v": 36,
+       "t": "So if the Son sets you free, you will be free indeed."
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 5:1",
+     "verses": [
+      {
+       "c": 5,
+       "v": 1,
+       "t": "It is for freedom that Christ has set us free. Stand firm, then, and do not be encumbered once more by a yoke of slavery."
+      }
+     ]
+    },
+    {
+     "ref": "James 4:7",
+     "verses": [
+      {
+       "c": 4,
+       "v": 7,
+       "t": "Submit yourselves, then, to God. Resist the devil, and he will flee from you."
+      }
+     ]
+    },
+    {
+     "ref": "1 John 1:9",
+     "verses": [
+      {
+       "c": 1,
+       "v": 9,
+       "t": "If we confess our sins, He is faithful and just to forgive us our sins and to cleanse us from all unrighteousness."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 2:10–11",
+     "verses": [
+      {
+       "c": 2,
+       "v": 10,
+       "t": "If you forgive anyone, I also forgive him. And if I have forgiven anything, I have forgiven it in the presence of Christ for your sake,"
+      },
+      {
+       "c": 2,
+       "v": 11,
+       "t": "in order that Satan should not outwit us. For we are not unaware of his schemes."
+      }
+     ]
+    },
+    {
+     "ref": "Colossians 2:13–15",
+     "verses": [
+      {
+       "c": 2,
+       "v": 13,
+       "t": "When you were dead in your trespasses and in the uncircumcision of your sinful nature, God made you alive with Christ. He forgave us all our trespasses,"
+      },
+      {
+       "c": 2,
+       "v": 14,
+       "t": "having canceled the debt ascribed to us in the decrees that stood against us. He took it away, nailing it to the cross!"
+      },
+      {
+       "c": 2,
+       "v": 15,
+       "t": "And having disarmed the powers and authorities, He made a public spectacle of them, triumphing over them by the cross."
+      }
+     ]
+    }
+   ]
+  },
+  "renewed-mind": {
+   "memory": {
+    "ref": "Romans 12:2",
+    "verses": [
+     {
+      "c": 12,
+      "v": 2,
+      "t": "Do not be conformed to this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what is the good, pleasing, and perfect will of God."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Romans 12:1–2",
+     "verses": [
+      {
+       "c": 12,
+       "v": 1,
+       "t": "Therefore I urge you, brothers, on account of God’s mercy, to offer your bodies as living sacrifices, holy and pleasing to God, which is your spiritual service of worship."
+      },
+      {
+       "c": 12,
+       "v": 2,
+       "t": "Do not be conformed to this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what is the good, pleasing, and perfect will of God."
+      }
+     ]
+    },
+    {
+     "ref": "Ephesians 4:22–24",
+     "verses": [
+      {
+       "c": 4,
+       "v": 22,
+       "t": "to put off your former way of life, your old self, which is being corrupted by its deceitful desires;"
+      },
+      {
+       "c": 4,
+       "v": 23,
+       "t": "to be renewed in the spirit of your minds;"
+      },
+      {
+       "c": 4,
+       "v": 24,
+       "t": "and to put on the new self, created to be like God in true righteousness and holiness."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 10:3–5",
+     "verses": [
+      {
+       "c": 10,
+       "v": 3,
+       "t": "For though we live in the flesh, we do not wage war according to the flesh."
+      },
+      {
+       "c": 10,
+       "v": 4,
+       "t": "The weapons of our warfare are not the weapons of the flesh. Instead, they have divine power to demolish strongholds."
+      },
+      {
+       "c": 10,
+       "v": 5,
+       "t": "We demolish arguments and every presumption set up against the knowledge of God; and we take captive every thought to make it obedient to Christ."
+      }
+     ]
+    },
+    {
+     "ref": "Philippians 4:6–8",
+     "verses": [
+      {
+       "c": 4,
+       "v": 6,
+       "t": "Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God."
+      },
+      {
+       "c": 4,
+       "v": 7,
+       "t": "And the peace of God, which surpasses all understanding, will guard your hearts and your minds in Christ Jesus."
+      },
+      {
+       "c": 4,
+       "v": 8,
+       "t": "Finally, brothers, whatever is true, whatever is honorable, whatever is right, whatever is pure, whatever is lovely, whatever is admirable—if anything is excellent or praiseworthy—think on these things."
+      }
+     ]
+    },
+    {
+     "ref": "Colossians 3:1–3",
+     "verses": [
+      {
+       "c": 3,
+       "v": 1,
+       "t": "Therefore, since you have been raised with Christ, strive for the things above, where Christ is seated at the right hand of God."
+      },
+      {
+       "c": 3,
+       "v": 2,
+       "t": "Set your minds on things above, not on earthly things."
+      },
+      {
+       "c": 3,
+       "v": 3,
+       "t": "For you died, and your life is now hidden with Christ in God."
+      }
+     ]
+    },
+    {
+     "ref": "Ephesians 6:10–18",
+     "verses": [
+      {
+       "c": 6,
+       "v": 10,
+       "t": "Finally, be strong in the Lord and in His mighty power."
+      },
+      {
+       "c": 6,
+       "v": 11,
+       "t": "Put on the full armor of God, so that you can make your stand against the devil’s schemes."
+      },
+      {
+       "c": 6,
+       "v": 12,
+       "t": "For our struggle is not against flesh and blood, but against the rulers, against the authorities, against the powers of this world’s darkness, and against the spiritual forces of evil in the heavenly realms."
+      },
+      {
+       "c": 6,
+       "v": 13,
+       "t": "Therefore take up the full armor of God, so that when the day of evil comes, you will be able to stand your ground, and having done everything, to stand."
+      },
+      {
+       "c": 6,
+       "v": 14,
+       "t": "Stand firm then, with the belt of truth buckled around your waist, with the breastplate of righteousness arrayed,"
+      },
+      {
+       "c": 6,
+       "v": 15,
+       "t": "and with your feet fitted with the readiness of the gospel of peace."
+      },
+      {
+       "c": 6,
+       "v": 16,
+       "t": "In addition to all this, take up the shield of faith, with which you can extinguish all the flaming arrows of the evil one."
+      },
+      {
+       "c": 6,
+       "v": 17,
+       "t": "And take the helmet of salvation and the sword of the Spirit, which is the word of God."
+      },
+      {
+       "c": 6,
+       "v": 18,
+       "t": "Pray in the Spirit at all times, with every kind of prayer and petition. To this end, stay alert with all perseverance in your prayers for all the saints."
+      }
+     ]
+    },
+    {
+     "ref": "Psalm 62:8",
+     "verses": [
+      {
+       "c": 62,
+       "v": 8,
+       "t": "Trust in Him at all times, O people; pour out your hearts before Him. God is our refuge. Selah"
+      }
+     ]
+    }
+   ]
+  },
+  "seated-with-him": {
+   "memory": {
+    "ref": "Luke 10:19",
+    "verses": [
+     {
+      "c": 10,
+      "v": 19,
+      "t": "Behold, I have given you authority to tread on snakes and scorpions, and over all the power of the enemy. Nothing will harm you."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Ephesians 1:19–23",
+     "verses": [
+      {
+       "c": 1,
+       "v": 19,
+       "t": "and the surpassing greatness of His power to us who believe. These are in accordance with the working of His mighty strength,"
+      },
+      {
+       "c": 1,
+       "v": 20,
+       "t": "which He exerted in Christ when He raised Him from the dead and seated Him at His right hand in the heavenly realms,"
+      },
+      {
+       "c": 1,
+       "v": 21,
+       "t": "far above all rule and authority, power and dominion, and every name that is named, not only in the present age but also in the one to come."
+      },
+      {
+       "c": 1,
+       "v": 22,
+       "t": "And God put everything under His feet and made Him head over everything for the church,"
+      },
+      {
+       "c": 1,
+       "v": 23,
+       "t": "which is His body, the fullness of Him who fills all in all."
+      }
+     ]
+    },
+    {
+     "ref": "Ephesians 2:4–6",
+     "verses": [
+      {
+       "c": 2,
+       "v": 4,
+       "t": "But because of His great love for us, God, who is rich in mercy,"
+      },
+      {
+       "c": 2,
+       "v": 5,
+       "t": "made us alive with Christ even when we were dead in our trespasses. It is by grace you have been saved!"
+      },
+      {
+       "c": 2,
+       "v": 6,
+       "t": "And God raised us up with Christ and seated us with Him in the heavenly realms in Christ Jesus,"
+      }
+     ]
+    },
+    {
+     "ref": "Luke 10:17–20",
+     "verses": [
+      {
+       "c": 10,
+       "v": 17,
+       "t": "The seventy-two returned with joy and said, “Lord, even the demons submit to us in Your name.”"
+      },
+      {
+       "c": 10,
+       "v": 18,
+       "t": "So He told them, “I saw Satan fall like lightning from heaven."
+      },
+      {
+       "c": 10,
+       "v": 19,
+       "t": "Behold, I have given you authority to tread on snakes and scorpions, and over all the power of the enemy. Nothing will harm you."
+      },
+      {
+       "c": 10,
+       "v": 20,
+       "t": "Nevertheless, do not rejoice that the spirits submit to you, but rejoice that your names are written in heaven.”"
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 28:18–20",
+     "verses": [
+      {
+       "c": 28,
+       "v": 18,
+       "t": "Then Jesus came to them and said, “All authority in heaven and on earth has been given to Me."
+      },
+      {
+       "c": 28,
+       "v": 19,
+       "t": "Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,"
+      },
+      {
+       "c": 28,
+       "v": 20,
+       "t": "and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.”"
+      }
+     ]
+    },
+    {
+     "ref": "Mark 11:22–24",
+     "verses": [
+      {
+       "c": 11,
+       "v": 22,
+       "t": "“Have faith in God,” Jesus said to them."
+      },
+      {
+       "c": 11,
+       "v": 23,
+       "t": "“Truly I tell you that if anyone says to this mountain, ‘Be lifted up and thrown into the sea,’ and has no doubt in his heart but believes that it will happen, it will be done for him."
+      },
+      {
+       "c": 11,
+       "v": 24,
+       "t": "Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours."
+      }
+     ]
+    }
+   ]
+  },
+  "faith-speaks": {
+   "memory": {
+    "ref": "Romans 10:17",
+    "verses": [
+     {
+      "c": 10,
+      "v": 17,
+      "t": "Consequently, faith comes by hearing, and hearing by the word of Christ."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Romans 10:8–10, 17",
+     "verses": [
+      {
+       "c": 10,
+       "v": 8,
+       "t": "But what does it say? “The word is near you; it is in your mouth and in your heart,” that is, the word of faith we are proclaiming:"
+      },
+      {
+       "c": 10,
+       "v": 9,
+       "t": "that if you confess with your mouth, “Jesus is Lord,” and believe in your heart that God raised Him from the dead, you will be saved."
+      },
+      {
+       "c": 10,
+       "v": 10,
+       "t": "For with your heart you believe and are justified, and with your mouth you confess and are saved."
+      },
+      {
+       "c": 10,
+       "v": 17,
+       "t": "Consequently, faith comes by hearing, and hearing by the word of Christ."
+      }
+     ]
+    },
+    {
+     "ref": "Mark 11:22–24",
+     "verses": [
+      {
+       "c": 11,
+       "v": 22,
+       "t": "“Have faith in God,” Jesus said to them."
+      },
+      {
+       "c": 11,
+       "v": 23,
+       "t": "“Truly I tell you that if anyone says to this mountain, ‘Be lifted up and thrown into the sea,’ and has no doubt in his heart but believes that it will happen, it will be done for him."
+      },
+      {
+       "c": 11,
+       "v": 24,
+       "t": "Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it will be yours."
+      }
+     ]
+    },
+    {
+     "ref": "Hebrews 11:1, 6",
+     "verses": [
+      {
+       "c": 11,
+       "v": 1,
+       "t": "Now faith is the assurance of what we hope for and the certainty of what we do not see."
+      },
+      {
+       "c": 11,
+       "v": 6,
+       "t": "And without faith it is impossible to please God. For anyone who approaches Him must believe that He exists and that He rewards those who earnestly seek Him."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 4:13",
+     "verses": [
+      {
+       "c": 4,
+       "v": 13,
+       "t": "And in keeping with what is written, “I believed, therefore I have spoken,” we who have the same spirit of faith also believe and therefore speak,"
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 8:5–13",
+     "verses": [
+      {
+       "c": 8,
+       "v": 5,
+       "t": "When Jesus had entered Capernaum, a centurion came and pleaded with Him,"
+      },
+      {
+       "c": 8,
+       "v": 6,
+       "t": "“Lord, my servant lies at home, paralyzed and in terrible agony.”"
+      },
+      {
+       "c": 8,
+       "v": 7,
+       "t": "“I will go and heal him,” Jesus replied."
+      },
+      {
+       "c": 8,
+       "v": 8,
+       "t": "The centurion answered, “Lord, I am not worthy to have You come under my roof. But just say the word, and my servant will be healed."
+      },
+      {
+       "c": 8,
+       "v": 9,
+       "t": "For I myself am a man under authority, with soldiers under me. I tell one to go, and he goes, and another to come, and he comes. I tell my servant to do something, and he does it.”"
+      },
+      {
+       "c": 8,
+       "v": 10,
+       "t": "When Jesus heard this, He marveled and said to those following Him, “Truly I tell you, I have not found anyone in Israel with such great faith."
+      },
+      {
+       "c": 8,
+       "v": 11,
+       "t": "I say to you that many will come from the east and the west to share the banquet with Abraham, Isaac, and Jacob in the kingdom of heaven."
+      },
+      {
+       "c": 8,
+       "v": 12,
+       "t": "But the sons of the kingdom will be thrown into the outer darkness, where there will be weeping and gnashing of teeth.”"
+      },
+      {
+       "c": 8,
+       "v": 13,
+       "t": "Then Jesus said to the centurion, “Go! As you have believed, so will it be done for you.” And his servant was healed at that very hour."
+      }
+     ]
+    }
+   ]
+  },
+  "led-by-the-spirit": {
+   "memory": {
+    "ref": "John 10:27",
+    "verses": [
+     {
+      "c": 10,
+      "v": 27,
+      "t": "My sheep listen to My voice; I know them, and they follow Me."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Romans 8:14–16",
+     "verses": [
+      {
+       "c": 8,
+       "v": 14,
+       "t": "For all who are led by the Spirit of God are sons of God."
+      },
+      {
+       "c": 8,
+       "v": 15,
+       "t": "For you did not receive a spirit of slavery that returns you to fear, but you received the Spirit of adoption to sonship, by whom we cry, “Abba! Father!”"
+      },
+      {
+       "c": 8,
+       "v": 16,
+       "t": "The Spirit Himself testifies with our spirit that we are God’s children."
+      }
+     ]
+    },
+    {
+     "ref": "John 10:27",
+     "verses": [
+      {
+       "c": 10,
+       "v": 27,
+       "t": "My sheep listen to My voice; I know them, and they follow Me."
+      }
+     ]
+    },
+    {
+     "ref": "John 16:13",
+     "verses": [
+      {
+       "c": 16,
+       "v": 13,
+       "t": "However, when the Spirit of truth comes, He will guide you into all truth. For He will not speak on His own, but He will speak what He hears, and He will declare to you what is to come."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 8:29",
+     "verses": [
+      {
+       "c": 8,
+       "v": 29,
+       "t": "The Spirit said to Philip, “Go over to that chariot and stay by it.”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 13:2",
+     "verses": [
+      {
+       "c": 13,
+       "v": 2,
+       "t": "While they were worshiping the Lord and fasting, the Holy Spirit said, “Set apart for Me Barnabas and Saul for the work to which I have called them.”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 16:6–10",
+     "verses": [
+      {
+       "c": 16,
+       "v": 6,
+       "t": "After the Holy Spirit had prevented them from speaking the word in the province of Asia, they traveled through the region of Phrygia and Galatia."
+      },
+      {
+       "c": 16,
+       "v": 7,
+       "t": "And when they came to the border of Mysia, they tried to enter Bithynia, but the Spirit of Jesus would not permit them."
+      },
+      {
+       "c": 16,
+       "v": 8,
+       "t": "So they passed by Mysia and went down to Troas."
+      },
+      {
+       "c": 16,
+       "v": 9,
+       "t": "During the night, Paul had a vision of a man of Macedonia standing and pleading with him, “Come over to Macedonia and help us.”"
+      },
+      {
+       "c": 16,
+       "v": 10,
+       "t": "As soon as Paul had seen the vision, we got ready to leave for Macedonia, concluding that God had called us to preach the gospel to them."
+      }
+     ]
+    },
+    {
+     "ref": "1 Kings 19:11–12",
+     "verses": [
+      {
+       "c": 19,
+       "v": 11,
+       "t": "Then the LORD said, “Go out and stand on the mountain before the LORD. Behold, the LORD is about to pass by.” And a great and mighty wind tore into the mountains and shattered the rocks before the LORD, but the LORD was not in the wind. After the wind there was an earthquake, but the LORD was not in the earthquake."
+      },
+      {
+       "c": 19,
+       "v": 12,
+       "t": "After the earthquake there was a fire, but the LORD was not in the fire. And after the fire came a still, small voice."
+      }
+     ]
+    },
+    {
+     "ref": "Colossians 3:15",
+     "verses": [
+      {
+       "c": 3,
+       "v": 15,
+       "t": "Let the peace of Christ rule in your hearts, for to this you were called as members of one body. And be thankful."
+      }
+     ]
+    }
+   ]
+  },
+  "no-condemnation": {
+   "memory": {
+    "ref": "Romans 8:1",
+    "verses": [
+     {
+      "c": 8,
+      "v": 1,
+      "t": "Therefore, there is now no condemnation for those who are in Christ Jesus."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Romans 8:1–4",
+     "verses": [
+      {
+       "c": 8,
+       "v": 1,
+       "t": "Therefore, there is now no condemnation for those who are in Christ Jesus."
+      },
+      {
+       "c": 8,
+       "v": 2,
+       "t": "For in Christ Jesus the law of the Spirit of life set you free from the law of sin and death."
+      },
+      {
+       "c": 8,
+       "v": 3,
+       "t": "For what the law was powerless to do in that it was weakened by the flesh, God did by sending His own Son in the likeness of sinful man, as an offering for sin. He thus condemned sin in the flesh,"
+      },
+      {
+       "c": 8,
+       "v": 4,
+       "t": "so that the righteous standard of the law might be fulfilled in us, who do not walk according to the flesh but according to the Spirit."
+      }
+     ]
+    },
+    {
+     "ref": "2 Corinthians 5:21",
+     "verses": [
+      {
+       "c": 5,
+       "v": 21,
+       "t": "God made Him who knew no sin to be sin on our behalf, so that in Him we might become the righteousness of God."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 5:1–2, 17",
+     "verses": [
+      {
+       "c": 5,
+       "v": 1,
+       "t": "Therefore, since we have been justified through faith, we have peace with God through our Lord Jesus Christ,"
+      },
+      {
+       "c": 5,
+       "v": 2,
+       "t": "through whom we have gained access by faith into this grace in which we stand. And we rejoice in the hope of the glory of God."
+      },
+      {
+       "c": 5,
+       "v": 17,
+       "t": "For if, by the trespass of the one man, death reigned through that one man, how much more will those who receive the abundance of grace and of the gift of righteousness reign in life through the one man, Jesus Christ!"
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 2:16–21",
+     "verses": [
+      {
+       "c": 2,
+       "v": 16,
+       "t": "know that a man is not justified by works of the law, but by faith in Jesus Christ. So we, too, have believed in Christ Jesus, that we may be justified by faith in Christ and not by works of the law, because by works of the law no one will be justified."
+      },
+      {
+       "c": 2,
+       "v": 17,
+       "t": "But if, while we seek to be justified in Christ, we ourselves are found to be sinners, does that make Christ a minister of sin? Certainly not!"
+      },
+      {
+       "c": 2,
+       "v": 18,
+       "t": "If I rebuild what I have already torn down, I prove myself to be a lawbreaker."
+      },
+      {
+       "c": 2,
+       "v": 19,
+       "t": "For through the law I died to the law so that I might live to God."
+      },
+      {
+       "c": 2,
+       "v": 20,
+       "t": "I have been crucified with Christ, and I no longer live, but Christ lives in me. The life I live in the body, I live by faith in the Son of God, who loved me and gave Himself up for me."
+      },
+      {
+       "c": 2,
+       "v": 21,
+       "t": "I do not set aside the grace of God. For if righteousness comes through the law, then Christ died for nothing."
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 5:1–4",
+     "verses": [
+      {
+       "c": 5,
+       "v": 1,
+       "t": "It is for freedom that Christ has set us free. Stand firm, then, and do not be encumbered once more by a yoke of slavery."
+      },
+      {
+       "c": 5,
+       "v": 2,
+       "t": "Take notice: I, Paul, tell you that if you let yourselves be circumcised, Christ will be of no value to you at all."
+      },
+      {
+       "c": 5,
+       "v": 3,
+       "t": "Again I testify to every man who gets himself circumcised that he is obligated to obey the whole law."
+      },
+      {
+       "c": 5,
+       "v": 4,
+       "t": "You who are trying to be justified by the law have been severed from Christ; you have fallen away from grace."
+      }
+     ]
+    },
+    {
+     "ref": "Hebrews 10:14–22",
+     "verses": [
+      {
+       "c": 10,
+       "v": 14,
+       "t": "because by a single offering He has made perfect for all time those who are being sanctified."
+      },
+      {
+       "c": 10,
+       "v": 15,
+       "t": "The Holy Spirit also testifies to us about this. First He says:"
+      },
+      {
+       "c": 10,
+       "v": 16,
+       "t": "“This is the covenant I will make with them after those days, declares the Lord. I will put My laws in their hearts and inscribe them on their minds.”"
+      },
+      {
+       "c": 10,
+       "v": 17,
+       "t": "Then He adds: “Their sins and lawless acts I will remember no more.”"
+      },
+      {
+       "c": 10,
+       "v": 18,
+       "t": "And where these have been forgiven, an offering for sin is no longer needed."
+      },
+      {
+       "c": 10,
+       "v": 19,
+       "t": "Therefore, brothers, since we have confidence to enter the Most Holy Place by the blood of Jesus,"
+      },
+      {
+       "c": 10,
+       "v": 20,
+       "t": "by the new and living way opened for us through the curtain of His body,"
+      },
+      {
+       "c": 10,
+       "v": 21,
+       "t": "and since we have a great priest over the house of God,"
+      },
+      {
+       "c": 10,
+       "v": 22,
+       "t": "let us draw near with a sincere heart in full assurance of faith, having our hearts sprinkled to cleanse us from a guilty conscience and our bodies washed with pure water."
+      }
+     ]
+    },
+    {
+     "ref": "Titus 2:11–12",
+     "verses": [
+      {
+       "c": 2,
+       "v": 11,
+       "t": "For the grace of God has appeared, bringing salvation to everyone."
+      },
+      {
+       "c": 2,
+       "v": 12,
+       "t": "It instructs us to renounce ungodliness and worldly passions, and to live sensible, upright, and godly lives in the present age,"
+      }
+     ]
+    }
+   ]
+  },
+  "pure-path": {
+   "memory": {
+    "ref": "1 Corinthians 6:19–20",
+    "verses": [
+     {
+      "c": 6,
+      "v": 19,
+      "t": "Do you not know that your body is a temple of the Holy Spirit who is in you, whom you have received from God? You are not your own;"
+     },
+     {
+      "c": 6,
+      "v": 20,
+      "t": "you were bought at a price. Therefore glorify God with your body."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "1 Thessalonians 4:3–8",
+     "verses": [
+      {
+       "c": 4,
+       "v": 3,
+       "t": "For it is God’s will that you should be holy: You must abstain from sexual immorality;"
+      },
+      {
+       "c": 4,
+       "v": 4,
+       "t": "each of you must know how to control his own body in holiness and honor,"
+      },
+      {
+       "c": 4,
+       "v": 5,
+       "t": "not in lustful passion like the Gentiles who do not know God;"
+      },
+      {
+       "c": 4,
+       "v": 6,
+       "t": "and no one should ever violate or exploit his brother in this regard, because the Lord will avenge all such acts, as we have already told you and solemnly warned you."
+      },
+      {
+       "c": 4,
+       "v": 7,
+       "t": "For God has not called us to impurity, but to holiness."
+      },
+      {
+       "c": 4,
+       "v": 8,
+       "t": "Anyone, then, who rejects this command does not reject man but God, the very One who gives you His Holy Spirit."
+      }
+     ]
+    },
+    {
+     "ref": "1 Corinthians 6:18–20",
+     "verses": [
+      {
+       "c": 6,
+       "v": 18,
+       "t": "Flee from sexual immorality. Every other sin a man can commit is outside his body, but he who sins sexually sins against his own body."
+      },
+      {
+       "c": 6,
+       "v": 19,
+       "t": "Do you not know that your body is a temple of the Holy Spirit who is in you, whom you have received from God? You are not your own;"
+      },
+      {
+       "c": 6,
+       "v": 20,
+       "t": "you were bought at a price. Therefore glorify God with your body."
+      }
+     ]
+    },
+    {
+     "ref": "Psalm 119:9–11",
+     "verses": [
+      {
+       "c": 119,
+       "v": 9,
+       "t": "How can a young man keep his way pure? By guarding it according to Your word."
+      },
+      {
+       "c": 119,
+       "v": 10,
+       "t": "With all my heart I have sought You; do not let me stray from Your commandments."
+      },
+      {
+       "c": 119,
+       "v": 11,
+       "t": "I have hidden Your word in my heart that I might not sin against You."
+      }
+     ]
+    },
+    {
+     "ref": "Galatians 5:16–25",
+     "verses": [
+      {
+       "c": 5,
+       "v": 16,
+       "t": "So I say, walk by the Spirit, and you will not gratify the desires of the flesh."
+      },
+      {
+       "c": 5,
+       "v": 17,
+       "t": "For the flesh craves what is contrary to the Spirit, and the Spirit what is contrary to the flesh. They are opposed to each other, so that you do not do what you want."
+      },
+      {
+       "c": 5,
+       "v": 18,
+       "t": "But if you are led by the Spirit, you are not under the law."
+      },
+      {
+       "c": 5,
+       "v": 19,
+       "t": "The acts of the flesh are obvious: sexual immorality, impurity, and debauchery;"
+      },
+      {
+       "c": 5,
+       "v": 20,
+       "t": "idolatry and sorcery; hatred, discord, jealousy, and rage; rivalries, divisions, factions,"
+      },
+      {
+       "c": 5,
+       "v": 21,
+       "t": "and envy; drunkenness, orgies, and the like. I warn you, as I did before, that those who practice such things will not inherit the kingdom of God."
+      },
+      {
+       "c": 5,
+       "v": 22,
+       "t": "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness,"
+      },
+      {
+       "c": 5,
+       "v": 23,
+       "t": "gentleness, and self-control. Against such things there is no law."
+      },
+      {
+       "c": 5,
+       "v": 24,
+       "t": "Those who belong to Christ Jesus have crucified the flesh with its passions and desires."
+      },
+      {
+       "c": 5,
+       "v": 25,
+       "t": "Since we live by the Spirit, let us walk in step with the Spirit."
+      }
+     ]
+    }
+   ]
+  },
+  "gifted": {
+   "memory": {
+    "ref": "1 Peter 4:10",
+    "verses": [
+     {
+      "c": 4,
+      "v": 10,
+      "t": "As good stewards of the manifold grace of God, each of you should use whatever gift he has received to serve one another."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "1 Corinthians 12:4–11",
+     "verses": [
+      {
+       "c": 12,
+       "v": 4,
+       "t": "There are different gifts, but the same Spirit."
+      },
+      {
+       "c": 12,
+       "v": 5,
+       "t": "There are different ministries, but the same Lord."
+      },
+      {
+       "c": 12,
+       "v": 6,
+       "t": "There are different ways of working, but the same God works all things in all people."
+      },
+      {
+       "c": 12,
+       "v": 7,
+       "t": "Now to each one the manifestation of the Spirit is given for the common good."
+      },
+      {
+       "c": 12,
+       "v": 8,
+       "t": "To one there is given through the Spirit the message of wisdom, to another the message of knowledge by the same Spirit,"
+      },
+      {
+       "c": 12,
+       "v": 9,
+       "t": "to another faith by the same Spirit, to another gifts of healing by that one Spirit,"
+      },
+      {
+       "c": 12,
+       "v": 10,
+       "t": "to another the working of miracles, to another prophecy, to another distinguishing between spirits, to another speaking in various tongues, and to still another the interpretation of tongues."
+      },
+      {
+       "c": 12,
+       "v": 11,
+       "t": "All these are the work of one and the same Spirit, who apportions them to each one as He determines."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 12:6–8",
+     "verses": [
+      {
+       "c": 12,
+       "v": 6,
+       "t": "We have different gifts according to the grace given us. If one’s gift is prophecy, let him use it in proportion to his faith;"
+      },
+      {
+       "c": 12,
+       "v": 7,
+       "t": "if it is serving, let him serve; if it is teaching, let him teach;"
+      },
+      {
+       "c": 12,
+       "v": 8,
+       "t": "if it is encouraging, let him encourage; if it is giving, let him give generously; if it is leading, let him lead with diligence; if it is showing mercy, let him do it cheerfully."
+      }
+     ]
+    },
+    {
+     "ref": "1 Peter 4:10–11",
+     "verses": [
+      {
+       "c": 4,
+       "v": 10,
+       "t": "As good stewards of the manifold grace of God, each of you should use whatever gift he has received to serve one another."
+      },
+      {
+       "c": 4,
+       "v": 11,
+       "t": "If anyone speaks, he should speak as one conveying the words of God. If anyone serves, he should serve with the strength God provides, so that in all things God may be glorified through Jesus Christ, to whom be the glory and the power forever and ever. Amen."
+      }
+     ]
+    },
+    {
+     "ref": "1 Corinthians 14:1",
+     "verses": [
+      {
+       "c": 14,
+       "v": 1,
+       "t": "Earnestly pursue love and eagerly desire spiritual gifts, especially the gift of prophecy."
+      }
+     ]
+    }
+   ]
+  },
+  "the-narrow-road": {
+   "memory": {
+    "ref": "Romans 8:18",
+    "verses": [
+     {
+      "c": 8,
+      "v": 18,
+      "t": "I consider that our present sufferings are not comparable to the glory that will be revealed in us."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Acts 5:40–42",
+     "verses": [
+      {
+       "c": 5,
+       "v": 40,
+       "t": "At this, they yielded to Gamaliel. They called the apostles in and had them flogged. Then they ordered them not to speak in the name of Jesus, and released them."
+      },
+      {
+       "c": 5,
+       "v": 41,
+       "t": "The apostles left the Sanhedrin, rejoicing that they had been counted worthy of suffering disgrace for the Name."
+      },
+      {
+       "c": 5,
+       "v": 42,
+       "t": "Every day, in the temple courts and from house to house, they did not stop teaching and proclaiming the good news that Jesus is the Christ."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 7:13–14",
+     "verses": [
+      {
+       "c": 7,
+       "v": 13,
+       "t": "Enter through the narrow gate. For wide is the gate and broad is the way that leads to destruction, and many enter through it."
+      },
+      {
+       "c": 7,
+       "v": 14,
+       "t": "But small is the gate and narrow the way that leads to life, and only a few find it."
+      }
+     ]
+    },
+    {
+     "ref": "2 Timothy 3:12",
+     "verses": [
+      {
+       "c": 3,
+       "v": 12,
+       "t": "Indeed, all who desire to live godly lives in Christ Jesus will be persecuted,"
+      }
+     ]
+    },
+    {
+     "ref": "Romans 8:18, 35–39",
+     "verses": [
+      {
+       "c": 8,
+       "v": 18,
+       "t": "I consider that our present sufferings are not comparable to the glory that will be revealed in us."
+      },
+      {
+       "c": 8,
+       "v": 35,
+       "t": "Who shall separate us from the love of Christ? Shall trouble or distress or persecution or famine or nakedness or danger or sword?"
+      },
+      {
+       "c": 8,
+       "v": 36,
+       "t": "As it is written: “For Your sake we face death all day long; we are considered as sheep to be slaughtered.”"
+      },
+      {
+       "c": 8,
+       "v": 37,
+       "t": "No, in all these things we are more than conquerors through Him who loved us."
+      },
+      {
+       "c": 8,
+       "v": 38,
+       "t": "For I am convinced that neither death nor life, neither angels nor principalities, neither the present nor the future, nor any powers,"
+      },
+      {
+       "c": 8,
+       "v": 39,
+       "t": "neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."
+      }
+     ]
+    },
+    {
+     "ref": "James 1:2–4",
+     "verses": [
+      {
+       "c": 1,
+       "v": 2,
+       "t": "Consider it pure joy, my brothers, when you encounter trials of many kinds,"
+      },
+      {
+       "c": 1,
+       "v": 3,
+       "t": "because you know that the testing of your faith develops perseverance."
+      },
+      {
+       "c": 1,
+       "v": 4,
+       "t": "Allow perseverance to finish its work, so that you may be mature and complete, not lacking anything."
+      }
+     ]
+    }
+   ]
+  },
+  "summit-story": {
+   "memory": {
+    "ref": "Revelation 12:11",
+    "verses": [
+     {
+      "c": 12,
+      "v": 11,
+      "t": "They have conquered him by the blood of the Lamb and by the word of their testimony. And they did not love their lives so as to shy away from death."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Acts 7",
+     "verses": [
+      {
+       "c": 7,
+       "v": 1,
+       "t": "Then the high priest asked Stephen, “Are these charges true?”"
+      },
+      {
+       "c": 7,
+       "v": 2,
+       "t": "And Stephen declared: “Brothers and fathers, listen to me! The God of glory appeared to our father Abraham while he was still in Mesopotamia, before he lived in Haran,"
+      },
+      {
+       "c": 7,
+       "v": 3,
+       "t": "and told him, ‘Leave your country and your kindred and go to the land I will show you.’"
+      },
+      {
+       "c": 7,
+       "v": 4,
+       "t": "So Abraham left the land of the Chaldeans and settled in Haran. After his father died, God brought him out of that place and into this land where you are now living."
+      },
+      {
+       "c": 7,
+       "v": 5,
+       "t": "He gave him no inheritance here, not even a foot of ground. But God promised to give possession of the land to Abraham and his descendants, even though he did not yet have a child."
+      },
+      {
+       "c": 7,
+       "v": 6,
+       "t": "God told him that his descendants would be foreigners in a strange land, and that they would be enslaved and mistreated four hundred years."
+      },
+      {
+       "c": 7,
+       "v": 7,
+       "t": "‘But I will punish the nation that enslaves them,’ God said, ‘and afterward they will come forth and worship Me in this place.’"
+      },
+      {
+       "c": 7,
+       "v": 8,
+       "t": "Then God gave Abraham the covenant of circumcision, and Abraham became the father of Isaac and circumcised him on the eighth day. And Isaac became the father of Jacob, and Jacob of the twelve patriarchs."
+      },
+      {
+       "c": 7,
+       "v": 9,
+       "t": "Because the patriarchs were jealous of Joseph, they sold him as a slave into Egypt. But God was with him"
+      },
+      {
+       "c": 7,
+       "v": 10,
+       "t": "and rescued him from all his troubles. He granted Joseph favor and wisdom in the sight of Pharaoh king of Egypt, who appointed him ruler over Egypt and all his household."
+      },
+      {
+       "c": 7,
+       "v": 11,
+       "t": "Then famine and great suffering swept across Egypt and Canaan, and our fathers could not find food."
+      },
+      {
+       "c": 7,
+       "v": 12,
+       "t": "When Jacob heard that there was grain in Egypt, he sent our fathers on their first visit."
+      },
+      {
+       "c": 7,
+       "v": 13,
+       "t": "On their second visit, Joseph revealed his identity to his brothers, and his family became known to Pharaoh."
+      },
+      {
+       "c": 7,
+       "v": 14,
+       "t": "Then Joseph sent for his father Jacob and all his relatives, seventy-five in all."
+      },
+      {
+       "c": 7,
+       "v": 15,
+       "t": "So Jacob went down to Egypt, where he and our fathers died."
+      },
+      {
+       "c": 7,
+       "v": 16,
+       "t": "Their bones were carried back to Shechem and placed in the tomb that Abraham had bought from the sons of Hamor at Shechem for a price he paid in silver."
+      },
+      {
+       "c": 7,
+       "v": 17,
+       "t": "As the time drew near for God to fulfill His promise to Abraham, our people in Egypt increased greatly in number."
+      },
+      {
+       "c": 7,
+       "v": 18,
+       "t": "Then another king, who knew nothing of Joseph, arose over Egypt."
+      },
+      {
+       "c": 7,
+       "v": 19,
+       "t": "He exploited our people and oppressed our fathers, forcing them to abandon their infants so they would die."
+      },
+      {
+       "c": 7,
+       "v": 20,
+       "t": "At that time Moses was born, and he was beautiful in the sight of God. For three months he was nurtured in his father’s house."
+      },
+      {
+       "c": 7,
+       "v": 21,
+       "t": "When he was set outside, Pharaoh’s daughter took him and brought him up as her own son."
+      },
+      {
+       "c": 7,
+       "v": 22,
+       "t": "So Moses was educated in all the wisdom of the Egyptians and was powerful in speech and action."
+      },
+      {
+       "c": 7,
+       "v": 23,
+       "t": "When Moses was forty years old, he decided to visit his brothers, the children of Israel."
+      },
+      {
+       "c": 7,
+       "v": 24,
+       "t": "And when he saw one of them being mistreated, Moses went to his defense and avenged him by striking down the Egyptian who was oppressing him."
+      },
+      {
+       "c": 7,
+       "v": 25,
+       "t": "He assumed his brothers would understand that God was using him to deliver them, but they did not."
+      },
+      {
+       "c": 7,
+       "v": 26,
+       "t": "The next day he came upon two Israelites who were fighting, and he tried to reconcile them, saying, ‘Men, you are brothers. Why are you mistreating each other?’"
+      },
+      {
+       "c": 7,
+       "v": 27,
+       "t": "But the man who was abusing his neighbor pushed Moses aside and said, ‘Who made you ruler and judge over us?"
+      },
+      {
+       "c": 7,
+       "v": 28,
+       "t": "Do you want to kill me as you killed the Egyptian yesterday?’"
+      },
+      {
+       "c": 7,
+       "v": 29,
+       "t": "At this remark, Moses fled to the land of Midian, where he lived as a foreigner and had two sons."
+      },
+      {
+       "c": 7,
+       "v": 30,
+       "t": "After forty years had passed, an angel appeared to Moses in the flames of a burning bush in the desert near Mount Sinai."
+      },
+      {
+       "c": 7,
+       "v": 31,
+       "t": "When Moses saw it, he marveled at the sight. As he approached to look more closely, the voice of the Lord came to him:"
+      },
+      {
+       "c": 7,
+       "v": 32,
+       "t": "‘I am the God of your fathers, the God of Abraham, Isaac, and Jacob.’ Moses trembled with fear and did not dare to look."
+      },
+      {
+       "c": 7,
+       "v": 33,
+       "t": "Then the Lord said to him, ‘Take off your sandals, for the place where you are standing is holy ground."
+      },
+      {
+       "c": 7,
+       "v": 34,
+       "t": "I have indeed seen the oppression of My people in Egypt. I have heard their groaning and have come down to deliver them. Now come, I will send you back to Egypt.’"
+      },
+      {
+       "c": 7,
+       "v": 35,
+       "t": "This Moses, whom they had rejected with the words, ‘Who made you ruler and judge?’ is the one whom God sent to be their ruler and redeemer through the angel who appeared to him in the bush."
+      },
+      {
+       "c": 7,
+       "v": 36,
+       "t": "He led them out and performed wonders and signs in the land of Egypt, at the Red Sea, and for forty years in the wilderness."
+      },
+      {
+       "c": 7,
+       "v": 37,
+       "t": "This is the same Moses who told the Israelites, ‘God will raise up for you a prophet like me from among your brothers.’"
+      },
+      {
+       "c": 7,
+       "v": 38,
+       "t": "He was in the assembly in the wilderness with the angel who spoke to him on Mount Sinai, and with our fathers. And he received living words to pass on to us."
+      },
+      {
+       "c": 7,
+       "v": 39,
+       "t": "But our fathers refused to obey him. Instead, they rejected him and in their hearts turned back to Egypt."
+      },
+      {
+       "c": 7,
+       "v": 40,
+       "t": "They said to Aaron, ‘Make us gods who will go before us! As for this Moses who led us out of the land of Egypt, we do not know what has happened to him.’"
+      },
+      {
+       "c": 7,
+       "v": 41,
+       "t": "At that time they made a calf and offered a sacrifice to the idol, rejoicing in the works of their hands."
+      },
+      {
+       "c": 7,
+       "v": 42,
+       "t": "But God turned away from them and gave them over to the worship of the host of heaven, as it is written in the book of the prophets: ‘Did you bring Me sacrifices and offerings forty years in the wilderness, O house of Israel?"
+      },
+      {
+       "c": 7,
+       "v": 43,
+       "t": "You have taken along the tabernacle of Molech and the star of your god Rephan, the idols you made to worship. Therefore I will send you into exile beyond Babylon.’"
+      },
+      {
+       "c": 7,
+       "v": 44,
+       "t": "Our fathers had the tabernacle of the Testimony with them in the wilderness. It was constructed exactly as God had directed Moses, according to the pattern he had seen."
+      },
+      {
+       "c": 7,
+       "v": 45,
+       "t": "And our fathers who received it brought it in with Joshua when they dispossessed the nations God drove out before them. It remained until the time of David,"
+      },
+      {
+       "c": 7,
+       "v": 46,
+       "t": "who found favor in the sight of God and asked to provide a dwelling place for the God of Jacob."
+      },
+      {
+       "c": 7,
+       "v": 47,
+       "t": "But it was Solomon who built the house for Him."
+      },
+      {
+       "c": 7,
+       "v": 48,
+       "t": "However, the Most High does not dwell in houses made by human hands. As the prophet says:"
+      },
+      {
+       "c": 7,
+       "v": 49,
+       "t": "‘Heaven is My throne and the earth is My footstool. What kind of house will you build for Me, says the Lord, or where will My place of repose be?"
+      },
+      {
+       "c": 7,
+       "v": 50,
+       "t": "Has not My hand made all these things?’"
+      },
+      {
+       "c": 7,
+       "v": 51,
+       "t": "You stiff-necked people with uncircumcised hearts and ears! You always resist the Holy Spirit, just as your fathers did."
+      },
+      {
+       "c": 7,
+       "v": 52,
+       "t": "Which of the prophets did your fathers fail to persecute? They even killed those who foretold the coming of the Righteous One. And now you are His betrayers and murderers—"
+      },
+      {
+       "c": 7,
+       "v": 53,
+       "t": "you who received the law ordained by angels, yet have not kept it.”"
+      },
+      {
+       "c": 7,
+       "v": 54,
+       "t": "On hearing this, the members of the Sanhedrin were enraged, and they gnashed their teeth at him."
+      },
+      {
+       "c": 7,
+       "v": 55,
+       "t": "But Stephen, full of the Holy Spirit, looked intently into heaven and saw the glory of God and Jesus standing at the right hand of God."
+      },
+      {
+       "c": 7,
+       "v": 56,
+       "t": "“Look,” he said, “I see heaven open and the Son of Man standing at the right hand of God.”"
+      },
+      {
+       "c": 7,
+       "v": 57,
+       "t": "At this they covered their ears, cried out in a loud voice, and rushed together at him."
+      },
+      {
+       "c": 7,
+       "v": 58,
+       "t": "They dragged him out of the city and began to stone him. Meanwhile the witnesses laid their garments at the feet of a young man named Saul."
+      },
+      {
+       "c": 7,
+       "v": 59,
+       "t": "While they were stoning him, Stephen appealed, “Lord Jesus, receive my spirit.”"
+      },
+      {
+       "c": 7,
+       "v": 60,
+       "t": "Falling on his knees, he cried out in a loud voice, “Lord, do not hold this sin against them.” And when he had said this, he fell asleep."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 22:1–16",
+     "verses": [
+      {
+       "c": 22,
+       "v": 1,
+       "t": "“Brothers and fathers, listen now to my defense before you.”"
+      },
+      {
+       "c": 22,
+       "v": 2,
+       "t": "When they heard him speak to them in Hebrew, they became even more quiet. Then Paul declared,"
+      },
+      {
+       "c": 22,
+       "v": 3,
+       "t": "“I am a Jew, born in Tarsus of Cilicia, but raised in this city. I was educated at the feet of Gamaliel in strict conformity to the law of our fathers. I was just as zealous for God as any of you are today."
+      },
+      {
+       "c": 22,
+       "v": 4,
+       "t": "I persecuted this Way even to the death, detaining both men and women and throwing them into prison,"
+      },
+      {
+       "c": 22,
+       "v": 5,
+       "t": "as the high priest and the whole Council can testify about me. I even obtained letters from them to their brothers in Damascus, and I was on my way to apprehend these people and bring them to Jerusalem to be punished."
+      },
+      {
+       "c": 22,
+       "v": 6,
+       "t": "About noon as I was approaching Damascus, suddenly a bright light from heaven flashed around me."
+      },
+      {
+       "c": 22,
+       "v": 7,
+       "t": "I fell to the ground and heard a voice say to me, ‘Saul, Saul, why do you persecute Me?’"
+      },
+      {
+       "c": 22,
+       "v": 8,
+       "t": "‘Who are You, Lord?’ I asked. ‘I am Jesus of Nazareth, whom you are persecuting,’ He replied."
+      },
+      {
+       "c": 22,
+       "v": 9,
+       "t": "My companions saw the light, but they could not understand the voice of the One speaking to me."
+      },
+      {
+       "c": 22,
+       "v": 10,
+       "t": "Then I asked, ‘What should I do, Lord?’ ‘Get up and go into Damascus,’ He told me. ‘There you will be told all that you have been appointed to do.’"
+      },
+      {
+       "c": 22,
+       "v": 11,
+       "t": "Because the brilliance of the light had blinded me, my companions led me by the hand into Damascus."
+      },
+      {
+       "c": 22,
+       "v": 12,
+       "t": "There a man named Ananias, a devout observer of the law who was highly regarded by all the Jews living there,"
+      },
+      {
+       "c": 22,
+       "v": 13,
+       "t": "came and stood beside me. ‘Brother Saul,’ he said, ‘receive your sight.’ And at that moment I could see him."
+      },
+      {
+       "c": 22,
+       "v": 14,
+       "t": "Then he said, ‘The God of our fathers has appointed you to know His will and to see the Righteous One and to hear His voice."
+      },
+      {
+       "c": 22,
+       "v": 15,
+       "t": "You will be His witness to everyone of what you have seen and heard."
+      },
+      {
+       "c": 22,
+       "v": 16,
+       "t": "And now what are you waiting for? Get up, be baptized, and wash your sins away, calling on His name.’"
+      }
+     ]
+    },
+    {
+     "ref": "Revelation 12:11",
+     "verses": [
+      {
+       "c": 12,
+       "v": 11,
+       "t": "They have conquered him by the blood of the Lamb and by the word of their testimony. And they did not love their lives so as to shy away from death."
+      }
+     ]
+    },
+    {
+     "ref": "Psalm 66:16",
+     "verses": [
+      {
+       "c": 66,
+       "v": 16,
+       "t": "Come and listen, all you who fear God, and I will declare what He has done for me."
+      }
+     ]
+    },
+    {
+     "ref": "1 Peter 3:15",
+     "verses": [
+      {
+       "c": 3,
+       "v": 15,
+       "t": "But in your hearts sanctify Christ as Lord. Always be prepared to give a defense to everyone who asks you the reason for the hope that is in you. But respond with gentleness and respect,"
+      }
+     ]
+    }
+   ]
+  },
+  "go-light": {
+   "memory": {
+    "ref": "Romans 1:16",
+    "verses": [
+     {
+      "c": 1,
+      "v": 16,
+      "t": "I am not ashamed of the gospel, because it is the power of God for salvation to everyone who believes, first to the Jew, then to the Greek."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Acts 1:8",
+     "verses": [
+      {
+       "c": 1,
+       "v": 8,
+       "t": "But you will receive power when the Holy Spirit comes upon you, and you will be My witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth.”"
+      }
+     ]
+    },
+    {
+     "ref": "Acts 8:26–40",
+     "verses": [
+      {
+       "c": 8,
+       "v": 26,
+       "t": "Now an angel of the Lord said to Philip, “Get up and go south to the desert road that goes down from Jerusalem to Gaza.”"
+      },
+      {
+       "c": 8,
+       "v": 27,
+       "t": "So he started out, and on his way he met an Ethiopian eunuch, a court official in charge of the entire treasury of Candace, queen of the Ethiopians. He had gone to Jerusalem to worship,"
+      },
+      {
+       "c": 8,
+       "v": 28,
+       "t": "and on his return was sitting in his chariot reading Isaiah the prophet."
+      },
+      {
+       "c": 8,
+       "v": 29,
+       "t": "The Spirit said to Philip, “Go over to that chariot and stay by it.”"
+      },
+      {
+       "c": 8,
+       "v": 30,
+       "t": "So Philip ran up and heard the man reading Isaiah the prophet. “Do you understand what you are reading?” Philip asked."
+      },
+      {
+       "c": 8,
+       "v": 31,
+       "t": "“How can I,” he said, “unless someone guides me?” And he invited Philip to come up and sit with him."
+      },
+      {
+       "c": 8,
+       "v": 32,
+       "t": "The eunuch was reading this passage of Scripture: “He was led like a sheep to the slaughter, and as a lamb before the shearer is silent, so He did not open His mouth."
+      },
+      {
+       "c": 8,
+       "v": 33,
+       "t": "In His humiliation He was deprived of justice. Who can recount His descendants? For His life was removed from the earth.”"
+      },
+      {
+       "c": 8,
+       "v": 34,
+       "t": "“Tell me,” said the eunuch, “who is the prophet talking about, himself or someone else?”"
+      },
+      {
+       "c": 8,
+       "v": 35,
+       "t": "Then Philip began with this very Scripture and told him the good news about Jesus."
+      },
+      {
+       "c": 8,
+       "v": 36,
+       "t": "As they traveled along the road and came to some water, the eunuch said, “Look, here is water! What is there to prevent me from being baptized?”"
+      },
+      {
+       "c": 8,
+       "v": 37,
+       "t": ""
+      },
+      {
+       "c": 8,
+       "v": 38,
+       "t": "And he gave orders to stop the chariot. Then both Philip and the eunuch went down into the water, and Philip baptized him."
+      },
+      {
+       "c": 8,
+       "v": 39,
+       "t": "When they came up out of the water, the Spirit of the Lord carried Philip away, and the eunuch saw him no more, but went on his way rejoicing."
+      },
+      {
+       "c": 8,
+       "v": 40,
+       "t": "But Philip appeared at Azotus and traveled through that region, preaching the gospel in all the towns until he came to Caesarea."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 5:14–16",
+     "verses": [
+      {
+       "c": 5,
+       "v": 14,
+       "t": "You are the light of the world. A city on a hill cannot be hidden."
+      },
+      {
+       "c": 5,
+       "v": 15,
+       "t": "Neither do people light a lamp and put it under a basket. Instead, they set it on a stand, and it gives light to everyone in the house."
+      },
+      {
+       "c": 5,
+       "v": 16,
+       "t": "In the same way, let your light shine before men, that they may see your good deeds and glorify your Father in heaven."
+      }
+     ]
+    },
+    {
+     "ref": "Romans 1:16",
+     "verses": [
+      {
+       "c": 1,
+       "v": 16,
+       "t": "I am not ashamed of the gospel, because it is the power of God for salvation to everyone who believes, first to the Jew, then to the Greek."
+      }
+     ]
+    },
+    {
+     "ref": "Colossians 4:5–6",
+     "verses": [
+      {
+       "c": 4,
+       "v": 5,
+       "t": "Act wisely toward outsiders, redeeming the time."
+      },
+      {
+       "c": 4,
+       "v": 6,
+       "t": "Let your speech always be gracious, seasoned with salt, so that you may know how to answer everyone."
+      }
+     ]
+    }
+   ]
+  },
+  "healing-hands": {
+   "memory": {
+    "ref": "Mark 16:17–18",
+    "verses": [
+     {
+      "c": 16,
+      "v": 17,
+      "t": "And these signs will accompany those who believe: In My name they will drive out demons; they will speak in new tongues;"
+     },
+     {
+      "c": 16,
+      "v": 18,
+      "t": "they will pick up snakes with their hands, and if they drink any deadly poison, it will not harm them; they will lay their hands on the sick, and they will be made well.”"
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Mark 16:15–20",
+     "verses": [
+      {
+       "c": 16,
+       "v": 15,
+       "t": "And He said to them, “Go into all the world and preach the gospel to every creature."
+      },
+      {
+       "c": 16,
+       "v": 16,
+       "t": "Whoever believes and is baptized will be saved, but whoever does not believe will be condemned."
+      },
+      {
+       "c": 16,
+       "v": 17,
+       "t": "And these signs will accompany those who believe: In My name they will drive out demons; they will speak in new tongues;"
+      },
+      {
+       "c": 16,
+       "v": 18,
+       "t": "they will pick up snakes with their hands, and if they drink any deadly poison, it will not harm them; they will lay their hands on the sick, and they will be made well.”"
+      },
+      {
+       "c": 16,
+       "v": 19,
+       "t": "After the Lord Jesus had spoken to them, He was taken up into heaven and sat down at the right hand of God."
+      },
+      {
+       "c": 16,
+       "v": 20,
+       "t": "And they went out and preached everywhere, and the Lord worked through them, confirming His word by the signs that accompanied it."
+      }
+     ]
+    },
+    {
+     "ref": "Matthew 10:7–8",
+     "verses": [
+      {
+       "c": 10,
+       "v": 7,
+       "t": "As you go, preach this message: ‘The kingdom of heaven is near.’"
+      },
+      {
+       "c": 10,
+       "v": 8,
+       "t": "Heal the sick, raise the dead, cleanse the lepers, drive out demons. Freely you have received; freely give."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 3:1–16",
+     "verses": [
+      {
+       "c": 3,
+       "v": 1,
+       "t": "One afternoon Peter and John were going up to the temple at the hour of prayer, the ninth hour."
+      },
+      {
+       "c": 3,
+       "v": 2,
+       "t": "And a man who was lame from birth was being carried to the temple gate called Beautiful, where he was put every day to beg from those entering the temple courts."
+      },
+      {
+       "c": 3,
+       "v": 3,
+       "t": "When he saw Peter and John about to enter, he asked them for money."
+      },
+      {
+       "c": 3,
+       "v": 4,
+       "t": "Peter looked directly at him, as did John. “Look at us!” said Peter."
+      },
+      {
+       "c": 3,
+       "v": 5,
+       "t": "So the man gave them his attention, expecting to receive something from them."
+      },
+      {
+       "c": 3,
+       "v": 6,
+       "t": "But Peter said, “Silver or gold I do not have, but what I have I give you: In the name of Jesus Christ of Nazareth, get up and walk!”"
+      },
+      {
+       "c": 3,
+       "v": 7,
+       "t": "Taking him by the right hand, Peter helped him up, and at once the man’s feet and ankles were made strong."
+      },
+      {
+       "c": 3,
+       "v": 8,
+       "t": "He sprang to his feet and began to walk. Then he went with them into the temple courts, walking and leaping and praising God."
+      },
+      {
+       "c": 3,
+       "v": 9,
+       "t": "When all the people saw him walking and praising God,"
+      },
+      {
+       "c": 3,
+       "v": 10,
+       "t": "they recognized him as the man who used to sit begging at the Beautiful Gate of the temple, and they were filled with wonder and amazement at what had happened to him."
+      },
+      {
+       "c": 3,
+       "v": 11,
+       "t": "While the man clung to Peter and John, all the people were astonished and ran to them in the walkway called Solomon’s Colonnade."
+      },
+      {
+       "c": 3,
+       "v": 12,
+       "t": "And when Peter saw this, he addressed the people: “Men of Israel, why are you surprised by this? Why do you stare at us as if by our own power or godliness we had made this man walk?"
+      },
+      {
+       "c": 3,
+       "v": 13,
+       "t": "The God of Abraham, Isaac, and Jacob, the God of our fathers, has glorified His servant Jesus. You handed Him over and rejected Him before Pilate, even though he had decided to release Him."
+      },
+      {
+       "c": 3,
+       "v": 14,
+       "t": "You rejected the Holy and Righteous One and asked that a murderer be released to you."
+      },
+      {
+       "c": 3,
+       "v": 15,
+       "t": "You killed the Author of life, but God raised Him from the dead, and we are witnesses of this fact."
+      },
+      {
+       "c": 3,
+       "v": 16,
+       "t": "By faith in the name of Jesus, this man whom you see and know has been made strong. It is Jesus’ name and the faith that comes through Him that has given him this complete healing in your presence."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 10:38",
+     "verses": [
+      {
+       "c": 10,
+       "v": 38,
+       "t": "how God anointed Jesus of Nazareth with the Holy Spirit and with power, and how Jesus went around doing good and healing all who were oppressed by the devil, because God was with Him."
+      }
+     ]
+    },
+    {
+     "ref": "James 5:14–16",
+     "verses": [
+      {
+       "c": 5,
+       "v": 14,
+       "t": "Is any one of you sick? He should call the elders of the church to pray over him and anoint him with oil in the name of the Lord."
+      },
+      {
+       "c": 5,
+       "v": 15,
+       "t": "And the prayer offered in faith will restore the one who is sick. The Lord will raise him up. If he has sinned, he will be forgiven."
+      },
+      {
+       "c": 5,
+       "v": 16,
+       "t": "Therefore confess your sins to each other and pray for each other so that you may be healed. The prayer of a righteous man has great power to prevail."
+      }
+     ]
+    },
+    {
+     "ref": "1 Peter 2:24",
+     "verses": [
+      {
+       "c": 2,
+       "v": 24,
+       "t": "He Himself bore our sins in His body on the tree, so that we might die to sin and live to righteousness. “By His stripes you are healed.”"
+      }
+     ]
+    }
+   ]
+  },
+  "pass-it-on": {
+   "memory": {
+    "ref": "2 Timothy 2:2",
+    "verses": [
+     {
+      "c": 2,
+      "v": 2,
+      "t": "And the things that you have heard me say among many witnesses, entrust these to faithful men who will be qualified to teach others as well."
+     }
+    ]
+   },
+   "teach": [
+    {
+     "ref": "Matthew 28:18–20",
+     "verses": [
+      {
+       "c": 28,
+       "v": 18,
+       "t": "Then Jesus came to them and said, “All authority in heaven and on earth has been given to Me."
+      },
+      {
+       "c": 28,
+       "v": 19,
+       "t": "Therefore go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit,"
+      },
+      {
+       "c": 28,
+       "v": 20,
+       "t": "and teaching them to obey all that I have commanded you. And surely I am with you always, even to the end of the age.”"
+      }
+     ]
+    },
+    {
+     "ref": "2 Timothy 2:2",
+     "verses": [
+      {
+       "c": 2,
+       "v": 2,
+       "t": "And the things that you have heard me say among many witnesses, entrust these to faithful men who will be qualified to teach others as well."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 16:1–5",
+     "verses": [
+      {
+       "c": 16,
+       "v": 1,
+       "t": "Paul came to Derbe and then to Lystra, where he found a disciple named Timothy, the son of a believing Jewish woman and a Greek father."
+      },
+      {
+       "c": 16,
+       "v": 2,
+       "t": "The brothers in Lystra and Iconium spoke well of him."
+      },
+      {
+       "c": 16,
+       "v": 3,
+       "t": "Paul wanted Timothy to accompany him, so he took him and circumcised him on account of the Jews in that area, for they all knew that his father was a Greek."
+      },
+      {
+       "c": 16,
+       "v": 4,
+       "t": "As they went from town to town, they delivered the decisions handed down by the apostles and elders in Jerusalem for the people to obey."
+      },
+      {
+       "c": 16,
+       "v": 5,
+       "t": "So the churches were strengthened in the faith and grew daily in numbers."
+      }
+     ]
+    },
+    {
+     "ref": "1 Thessalonians 2:8",
+     "verses": [
+      {
+       "c": 2,
+       "v": 8,
+       "t": "We cared so deeply that we were delighted to share with you not only the gospel of God, but our own lives as well. That is how beloved you have become to us."
+      }
+     ]
+    },
+    {
+     "ref": "Acts 19:9–10",
+     "verses": [
+      {
+       "c": 19,
+       "v": 9,
+       "t": "But when some of them stubbornly refused to believe and publicly maligned the Way, Paul took his disciples and left the synagogue to conduct daily discussions in the lecture hall of Tyrannus."
+      },
+      {
+       "c": 19,
+       "v": 10,
+       "t": "This continued for two years, so that everyone who lived in the province of Asia, Jews and Greeks alike, heard the word of the Lord."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -3,7 +3,9 @@
 **Anothen: New Creation in Christ.** *Born from above.* (John 3:3)
 
 A discipleship app that walks a believer from their first yes to Jesus to making disciples themselves:
-4 stages (The Garden, The Vineyard, The Mountain, The Road), 25 lessons, 7 daily steps per lesson.
+5 stages (The Garden, The Vineyard, The Ridge, The Summit, The Beacon), 25 lessons, 6 steps per lesson:
+watch and read (video plus the teaching passages written out), memory verse with fill-in-the-blanks,
+quiz, journal, prayer and challenge.
 
 One codebase for **web, iOS and Android**, built with [Expo](https://expo.dev) (SDK 58, Expo Router) and
 [Supabase](https://supabase.com) for accounts, progress sync, rooms and the testimony wall.
@@ -38,8 +40,12 @@ keeps each person's progress and journal private, and a room only opens once you
 
 Today opens with a short moment: one verse, a one-line prayer and one question, drawn from the
 person's current stage (12 per stage, a new one each day). Doing it counts toward the grace streak.
-Edit `tools/moments_source.py`, then run `npm run build-moments` to refresh the verse text from the
-World English Bible.
+Scripture text is the Berean Standard Bible (public domain). `npm run bible` downloads bsb.txt to /tmp, then
+`npm run build-passages` writes the lesson passages and memory verses (src/content/passages.json) and
+`npm run build-moments` refreshes the daily moments. To switch translations later, point both scripts at
+another verse file in the same layout.
+
+The logo masters (SVG) and the script that draws them are in assets/brand.
 
 ## Discipleship partner
 
@@ -66,7 +72,7 @@ npm run import-guide
 ```
 
 The importer checks that every lesson has 7 quiz questions, a prayer, a memory verse and 3 challenges.
-Scripture quotations are from the World English Bible (public domain).
+Scripture quotations are from the Berean Standard Bible (BSB), public domain.
 
 ## Deploy the web app (Vercel)
 

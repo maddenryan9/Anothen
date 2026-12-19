@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Button, Eyebrow, Glass, P } from '@/components/ui';
+import { STEPS } from '@/content';
 import { tap } from '@/lib/feel';
 import { QUICK_NOTES, statusOf, usePartners, type Disciple } from '@/lib/partners';
 import { C, F } from '@/lib/theme';
@@ -92,7 +93,7 @@ export function EncourageCard({ d, compact, send, live }: {
       </View>
       {!compact ? (
         <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>
-          {d.lessonsDone} lesson{d.lessonsDone === 1 ? '' : 's'} done{d.current ? ` · now on ${d.current.title}, step ${d.current.steps + 1} of 7` : ''}{d.momentToday ? ' · moment done today' : ''}
+          {d.lessonsDone} lesson{d.lessonsDone === 1 ? '' : 's'} done{d.current ? ` · now on ${d.current.title}, step ${d.current.steps + 1} of ${STEPS.length}` : ''}{d.momentToday ? ' · moment done today' : ''}
         </Text>
       ) : null}
       {sent ? <Text style={{ fontFamily: F.bodySemi, color: C.mint }}>{sent}</Text> : custom ? (

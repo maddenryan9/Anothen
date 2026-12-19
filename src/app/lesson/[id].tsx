@@ -6,9 +6,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LessonVideo } from '@/components/lesson-video';
 import { StepRing } from '@/components/step-ring';
 import { Backdrop, Button, Check, Eyebrow, Field, Glass, H2, P, Serif } from '@/components/ui';
-import { LESSON_BY_ID, LESSONS, QUIZ_DAY, STAGE_BY_ID, STAGES, STEPS, type Lesson, type StepKey } from '@/content';
+import { LESSON_BY_ID, LESSONS, STAGE_BY_ID, STAGES, STEPS, TRANSLATION, memoryOf, teachingOf, type Lesson, type Passage, type StepKey } from '@/content';
 import { success, tap } from '@/lib/feel';
-import { canComplete, isDone, reviewLeft, useStore } from '@/lib/store';
+import { canComplete, isDone, useStore } from '@/lib/store';
 import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
 
 export default function LessonScreen() {
@@ -59,7 +59,7 @@ export default function LessonScreen() {
             <StepRing done={done ? Object.fromEntries(STEPS.map((x) => [x.key, true])) : p.steps} color={look.color} size={52} label={String(idx + 1)} />
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: F.bodyBold, fontSize: 11, letterSpacing: 1.4, color: look.color }}>
-                {STAGE_BY_ID[l.stage].land.toUpperCase()} · LESSON {l.num} · DAY {idx + 1}
+                {STAGE_BY_ID[l.stage].land.toUpperCase()} · LESSON {l.num} · STEP {idx + 1} OF {STEPS.length}
               </Text>
               <Text style={{ fontFamily: F.display, fontSize: 20, color: C.ink }} numberOfLines={1}>{l.title} · {STEPS[idx].label}</Text>
             </View>
@@ -81,7 +81,7 @@ export default function LessonScreen() {
             {!stepComplete && !done ? (
               <Button title={doneLabel(key)} onPress={() => { setStep(l.id, key, true); if (!last) next(); }} disabled={!stepReady(state, l, key)} style={{ flex: 2 }} />
             ) : last && !done ? (
-              <Button kind="gold" title={canComplete(state, l) ? 'Complete lesson' : `Finish review (${reviewLeft(state, l)} left)`} disabled={!canComplete(state, l)} onPress={finish} style={{ flex: 2 }} />
+              <Button kind="gold" title="Complete lesson" disabled={!canComplete(state, l)} onPress={finish} style={{ flex: 2 }} />
             ) : last ? (
               <Button title="Back to Today" onPress={() => router.replace('/today')} style={{ flex: 2 }} />
             ) : (
@@ -96,13 +96,14 @@ export default function LessonScreen() {
 }
 
 function doneLabel(k: StepKey) {
-  return ({ watch: 'I watched it', read: 'I read it', quiz: 'Done with the quiz', journal: 'Save to My Story', pray: 'Amen', challenge: 'I’m taking this challenge', talk: 'Done' } as Record<StepKey, string>)[k];
+  return ({ watch: 'I watched and read it', memorize: 'I’ve got it', quiz: 'Done with the quiz', journal: 'Save to My Story', pray: 'Amen', challenge: 'I’m taking this challenge' } as Record<StepKey, string>)[k];
 }
 
 // Some steps need input before they can be marked done.
 function stepReady(state: ReturnType<typeof useStore>['state'], l: Lesson, k: StepKey) {
   const p = state.progress[l.id];
-  if (k === 'quiz') return l.quiz.slice(0, QUIZ_DAY).every((_, j) => p?.quiz[String(j)] !== undefined);
+  if (k === 'quiz') return l.quiz.every((_, j) => p?.quiz[String(j)] !== undefined);
+  if (k === 'memorize') return !!p?.quiz.mem;
   if (k === 'journal') return !!state.journal[l.id]?.reflection?.trim();
   if (k === 'challenge') return !!p?.challenge.level && (!l.challenge.required || !!p?.challenge.required);
   return true;
@@ -119,10 +120,17 @@ function StepBody({ lesson: l, k }: { lesson: Lesson; k: StepKey }) {
             <Eyebrow color={look.color}>Big idea</Eyebrow>
             <P>{l.bigIdea}</P>
           </Glass>
+          <Eyebrow color={look.color}>The Scriptures for this lesson</Eyebrow>
+          {teachingOf(l.id).map((ps) => <PassageCard key={ps.ref} passage={ps} color={look.color} />)}
+          <Glass style={{ gap: 8 }}>
+            <Eyebrow color={look.color}>What to see</Eyebrow>
+            {l.keyPoints.map((kp) => <P key={kp} style={{ fontSize: 15 }}>• {kp}</P>)}
+          </Glass>
+          <Text style={{ fontFamily: F.body, fontSize: 12, color: C.faint }}>{TRANSLATION.notice}</Text>
         </>
       );
-    case 'read':
-      return <ReadStep lesson={l} />;
+    case 'memorize':
+      return <MemoryStep lesson={l} />;
     case 'quiz':
       return <QuizStep lesson={l} />;
     case 'journal':
@@ -136,33 +144,119 @@ function StepBody({ lesson: l, k }: { lesson: Lesson; k: StepKey }) {
       );
     case 'challenge':
       return <ChallengeStep lesson={l} />;
-    case 'talk':
-      return <TalkStep lesson={l} />;
   }
 }
 
-function ReadStep({ lesson: l }: { lesson: Lesson }) {
-  const [practice, setPractice] = useState(false);
-  const words = l.memory.text.split(' ');
+// One Bible passage on its own card. Long chapters fold to the first few verses.
+function PassageCard({ passage: ps, color }: { passage: Passage; color: string }) {
+  const long = ps.verses.length > 8;
+  const [open, setOpen] = useState(!long);
+  const shown = open ? ps.verses : ps.verses.slice(0, 5);
+  return (
+    <Glass style={{ gap: 10 }}>
+      <Text style={{ fontFamily: F.display, fontSize: 17, color }}>{ps.ref}</Text>
+      <Text style={{ fontFamily: F.serif, fontSize: 17, lineHeight: 28, color: C.ink }}>
+        {shown.map((v, i) => {
+          const newC = i > 0 && v.c !== shown[i - 1].c;
+          return (
+            <Text key={`${v.c}:${v.v}`}>
+              {newC ? '\n' : ''}
+              <Text style={{ fontFamily: F.bodyBold, fontSize: 11, color }}>{i === 0 || newC ? `${v.c}:${v.v}` : v.v}{' '}</Text>
+              {v.t}{' '}
+            </Text>
+          );
+        })}
+      </Text>
+      {long ? <Button kind="ghost" small title={open ? 'Show less' : `Read all ${ps.verses.length} verses`} onPress={() => setOpen(!open)} /> : null}
+    </Glass>
+  );
+}
+
+// Pick the words to blank out: the longer, meaningful ones, spread through the verse.
+const SKIP = new Set(['the', 'and', 'that', 'with', 'for', 'you', 'your', 'are', 'was', 'his', 'her', 'him', 'this', 'from', 'have', 'has', 'not', 'but', 'into', 'who', 'all', 'they', 'them', 'will', 'shall', 'been', 'what', 'were', 'which', 'when', 'than', 'then', 'also', 'one', 'our', 'out', 'any', 'may']);
+const bare = (w: string) => w.replace(/[^A-Za-z’']/g, '');
+function pickBlanks(words: string[], n: number) {
+  const scored = words.map((w, i) => ({ i, w: bare(w) })).filter((x) => x.w.length > 3 && !SKIP.has(x.w.toLowerCase()));
+  const step = Math.max(1, scored.length / n);
+  const out: number[] = [];
+  for (let k = 0; k < n && Math.floor(k * step) < scored.length; k++) {
+    const chunk = scored.slice(Math.floor(k * step), Math.floor((k + 1) * step));
+    const best = chunk.sort((a, b) => b.w.length - a.w.length)[0];
+    if (best) out.push(best.i);
+  }
+  return out.sort((a, b) => a - b);
+}
+
+function MemoryStep({ lesson: l }: { lesson: Lesson }) {
   const look = STAGE_LOOK[l.stage];
+  const { patchProgress } = useStore();
+  const mem = memoryOf(l);
+  const words = mem.text.split(/\s+/);
+  const [level, setLevel] = useState(0); // 0 read it, 1 a few blanks, 2 more blanks
+  const blanks = level === 0 ? [] : pickBlanks(words, level === 1 ? Math.min(4, Math.ceil(words.length / 6)) : Math.ceil(words.length / 3));
+  const [filled, setFilled] = useState<Record<number, string>>({});
+  const [wrong, setWrong] = useState<string | null>(null);
+  const bank = [...blanks].sort((a, b) => bare(words[a]).localeCompare(bare(words[b])));
+  const nextBlank = blanks.find((i) => !filled[i]);
+  const allIn = level > 0 && nextBlank === undefined;
+  const choose = (i: number) => {
+    if (nextBlank === undefined) return;
+    if (bare(words[i]).toLowerCase() === bare(words[nextBlank]).toLowerCase()) {
+      tap();
+      const f = { ...filled, [nextBlank]: words[nextBlank] };
+      setFilled(f);
+      setWrong(null);
+      if (blanks.every((b) => f[b])) {
+        success();
+        patchProgress(l.id, (p) => { p.quiz.mem = true; });
+      }
+    } else {
+      setWrong(bare(words[i]));
+    }
+  };
+  const go = (lv: number) => { tap(); setLevel(lv); setFilled({}); setWrong(null); };
   return (
     <>
-      <Glass style={{ gap: 8 }}>
-        <Eyebrow color={look.color}>Read in your Bible</Eyebrow>
-        {l.teachFrom.map((r) => <P key={r}>• {r}</P>)}
+      <Glass accent="rgba(255,210,122,0.45)" style={{ gap: 12 }}>
+        <Eyebrow color={C.gold}>Memory verse · {mem.ref}</Eyebrow>
+        <Text style={{ fontFamily: F.serif, fontSize: 21, lineHeight: 34, color: C.ink }}>
+          {words.map((w, i) => {
+            const isBlank = blanks.includes(i);
+            if (!isBlank) return <Text key={i}>{w} </Text>;
+            const got = filled[i];
+            const lead = w.match(/^[^A-Za-z’']*/)?.[0] ?? '';
+            const trail = w.match(/[^A-Za-z’']*$/)?.[0] ?? '';
+            return (
+              <Text key={i}>
+                {lead}
+                <Text style={{ color: got ? C.gold : i === nextBlank ? look.color : C.faint, textDecorationLine: got ? 'none' : 'underline', fontFamily: got ? F.serif : F.bodyBold }}>
+                  {got ? bare(got) : '\u00a0'.repeat(Math.max(4, bare(w).length)) }
+                </Text>
+                {trail}{' '}
+              </Text>
+            );
+          })}
+        </Text>
+        {level > 0 && !allIn ? (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            {bank.map((i) => (filled[i] ? null : (
+              <Pressable key={i} onPress={() => choose(i)}
+                style={{ paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: wrong === bare(words[i]) ? C.faint : look.color, backgroundColor: `rgba(${look.rgb},0.10)` }}>
+                <Text style={{ fontFamily: F.bodyBold, color: C.ink, fontSize: 15 }}>{bare(words[i])}</Text>
+              </Pressable>
+            )))}
+          </View>
+        ) : null}
+        {wrong ? <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 13 }}>Not that one. Say the verse out loud and try again.</Text> : null}
+        {allIn ? <Text style={{ fontFamily: F.bodyBold, color: C.gold, fontSize: 15 }}>✓ You’ve got it{level === 1 ? '. Try it with more blanks.' : '!'}</Text> : null}
       </Glass>
-      <Glass style={{ gap: 8 }}>
-        <Eyebrow color={look.color}>What to see</Eyebrow>
-        {l.keyPoints.map((kp) => <P key={kp} style={{ fontSize: 15 }}>• {kp}</P>)}
-      </Glass>
-      <Glass accent="rgba(255,210,122,0.45)" style={{ gap: 10 }}>
-        <Eyebrow color={C.gold}>Memory verse · {l.memory.ref}</Eyebrow>
-        <Serif style={{ fontSize: 19 }}>
-          {practice ? words.map((w, i) => (i % 3 === 1 ? '_'.repeat(Math.min(w.length, 8)) : w)).join(' ') : `“${l.memory.text}”`}
-        </Serif>
-        <Button kind="ghost" small title={practice ? 'Show the whole verse' : 'Practice: hide some words'} onPress={() => setPractice(!practice)} />
-      </Glass>
-      <Text style={{ fontFamily: F.body, fontSize: 12, color: C.faint }}>Scripture quotations from the World English Bible (public domain).</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button small kind={level === 0 ? 'primary' : 'ghost'} title="Read it" onPress={() => go(0)} style={{ flex: 1 }} />
+        <Button small kind={level === 1 ? 'primary' : 'ghost'} title="Blanks" onPress={() => go(1)} style={{ flex: 1 }} />
+        <Button small kind={level === 2 ? 'primary' : 'ghost'} title="Harder" onPress={() => go(2)} style={{ flex: 1 }} />
+      </View>
+      <P muted style={{ fontSize: 14 }}>Read it out loud three times, then fill in the blanks by tapping the missing words in order.</P>
+      <Text style={{ fontFamily: F.body, fontSize: 12, color: C.faint }}>{TRANSLATION.notice}</Text>
     </>
   );
 }
@@ -194,8 +288,8 @@ function QuizCard({ lesson: l, j }: { lesson: Lesson; j: number }) {
 function QuizStep({ lesson: l }: { lesson: Lesson }) {
   return (
     <>
-      <P muted>Answer in your head (or out loud), then check yourself. Questions 5 to 7 come back as a short review before you finish the lesson.</P>
-      {l.quiz.slice(0, QUIZ_DAY).map((_, j) => <QuizCard key={j} lesson={l} j={j} />)}
+      <P muted>Answer in your head (or out loud), then check yourself.</P>
+      {l.quiz.map((_, j) => <QuizCard key={j} lesson={l} j={j} />)}
     </>
   );
 }
@@ -244,33 +338,6 @@ function ChallengeStep({ lesson: l }: { lesson: Lesson }) {
   );
 }
 
-function TalkStep({ lesson: l }: { lesson: Lesson }) {
-  const { state, progressOf, patchProgress } = useStore();
-  const p = progressOf(l.id);
-  const left = reviewLeft(state, l);
-  const room = STAGES.find((s) => s.id === l.stage);
-  return (
-    <>
-      <H2>{l.talk}</H2>
-      <P muted>Share in the {room?.land.replace('The ', '')} room or with your circle. Jot your thoughts here first if it helps.</P>
-      <Field multiline value={p.talk ?? ''} onChangeText={(t) => patchProgress(l.id, (x) => { x.talk = t; })} placeholder="Your thoughts" />
-      <Button kind="magenta" small title="Open the room" onPress={() => router.push({ pathname: '/room/[id]', params: { id: l.stage } })} />
-      {l.quiz.length > QUIZ_DAY ? (
-        <View style={{ gap: 12, marginTop: 10 }}>
-          <Eyebrow color={C.gold}>End-of-lesson review{left ? ` · ${left} left` : ' · done'}</Eyebrow>
-          {l.quiz.slice(QUIZ_DAY).map((_, j) => <QuizCard key={j} lesson={l} j={QUIZ_DAY + j} />)}
-        </View>
-      ) : null}
-      {l.deeper ? (
-        <Glass style={{ gap: 4 }}>
-          <Eyebrow color={C.mute}>Go deeper (optional)</Eyebrow>
-          <P muted style={{ fontSize: 14 }}>{l.deeper}</P>
-        </Glass>
-      ) : null}
-    </>
-  );
-}
-
 function Celebrate({ lesson: l, visible, onClose }: { lesson: Lesson; visible: boolean; onClose: () => void }) {
   const look = STAGE_LOOK[l.stage];
   const stage = STAGE_BY_ID[l.stage];
@@ -283,7 +350,7 @@ function Celebrate({ lesson: l, visible, onClose }: { lesson: Lesson; visible: b
           <Text style={{ fontSize: 54 }}>{l.finale ? '🏔️' : l.milestone ? '✨' : '🌱'}</Text>
           <Eyebrow color={l.milestone || l.finale ? C.gold : look.color}>{l.finale ? `${stage.name} complete` : l.milestone ? 'Milestone reached' : 'Lesson complete'}</Eyebrow>
           <H2 style={{ textAlign: 'center' }}>{l.title}</H2>
-          {l.badge ? <P style={{ textAlign: 'center' }}>You earned the <Text style={{ color: C.gold, fontFamily: F.bodyBold }}>{l.badge.name}</Text> badge ({l.badge.ref}).</P> : null}
+          {l.badge ? <P style={{ textAlign: 'center' }}>You earned {l.badge.name.startsWith('The ') ? '' : 'the '}<Text style={{ color: C.gold, fontFamily: F.bodyBold }}>{l.badge.name}</Text> badge ({l.badge.ref}).</P> : null}
           {nextStage ? <P muted style={{ textAlign: 'center' }}>{nextStage.land} is now open, and so is its room.</P> : nextLesson ? <P muted style={{ textAlign: 'center' }}>Next up: {nextLesson.title}</P> : null}
           <Button title="Continue" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 8 }} />
         </Glass>
