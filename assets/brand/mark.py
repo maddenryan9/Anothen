@@ -11,17 +11,23 @@ LEGS = "M152.9 400.6 L256 136 L359.1 400.6"
 CROSS = "M256 136 V460 M207 262 H305"
 W = 24
 
-# White snowcap on the peak of the A that fades into the neon by the crossbar.
-SNOW = ('<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="285">'
-        '<stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#fff"/>'
-        '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
+# The cross is white so it pops, and its ends fade into the neon where it meets
+# the peak, the legs of the A and the bottom corner of the frame.
+SNOW = ('<linearGradient id="sv" gradientUnits="userSpaceOnUse" x1="0" y1="136" x2="0" y2="460">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.14" stop-color="#fff"/>'
+        '<stop offset="0.72" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+        '<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="207" y1="0" x2="305" y2="0">'
+        '<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.18" stop-color="#fff"/>'
+        '<stop offset="0.82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>')
 
 def mark(color="url(#g)"):
-    snow = '' if color != "url(#g)" else (
-        f'<g fill="none" stroke="url(#s)" stroke-width="{W}" stroke-linecap="round" stroke-linejoin="round">'
-        f'<path d="{LEGS}"/><path d="M256 136 V300"/></g>')
+    cross = '' if color != "url(#g)" else (
+        f'<g fill="none" stroke-width="{W}" stroke-linecap="round">'
+        f'<path d="M256 136 V460" stroke="url(#sv)"/><path d="M207 262 H305" stroke="url(#sh)"/>'
+        f'<path d="M256 250 V274" stroke="#fff"/></g>')
     return (f'<g fill="none" stroke="{color}" stroke-width="{W}" stroke-linecap="round" stroke-linejoin="round">'
-            f'<path d="{HEX}"/><path d="{LEGS}"/><path d="{CROSS}"/></g>' + snow)
+            f'<path d="{HEX}"/><path d="{LEGS}"/><path d="{CROSS}"/></g>' + cross)
+
 
 def svg(body, w=512, h=512):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">'
