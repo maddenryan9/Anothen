@@ -5,7 +5,7 @@
 import pathlib
 HERE = pathlib.Path(__file__).parent
 GRAD = ('<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="442" y2="472">'
-        '<stop offset="0" stop-color="#00e5ff"/><stop offset="0.5" stop-color="#3d8bff"/><stop offset="1" stop-color="#8a3dff"/></linearGradient>')
+        '<stop offset="0" stop-color="#f2ff3d"/><stop offset="0.5" stop-color="#a8ff3e"/><stop offset="1" stop-color="#22f59a"/></linearGradient>')
 HEX = "M256 52 L433 154 V358 L256 460 L79 358 V154 Z"
 LEGS = "M152.9 400.6 L256 136 L359.1 400.6"
 CROSS = "M256 136 V460 M207 262 H305"

@@ -15,9 +15,9 @@ export function Logo({ size = 48 }: { size?: number }) {
     <Svg width={size} height={size} viewBox="0 0 512 512">
       <Defs>
         <LinearGradient id={g} gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="442" y2="472">
-          <Stop offset="0" stopColor="#00e5ff" />
-          <Stop offset="0.5" stopColor="#3d8bff" />
-          <Stop offset="1" stopColor="#8a3dff" />
+          <Stop offset="0" stopColor="#f2ff3d" />
+          <Stop offset="0.5" stopColor="#a8ff3e" />
+          <Stop offset="1" stopColor="#22f59a" />
         </LinearGradient>
       </Defs>
       {/* thicker line at small sizes so it stays crisp in the tab bar and header */}
