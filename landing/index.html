@@ -390,7 +390,7 @@ footer .brand img{width:22px;height:22px}
 <script>
 // Waitlist signups go to a Kit (kit.com) form. Paste the form's numeric id here
 // (Kit > Grow > Landing Pages & Forms > your form > the number in its URL).
-const KIT_FORM_ID = "";
+const KIT_FORM_ID = "10357893";
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -497,6 +497,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   };
   addEventListener('scroll', on, {passive: true}); on();
 })();
+
+// back from the Kit confirmation email
+if (new URLSearchParams(location.search).has('confirmed')) {
+  const n = document.querySelector('.hero .formnote');
+  n.className = 'formnote ok'; n.textContent = "You're confirmed. Welcome to the climb. We'll email you the moment the Garden opens.";
+  history.replaceState(null, '', location.pathname);
+}
 
 // waitlist forms
 document.querySelectorAll('form.wait').forEach(form => {
