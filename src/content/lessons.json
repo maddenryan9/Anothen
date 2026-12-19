@@ -34,7 +34,7 @@
   },
   {
    "id": "established",
-   "land": "The Mountain",
+   "land": "The Ridge",
    "name": "Established",
    "when": "Months 6 to 9",
    "lessons": [
@@ -54,16 +54,26 @@
   },
   {
    "id": "sent",
-   "land": "The Road",
-   "name": "Sent and Multiplying",
-   "when": "Month 10 onward",
+   "land": "The Summit",
+   "name": "Sent",
+   "when": "Months 10 to 11",
    "lessons": [
     "go-light",
-    "healing-hands",
+    "healing-hands"
+   ],
+   "goal": "take Jesus to the people around you and pray for the sick.",
+   "verse": "Matthew 28:19–20"
+  },
+  {
+   "id": "multiplying",
+   "land": "The Beacon",
+   "name": "Multiplying",
+   "when": "Month 12 onward",
+   "lessons": [
     "pass-it-on"
    ],
-   "goal": "take Jesus to others, heal the sick, and make disciples who make disciples.",
-   "verse": "Matthew 28:19–20"
+   "goal": "make disciples who make disciples, and be a light others can see from far away.",
+   "verse": "Matthew 5:14–16"
   }
  ],
  "lessons": [
@@ -1964,7 +1974,7 @@
    "title": "Healing Hands",
    "stage": "sent",
    "milestone": false,
-   "finale": false,
+   "finale": true,
    "bigIdea": "Jesus healed the sick and sent us to do the same. It's His will, His authority and His power working through you.",
    "hook": "\"Such as I have.\"",
    "teachFrom": [
@@ -2047,7 +2057,7 @@
    "id": "pass-it-on",
    "num": 25,
    "title": "Pass It On",
-   "stage": "sent",
+   "stage": "multiplying",
    "milestone": false,
    "finale": true,
    "bigIdea": "The goal isn't just to be a disciple. It's to make disciples who make disciples.",

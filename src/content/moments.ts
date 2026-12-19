@@ -1,7 +1,7 @@
 import data from './moments.json';
 import type { StageId } from '@/lib/theme';
 
-// Daily 60-second moments: a verse (World English Bible), a one-line prayer and one question.
+// Daily 60-second moments: a verse (Berean Standard Bible), a one-line prayer and one question.
 // Edit tools/moments_source.py and run `npm run build-moments` to change them.
 export type Moment = { id: string; stage: StageId; ref: string; text: string; prayer: string; question: string };
 export const MOMENTS = data as Moment[];

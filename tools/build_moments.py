@@ -1,33 +1,22 @@
-"""Build src/content/moments.json from tools/moments_source.py using World English Bible text.
+"""Build src/content/moments.json from tools/moments_source.py using Berean Standard Bible text.
 
-Usage: python3 tools/build_moments.py <path to world-english-bible/json> src/content/moments.json
-(The WEB JSON comes from the npm package `world-english-bible`: `npm pack world-english-bible`.)
+Usage: python3 tools/build_moments.py <path to bsb.txt> src/content/moments.json
+(bsb.txt is the public-domain verse file from bereanbible.com, one "Book C:V<TAB>text" per line.)
 """
 import json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from moments_source import MOMENTS  # noqa: E402
+from build_passages import load, passage  # noqa: E402
 
-web_dir, out = sys.argv[1], sys.argv[2]
-cache = {}
-
-
-def book_file(book):
-    name = book.lower().replace(" ", "")
-    return os.path.join(web_dir, {"psalm": "psalms"}.get(name, name) + ".json")
+bible, out = load(sys.argv[1]), sys.argv[2]
 
 
 def verses(book, ch, v1, v2):
-    if book not in cache:
-        cache[book] = json.load(open(book_file(book), encoding="utf-8"))
-    parts = {}
-    for e in cache[book]:
-        if e.get("chapterNumber") == ch and v1 <= e.get("verseNumber", -1) <= v2 and "value" in e:
-            parts.setdefault(e["verseNumber"], []).append(e["value"])
-    if len(parts) != v2 - v1 + 1:
+    vs = passage(bible, f"{book} {ch}:{v1}-{v2}")
+    if len(vs) != v2 - v1 + 1:
         raise SystemExit(f"missing verses for {book} {ch}:{v1}-{v2}")
-    text = " ".join(" ".join(parts[v]) for v in range(v1, v2 + 1))
-    return tidy(re.sub(r"\s+", " ", text).strip())
+    return tidy(re.sub(r"\s+", " ", " ".join(v["t"] for v in vs)).strip())
 
 
 def tidy(t):

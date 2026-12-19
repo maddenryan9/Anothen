@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Button, Eyebrow, Glass, P } from '@/components/ui';
+import { STEPS } from '@/content';
 import { tap } from '@/lib/feel';
 import { QUICK_NOTES, statusOf, usePartners, type Disciple } from '@/lib/partners';
 import { C, F } from '@/lib/theme';
@@ -11,7 +12,7 @@ const STATUS_COLOR = { celebrate: C.gold, nudge: C.magenta, stuck: '#ffb347', ok
 
 // Shown on Today: a new note from your partner, and anyone you walk with who needs you.
 export function PartnerToday() {
-  const { unread, disciples, markSeen, send, live } = usePartners();
+  const { unread, disciples, markSeen, live } = usePartners();
   const needs = disciples.filter((d) => statusOf(d).kind !== 'ok');
   const note = unread[0];
   if (!note && !needs.length) return null;
@@ -27,8 +28,36 @@ export function PartnerToday() {
           </View>
         </Glass>
       ) : null}
-      {needs.map((d) => <EncourageCard key={d.id} d={d} send={send} live={live} compact />)}
+      {needs.length ? <NeedsYou people={needs} live={live} /> : null}
     </View>
+  );
+}
+
+// One card for everyone you walk with who could use you today.
+function NeedsYou({ people, live }: { people: Disciple[]; live: boolean }) {
+  const names = people.map((d) => d.name);
+  const title = names.length === 1 ? `${names[0]} needs you` : `${names.slice(0, -1).join(', ')} and ${names.at(-1)} need you`;
+  return (
+    <Pressable onPress={() => { tap(); router.push('/partner'); }}>
+      <Glass accent="rgba(255,43,214,0.4)" style={{ gap: 10 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Eyebrow color={C.magenta}>Your people{live ? '' : ' · sample'}</Eyebrow>
+          <Text style={{ fontFamily: F.bodyBold, color: C.magenta, fontSize: 13 }}>Encourage →</Text>
+        </View>
+        <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 17 }}>{title}</Text>
+        {people.map((d) => {
+          const st = statusOf(d);
+          return (
+            <View key={d.id} style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: STATUS_COLOR[st.kind] }} />
+              <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13, flex: 1 }} numberOfLines={1}>
+                <Text style={{ fontFamily: F.bodyBold, color: C.ink }}>{d.name}</Text> · {st.detail}
+              </Text>
+            </View>
+          );
+        })}
+      </Glass>
+    </Pressable>
   );
 }
 
@@ -64,7 +93,7 @@ export function EncourageCard({ d, compact, send, live }: {
       </View>
       {!compact ? (
         <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>
-          {d.lessonsDone} lesson{d.lessonsDone === 1 ? '' : 's'} done{d.current ? ` · now on ${d.current.title}, step ${d.current.steps + 1} of 7` : ''}{d.momentToday ? ' · moment done today' : ''}
+          {d.lessonsDone} lesson{d.lessonsDone === 1 ? '' : 's'} done{d.current ? ` · now on ${d.current.title}, step ${d.current.steps + 1} of ${STEPS.length}` : ''}{d.momentToday ? ' · moment done today' : ''}
         </Text>
       ) : null}
       {sent ? <Text style={{ fontFamily: F.bodySemi, color: C.mint }}>{sent}</Text> : custom ? (

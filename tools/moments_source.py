@@ -46,16 +46,16 @@ MOMENTS = [
     ("established", "2 Timothy 1:7", "Father, I receive power, love and a sound mind.", "What fear can you face with God's power today?"),
 
     # The Road: sharing Jesus, healing, making disciples
-    ("sent", "Matthew 5:16", "Jesus, let my light shine so people see You.", "Who will see your light today?"),
+    ("multiplying", "Matthew 5:16", "Jesus, let my light shine so people see You.", "Who will see your light today?"),
     ("sent", "Romans 1:16", "Lord, I am not ashamed of the gospel.", "Who could you share a piece of your story with this week?"),
     ("sent", "Matthew 10:8", "Jesus, You gave freely to me, so I will give freely today.", "Who could you offer to pray for today?"),
     ("sent", "1 Peter 3:15", "Lord, make me ready to share the hope I have.", "How would you explain your hope in one sentence?"),
-    ("sent", "2 Timothy 2:2", "Father, show me who to pour into.", "Who is one step behind you that you could walk with?"),
-    ("sent", "Matthew 9:37-38", "Lord of the harvest, send workers, and send me.", "Who are three people you are praying will meet Jesus?"),
+    ("multiplying", "2 Timothy 2:2", "Father, show me who to pour into.", "Who is one step behind you that you could walk with?"),
+    ("multiplying", "Matthew 9:37-38", "Lord of the harvest, send workers, and send me.", "Who are three people you are praying will meet Jesus?"),
     ("sent", "James 5:16", "Lord, I pray with faith for the sick around me.", "Who needs healing prayer this week?"),
     ("sent", "Matthew 28:19-20", "Jesus, thank You that You are with me as I go.", "Where is one place God is sending you this week?"),
     ("sent", "Acts 4:31", "Holy Spirit, fill me with boldness today.", "What would you do today if you were not afraid?"),
     ("sent", "Colossians 4:5-6", "Lord, season my words with grace.", "Who do you need to speak to with extra grace today?"),
     ("sent", "John 4:35", "Lord, open my eyes to the harvest around me.", "Who did God put in your path this week?"),
-    ("sent", "1 Thessalonians 2:8", "Father, help me share my life, not just my words.", "Who could you invite into your life this week?"),
+    ("multiplying", "1 Thessalonians 2:8", "Father, help me share my life, not just my words.", "Who could you invite into your life this week?"),
 ]

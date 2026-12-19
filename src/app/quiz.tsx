@@ -38,7 +38,7 @@ export default function Quiz() {
             const on = v === o.v;
             return (
               <Pressable key={o.v} onPress={() => pick(o.v)}
-                style={{ borderWidth: 1, borderColor: on ? C.cyan : C.line, backgroundColor: on ? 'rgba(0,240,255,0.10)' : C.glass, borderRadius: 18, padding: 16 }}>
+                style={{ borderWidth: 1, borderColor: on ? C.cyan : C.line, backgroundColor: on ? 'rgba(198,255,58,0.10)' : C.glass, borderRadius: 18, padding: 16 }}>
                 <Text style={{ fontFamily: F.bodySemi, fontSize: 16, color: C.ink }}>{o.label}</Text>
                 {o.hint ? <Text style={{ fontFamily: F.body, fontSize: 13, color: C.mute, marginTop: 2 }}>{o.hint}</Text> : null}
               </Pressable>

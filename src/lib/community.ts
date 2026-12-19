@@ -8,9 +8,10 @@ export type Room = { id: string; name: string; pinned: string; stage?: StageId }
 export const ROOMS: Room[] = [
   { id: 'rooted', name: 'Garden room', pinned: 'What did God show you today?', stage: 'rooted' },
   { id: 'growing', name: 'Vineyard room', pinned: 'Who’s doing the prayer walk this week?', stage: 'growing' },
-  { id: 'established', name: 'Mountain room', pinned: 'Share what God is setting you free from.', stage: 'established' },
-  { id: 'sent', name: 'Road room', pinned: 'Share your Go Light stories.', stage: 'sent' },
-  { id: 'summit', name: 'Summit circle', pinned: 'Only for those who reached Established.' },
+  { id: 'established', name: 'Ridge room', pinned: 'Share what God is setting you free from.', stage: 'established' },
+  { id: 'sent', name: 'Summit room', pinned: 'Share your Go Light stories.', stage: 'sent' },
+  { id: 'multiplying', name: 'Beacon room', pinned: 'Who are you discipling right now?', stage: 'multiplying' },
+  { id: 'summit', name: 'Established circle', pinned: 'Only for those who finished Summit Story.' },
 ];
 
 export const roomOpen = (s: AppState, r: Room) => (r.stage ? stageOpen(s, r.stage) : isDone(s, 'summit-story'));
@@ -24,7 +25,8 @@ const DEMO_MSGS: Record<string, [string, boolean, string][]> = {
   growing: [['Grace', true, 'This week’s focus is Open Line. Post your prayer walk photos here.'], ['Sam', false, 'Did mine last night. Prayed for 14 houses.']],
   established: [['Marcus', true, 'Free Indeed sessions are this Wednesday. Who’s in?'], ['Leah', false, 'In. A little nervous, a lot hopeful.']],
   sent: [['Grace', true, 'Who did you share Jesus with this week?'], ['Ben', false, 'My barber! He wants to read John with me.']],
-  summit: [['Marcus', true, 'Welcome to the summit circle. You made it. Who will you bring up the trail?']],
+  multiplying: [['Grace', true, 'Who is one person you are walking with right now?']],
+  summit: [['Marcus', true, 'Welcome to the Established circle. You made it. Who will you bring up the trail?']],
 };
 const DEMO_WALL: Testimony[] = [
   { id: 'w1', author: 'Maya', lessonId: 'made-new', stage: 'rooted', body: 'Baptized this Sunday with my mom watching. The old is gone.', praise: 24, praised: false, mine: false },

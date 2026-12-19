@@ -10,7 +10,7 @@ import { C, F, MAX_W } from '@/lib/theme';
 import { tap } from '@/lib/feel';
 
 // Near-black background with soft colored auras from the current stage.
-export function Backdrop({ glow = 'rgba(0,240,255,0.16)', glow2 = 'rgba(143,59,255,0.10)', light = 0.4 }: { glow?: string; glow2?: string; light?: number }) {
+export function Backdrop({ glow = 'rgba(198,255,58,0.16)', glow2 = 'rgba(34,245,154,0.08)', light = 0.4 }: { glow?: string; glow2?: string; light?: number }) {
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
       <LinearGradient colors={[C.bg2, C.bg]} style={StyleSheet.absoluteFill} />
@@ -64,7 +64,7 @@ export function Button({ title, onPress, kind = 'primary', disabled, loading, st
   title: string; onPress?: () => void; kind?: BtnKind; disabled?: boolean; loading?: boolean; style?: StyleProp<ViewStyle>; small?: boolean;
 }) {
   const grad: Record<BtnKind, [string, string]> = {
-    primary: ['#00f0ff', '#00b3ff'], gold: ['#ffe7a8', '#ffc44d'], magenta: ['#ff6be6', '#ff2bd6'], ghost: ['transparent', 'transparent'],
+    primary: ['#f2ff3d', '#5cf77a'], gold: ['#ffe7a8', '#ffc44d'], magenta: ['#ff6be6', '#ff2bd6'], ghost: ['transparent', 'transparent'],
   };
   const ghost = kind === 'ghost';
   return (
@@ -87,7 +87,7 @@ export function Button({ title, onPress, kind = 'primary', disabled, loading, st
 
 export function Chip({ label, on, onPress, color = C.cyan }: { label: string; on?: boolean; onPress?: () => void; color?: string }) {
   return (
-    <Pressable onPress={() => { tap(); onPress?.(); }} style={[s.chip, on && { borderColor: color, backgroundColor: 'rgba(0,240,255,0.10)' }]}>
+    <Pressable onPress={() => { tap(); onPress?.(); }} style={[s.chip, on && { borderColor: color, backgroundColor: 'rgba(198,255,58,0.10)' }]}>
       <Text style={[s.chipText, on && { color: C.ink }]}>{label}</Text>
     </Pressable>
   );

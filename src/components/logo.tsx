@@ -1,33 +1,33 @@
 import { useId } from 'react';
 import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
 
-// Neon hexagon with an "A" whose crossbar and center stem form a cross,
-// a spark at the top and a soft light cone from above.
+// The Anothen mark (master art in assets/brand): one gradient line forms the
+// hexagon, the mountain "A" and the cross. The A's legs meet the frame and the
+// cross stem runs down to the bottom corner.
+const HEX = 'M256 52 L433 154 V358 L256 460 L79 358 V154 Z';
+const LEGS = 'M152.9 400.6 L256 136 L359.1 400.6';
+const CROSS = 'M256 136 V460 M207 262 H305';
+
 export function Logo({ size = 48 }: { size?: number }) {
-  // Unique gradient ids: on web, a hidden screen's duplicate ids would break the gradient.
+  // Unique gradient id: on web, a hidden screen's duplicate ids would break the gradient.
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const g = `lg${uid}`, gb = `lgb${uid}`;
+  const g = `lg${uid}`;
+  const w = size < 40 ? 34 : 24;
   return (
-    <Svg width={size} height={size} viewBox="0 0 48 48">
+    <Svg width={size} height={size} viewBox="0 0 512 512">
       <Defs>
-        <LinearGradient id={g} x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor="#00f0ff" />
-          <Stop offset="0.55" stopColor="#8f3bff" />
-          <Stop offset="1" stopColor="#ff2bd6" />
-        </LinearGradient>
-        <LinearGradient id={gb} x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#fff6dc" stopOpacity="0.55" />
-          <Stop offset="1" stopColor="#00f0ff" stopOpacity="0" />
+        <LinearGradient id={g} gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="442" y2="472">
+          <Stop offset="0" stopColor="#f2ff3d" />
+          <Stop offset="0.5" stopColor="#a8ff3e" />
+          <Stop offset="1" stopColor="#22f59a" />
         </LinearGradient>
       </Defs>
-      <Path d="M24 6L12 40H36Z" fill={`url(#${gb})`} opacity={0.35} />
-      <G fill="none" stroke={`url(#${g})`} strokeLinecap="round" strokeLinejoin="round">
-        <Path d="M24 3L42.2 13.5V34.5L24 45L5.8 34.5V13.5Z" strokeWidth={7} opacity={0.18} />
-        <Path d="M24 3L42.2 13.5V34.5L24 45L5.8 34.5V13.5Z" strokeWidth={2} />
-        <Path d="M13.5 37L24 12L34.5 37M24 12V35M15.5 22H32.5" strokeWidth={7.5} opacity={0.2} />
-        <Path d="M13.5 37L24 12L34.5 37M24 12V35M15.5 22H32.5" strokeWidth={3.2} />
+      {/* thicker line at small sizes so it stays crisp in the tab bar and header */}
+      <G fill="none" stroke={`url(#${g})`} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
+        <Path d={HEX} />
+        <Path d={LEGS} />
+        <Path d={CROSS} />
       </G>
-      <Path d="M24 2.2l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#fff6dc" />
     </Svg>
   );
 }

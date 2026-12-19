@@ -13,6 +13,7 @@
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",
+    "expo-gl": "~58.0.4",
     "expo-glass-effect": "~58.0.6",
     "expo-haptics": "~58.0.8",
     "expo-image": "~58.0.19",
@@ -34,10 +35,12 @@
     "react-native-screens": "~4.31.0",
     "react-native-svg": "15.16.0",
     "react-native-web": "~0.21.4",
-    "react-native-worklets": "0.13.3"
+    "react-native-worklets": "0.13.3",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "@types/three": "^0.187.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.0",
     "typescript": "~6.0.3"
@@ -51,7 +54,9 @@
     "typecheck": "tsc --noEmit",
     "build:web": "expo export --platform web",
     "import-guide": "python3 tools/import_guide.py tools/lesson-guide.txt src/content/lessons.json",
-    "build-moments": "npm pack world-english-bible --pack-destination /tmp && tar xzf /tmp/world-english-bible-*.tgz -C /tmp && python3 tools/build_moments.py /tmp/package/json src/content/moments.json"
+    "bible": "curl -sSL -o /tmp/bsb.txt https://bereanbible.com/bsb.txt",
+    "build-passages": "python3 tools/build_passages.py /tmp/bsb.txt",
+    "build-moments": "python3 tools/build_moments.py /tmp/bsb.txt src/content/moments.json"
   },
   "private": true
 }

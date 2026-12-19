@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
-import { LESSONS, QUIZ_DAY, STAGES, STEPS, type Lesson, type StepKey } from '@/content';
+import { LESSONS, STAGES, STEPS, type Lesson, type StepKey } from '@/content';
 import { supabase } from './supabase';
 import type { StageId } from './theme';
 
@@ -246,9 +246,7 @@ export function useStore() {
 // ---------- derived helpers ----------
 export const isDone = (s: AppState, id: string) => !!s.progress[id]?.completedAt;
 export const stepsDone = (s: AppState, id: string) => STEPS.filter((x) => s.progress[id]?.steps[x.key]).length;
-export const reviewLeft = (s: AppState, l: Lesson) =>
-  l.quiz.slice(QUIZ_DAY).filter((_, j) => !s.progress[l.id]?.quiz[String(QUIZ_DAY + j)]).length;
-export const canComplete = (s: AppState, l: Lesson) => stepsDone(s, l.id) === STEPS.length && reviewLeft(s, l) === 0;
+export const canComplete = (s: AppState, l: Lesson) => stepsDone(s, l.id) === STEPS.length;
 
 export function currentLesson(s: AppState): Lesson {
   return LESSONS.find((l) => !isDone(s, l.id)) ?? LESSONS[LESSONS.length - 1];
@@ -286,5 +284,5 @@ export function graceStreak(s: AppState) {
 }
 
 export function nextStep(s: AppState, l: Lesson): StepKey {
-  return STEPS.find((x) => !s.progress[l.id]?.steps[x.key])?.key ?? 'talk';
+  return STEPS.find((x) => !s.progress[l.id]?.steps[x.key])?.key ?? 'challenge';
 }
