@@ -2,10 +2,10 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
-import { DailyMoment } from '@/components/daily-moment';
 import { Logo } from '@/components/logo';
 import { PartnerToday } from '@/components/partner-cards';
 import { StepRing } from '@/components/step-ring';
+import { TodayCards } from '@/components/today-cards';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
 import { currentLesson, graceStreak, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
@@ -43,11 +43,7 @@ export default function Today() {
 
       <Eyebrow color={look.color}>{greet()}{state.name ? `, ${state.name}` : ''}</Eyebrow>
       <Text style={{ fontFamily: F.serifItalic, color: C.mute, fontSize: 16, lineHeight: 24, marginTop: 6 }}>{TAGLINE}</Text>
-      <View style={{ marginTop: 12, gap: 12 }}>
-        <DailyMoment />
-        <PartnerToday />
-      </View>
-      <H1 style={{ marginTop: 22, marginBottom: 14 }}>Today’s step</H1>
+      <H1 style={{ marginTop: 18, marginBottom: 14 }}>Today’s step</H1>
 
       <Pressable onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: l.id, step: nStep } })}>
         <Glass accent={`rgba(${look.rgb},0.45)`} style={{ padding: 0, overflow: 'hidden' }}>
@@ -75,6 +71,10 @@ export default function Today() {
         </Glass>
       </Pressable>
 
+      <View style={{ marginTop: 14, gap: 12 }}>
+        <TodayCards />
+        <PartnerToday />
+      </View>
     </Screen>
   );
 }

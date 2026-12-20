@@ -15,6 +15,19 @@ export type LessonProgress = {
 };
 export type JournalEntry = { reflection: string; testimony: string; updatedAt: string };
 export type MomentEntry = { id: string; answer: string; doneAt: string };
+export type PrayerTag = 'family' | 'friend' | 'lost' | 'me' | 'other';
+export type PrayerItem = {
+  id: string; name: string; request: string; tag: PrayerTag;
+  createdAt: string; prayed: number; lastPrayed?: string;
+  answeredAt?: string; answer?: string;
+};
+// Tools tab data (kept on this device for now).
+export type ToolsState = {
+  prayers: PrayerItem[];
+  verses: Record<string, { level: number; seen: string }>; // memory verse ref -> mastery 0..3
+  reading: Record<string, number[]>; // plan id -> days read (0-based)
+  gospel: { shown: number; yes: number };
+};
 
 export type AppState = {
   name: string;
@@ -26,12 +39,15 @@ export type AppState = {
   activeDays: string[]; // yyyy-mm-dd days with any activity (for grace streaks)
   moments: Record<string, MomentEntry>; // local yyyy-mm-dd -> today's 60-second moment
   sound: boolean;
+  tools: ToolsState;
 };
 
 const KEY = 'anothen-v1';
 const fresh = (): AppState => ({
   name: '', email: '', answers: {}, onboarded: false, progress: {}, journal: {}, activeDays: [], moments: {}, sound: true,
+  tools: freshTools(),
 });
+export const freshTools = (): ToolsState => ({ prayers: [], verses: {}, reading: {}, gospel: { shown: 0, yes: 0 } });
 const emptyProgress = (): LessonProgress => ({ steps: {}, quiz: {}, challenge: {} });
 // The person's local calendar day, yyyy-mm-dd.
 export function localDay(d = new Date()) {
@@ -47,6 +63,8 @@ type Ctx = {
   state: AppState;
   session: Session | null;
   update: (fn: (s: AppState) => void) => void;
+  /** Change Tools data (prayer list, verses, reading). Saved on this device. */
+  updateTools: (fn: (t: ToolsState) => void) => void;
   progressOf: (id: string) => LessonProgress;
   setStep: (lessonId: string, step: StepKey, on: boolean) => void;
   patchProgress: (lessonId: string, fn: (p: LessonProgress) => void) => void;
@@ -72,7 +90,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(KEY);
-        if (raw) setState({ ...fresh(), ...JSON.parse(raw) });
+        if (raw) {
+          const saved = JSON.parse(raw);
+          setState({ ...fresh(), ...saved, tools: { ...freshTools(), ...saved.tools } });
+        }
       } catch {}
       setReady(true);
     })();
@@ -175,6 +196,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     queue('profile');
   }, [queue]);
 
+  const updateTools = useCallback((fn: (t: ToolsState) => void) => {
+    setState((s) => { const n = structuredClone(s); fn(n.tools); return n; });
+  }, []);
+
   const touchDay = (s: AppState) => { const d = today(); if (!s.activeDays.includes(d)) s.activeDays = [...s.activeDays, d].slice(-400); };
 
   const patchProgress = useCallback((lessonId: string, fn: (p: LessonProgress) => void) => {
@@ -230,9 +255,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<Ctx>(() => ({
-    ready, synced: !session || syncedFor === session.user.id, state, session, update, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll,
+    ready, synced: !session || syncedFor === session.user.id, state, session, update, updateTools, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll,
     progressOf: (id) => state.progress[id] ?? emptyProgress(),
-  }), [ready, syncedFor, state, session, update, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll]);
+  }), [ready, syncedFor, state, session, update, updateTools, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll]);
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
