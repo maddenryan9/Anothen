@@ -437,43 +437,48 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 (() => {
   const c = document.getElementById('holo'); if (!c) return;
   const x = c.getContext('2d'), cap = document.getElementById('holocap');
-  // body built from capsules: [x1,y1,z1, x2,y2,z2, r1, r2, depthScale]
-  const parts = [
-    [0, 1.78, 0, 0, 1.80, 0, .12, .12, .95],      // head
-    [0, 1.58, 0, 0, 1.68, 0, .05, .05, 1],        // neck
-    [0, 1.06, 0, 0, 1.52, 0, .16, .2, .55],       // chest
-    [0, 0.86, 0, 0, 1.06, 0, .16, .15, .6],       // hips
-    [-.2, 1.5, 0, -.4, 1.18, 0, .055, .045, 1],    // upper arms, open
-    [.2, 1.5, 0, .4, 1.18, 0, .055, .045, 1],
-    [-.4, 1.18, 0, -.56, .96, .06, .045, .035, 1], // forearms
-    [.4, 1.18, 0, .56, .96, .06, .045, .035, 1],
-    [-.08, .86, 0, -.11, .46, 0, .075, .055, 1],  // thighs
-    [.08, .86, 0, .11, .46, 0, .075, .055, 1],
-    [-.11, .46, 0, -.12, .06, 0, .05, .035, 1],   // shins
-    [.11, .46, 0, .12, .06, 0, .05, .035, 1],
-  ];
-  const pts = [];
-  for (const [ax, ay, az, bx, by, bz, r1, r2, ds] of parts) {
-    const dx = bx - ax, dy = by - ay, dz = bz - az, len = Math.hypot(dx, dy, dz) || .001;
-    const n = Math.round((len + r1 + r2) * (r1 + r2) * 2600) + 40;
-    // basis perpendicular to the axis
-    let ux = dy, uy = -dx, uz = 0; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
-    if (len < .05) { ux = 1; uy = 0; }
-    const vx = 0, vy = 0, vz = 1;
-    for (let i = 0; i < n; i++) {
-      const t = Math.random(), a = Math.random() * 6.283;
-      let r = r1 + (r2 - r1) * t, px = ax + dx * t, py = ay + dy * t, pz = az + dz * t;
-      if (len < .05) { // sphere for the head
-        const u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u);
-        pts.push(mk(px + Math.cos(a) * s * r * .85, py + u * r * 1.15, pz + Math.sin(a) * s * r * ds)); continue;
+  // an anatomical figure: lofted torso, limbs through their joints, head, hands and feet
+  const pts = [], D = 3400, K = 1.12;
+  const norm = v => { const l = Math.hypot(...v) || 1; return v.map(a => a / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  // joints: [x, y, z, half-width, half-depth]
+  const limb = (J, mirror) => {
+    for (let s = 0; s < J.length - 1; s++) {
+      const A = J[s], B = J[s + 1], d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], len = Math.hypot(...d);
+      const dir = norm(d), u = norm(cross(dir, Math.abs(dir[2]) > .7 ? [0, 1, 0] : [0, 0, 1])), v = cross(dir, u);
+      const n = Math.round(6.283 * (A[3] + B[3]) / 2 * len * D);
+      for (let i = 0; i < n; i++) {
+        const t = Math.random(), a = Math.random() * 6.283;
+        const e = t * t * (3 - 2 * t); // smooth between joint sizes
+        const rw = A[3] + (B[3] - A[3]) * e, rd = A[4] + (B[4] - A[4]) * e, cu = Math.cos(a) * rw, sv = Math.sin(a) * rd;
+        add(A[0] + d[0] * t + u[0] * cu + v[0] * sv, A[1] + d[1] * t + u[1] * cu + v[1] * sv, A[2] + d[2] * t + u[2] * cu + v[2] * sv, mirror);
       }
-      const ca = Math.cos(a) * r, sa = Math.sin(a) * r * ds;
-      pts.push(mk(px + ux * ca + vx * sa, py + uy * ca + vy * sa, pz + uz * ca + vz * sa));
     }
+  };
+  const blob = (cx, cy, cz, rx, ry, rz, mirror) => {
+    const n = Math.round(12.57 * (rx * ry + ry * rz + rz * rx) / 3 * D);
+    for (let i = 0; i < n; i++) {
+      const u = Math.random() * 2 - 1, a = Math.random() * 6.283, s = Math.sqrt(1 - u * u);
+      add(cx + Math.cos(a) * s * rx, cy + u * ry, cz + Math.sin(a) * s * rz, mirror);
+    }
+  };
+  function add(px, py, pz, mirror) {
+    if (Math.random() < .35) py = Math.round(py / .035) * .035; // contour rings
+    pts.push(mk(px * K, py * K, pz * K));
+    if (mirror) pts.push(mk(-px * K, py * K, pz * K));
   }
   function mk(px, py, pz) {
-    return {x: px, y: py, z: pz, ox: (Math.random() - .5) * .22, oy: -Math.random() * .14, oz: (Math.random() - .5) * .22, f: Math.random() * 6.28};
+    return {x: px, y: py, z: pz, ox: (Math.random() - .5) * .12, oy: -Math.random() * .08, oz: (Math.random() - .5) * .12, f: Math.random() * 6.28};
   }
+  limb([[0, .9, 0, .13, .09], [0, .98, 0, .165, .1], [0, 1.08, 0, .15, .095], [0, 1.16, 0, .13, .085], [0, 1.26, .005, .145, .095],
+    [0, 1.34, .01, .165, .105], [0, 1.42, 0, .185, .095], [0, 1.48, 0, .175, .08], [0, 1.53, 0, .09, .06]]); // torso
+  limb([[0, 1.52, 0, .05, .05], [0, 1.64, .01, .045, .045]]); // neck
+  blob(0, 1.75, .01, .085, .115, .1); blob(0, 1.68, .025, .062, .05, .07); // head, jaw
+  blob(.18, 1.45, 0, .06, .055, .06, true); // shoulders
+  limb([[.19, 1.46, 0, .05, .05], [.23, 1.25, 0, .048, .05], [.25, 1.12, .01, .036, .038], [.28, 1.0, .03, .04, .035], [.3, .88, .04, .026, .02]], true); // arms
+  blob(.315, .81, .045, .035, .065, .02, true); // open hands, palms forward
+  limb([[.085, .95, 0, .08, .085], [.09, .75, 0, .068, .07], [.095, .52, .01, .048, .05], [.095, .4, -.005, .055, .055], [.09, .12, 0, .032, .032]], true); // legs
+  blob(.095, .04, .05, .04, .03, .1, true); // feet
   const lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   let w, h, dpr;
   const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = c.getBoundingClientRect(); w = c.width = r.width * dpr; h = c.height = r.height * dpr; };
@@ -515,8 +520,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       if (m) {
         const hgt = Math.min(1, p.y / 1.9);
         r = lerp(34, 242, hgt); gg = lerp(245, 255, hgt); b = lerp(154, 61, hgt);
-        a = .55 + .35 * persp * (Z < 0 ? 1 : .7) + beat * .4; sz *= 1 + beat * .5;
-      } else { r = 120; gg = 135; b = 140; a = .18 + .2 * fl; }
+        a = .22 + .2 * persp * (Z < 0 ? 1 : .6) + beat * .3; sz *= 1 + beat * .4;
+      } else { r = 120; gg = 135; b = 140; a = .1 + .14 * fl; }
       if (near < .06 && scan > -.1 && scan < 2.1) { r = 255; gg = 255; b = 210; a = 1; sz *= 1.8; }
       x.fillStyle = `rgba(${r | 0},${gg | 0},${b | 0},${Math.min(a, 1)})`;
       x.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
