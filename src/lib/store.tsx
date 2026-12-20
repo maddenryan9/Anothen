@@ -25,7 +25,9 @@ export type PrayerItem = {
 export type ToolsState = {
   prayers: PrayerItem[];
   verses: Record<string, { level: number; seen: string }>; // memory verse ref -> mastery 0..3
-  reading: Record<string, number[]>; // plan id -> days read (0-based)
+  reading: Record<string, number[]>; // 'bible' -> plan chapter indexes read
+  pace: number; // chapters a day: 1, 2 or 3
+  readLog: Record<string, number>; // yyyy-mm-dd -> chapters read that day
   gospel: { shown: number; yes: number };
 };
 
@@ -47,7 +49,7 @@ const fresh = (): AppState => ({
   name: '', email: '', answers: {}, onboarded: false, progress: {}, journal: {}, activeDays: [], moments: {}, sound: true,
   tools: freshTools(),
 });
-export const freshTools = (): ToolsState => ({ prayers: [], verses: {}, reading: {}, gospel: { shown: 0, yes: 0 } });
+export const freshTools = (): ToolsState => ({ prayers: [], verses: {}, reading: {}, pace: 1, readLog: {}, gospel: { shown: 0, yes: 0 } });
 const emptyProgress = (): LessonProgress => ({ steps: {}, quiz: {}, challenge: {} });
 // The person's local calendar day, yyyy-mm-dd.
 export function localDay(d = new Date()) {

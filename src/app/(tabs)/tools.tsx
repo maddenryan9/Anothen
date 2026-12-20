@@ -9,7 +9,8 @@ import { Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { tap } from '@/lib/feel';
 import { useStore } from '@/lib/store';
 import { C, F } from '@/lib/theme';
-import { MASTERED, activePrayers, answeredPrayers, daysRead, planFor, verseDeck } from '@/lib/tools';
+import { TOTAL_CHAPTERS } from '@/content/bible';
+import { MASTERED, activePrayers, answeredPrayers, readSet, verseDeck } from '@/lib/tools';
 
 export default function Tools() {
   const { state } = useStore();
@@ -18,8 +19,7 @@ export default function Tools() {
   const answered = answeredPrayers(state).length;
   const deck = verseDeck(state);
   const mastered = deck.filter((d) => d.level >= MASTERED).length;
-  const plan = planFor(state);
-  const read = daysRead(state, plan.id).length;
+  const read = readSet(state).size;
 
   return (
     <Screen glow="rgba(198,255,58,0.14)" glow2="rgba(255,179,71,0.07)">
@@ -58,7 +58,7 @@ export default function Tools() {
         </Rise>
         <Rise delay={400}>
           <ToolCard href="/tools/reading" color="#7dffa8" title="Bible reading plan" icon={<BookIcon c="#7dffa8" />}
-            line={`${plan.title} · ${read} of ${plan.days.length} days read`} />
+            line={`All 66 books · ${read.toLocaleString()} of ${TOTAL_CHAPTERS.toLocaleString()} chapters`} />
         </Rise>
         <Rise delay={480}>
           <Pressable onPress={() => { tap(); router.push('/community'); }}>

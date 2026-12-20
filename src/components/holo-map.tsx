@@ -69,7 +69,7 @@ export type MapState = {
   stageOpen: boolean[];
   light: number; // 0..1
 };
-export type MapHandle = { flyToStage: (si: number) => void; findMe: () => void; zoom: (d: number) => void };
+export type MapHandle = { flyToStage: (si: number) => void; findMe: () => void; zoom: (d: number) => void; overview: () => void };
 export type Label = { i: number; x: number; y: number; front: boolean };
 
 type Props = {
@@ -79,10 +79,15 @@ type Props = {
   handle?: Ref<MapHandle>;
 };
 
+// Zoom limits, and the far view that shows the whole mountain at once.
+const Z_MIN = 1.6, Z_MAX = 7, Z_NEAR = 3.1;
+const OVERVIEW = { h: 0.42, z: 5.6 };
+
+// The map opens zoomed out on the whole mountain, turned toward where you are.
 function initialCam(cur: number) {
   const n = NODE_HA[cur] ?? NODE_HA[0];
-  const yaw = frontYaw(n.a), h = Math.max(0, n.h - 0.03);
-  return { yaw, tYaw: yaw, h, tH: h, z: 3.1, tZ: 3.1, idle: 0, dragging: false };
+  const yaw = frontYaw(n.a);
+  return { yaw, tYaw: yaw, h: OVERVIEW.h, tH: OVERVIEW.h, z: OVERVIEW.z, tZ: OVERVIEW.z, idle: 0, dragging: false };
 }
 
 export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
@@ -104,6 +109,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     const c = cam.current;
     const n = NODE_HA[i];
     c.tH = Math.max(0, n.h - 0.03);
+    c.tZ = Math.min(c.tZ, Z_NEAR);
     const fy = frontYaw(n.a);
     c.tYaw = fy + Math.round((c.yaw - fy) / (Math.PI * 2)) * Math.PI * 2;
     c.idle = Date.now();
@@ -116,7 +122,8 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       cam.current.tH = (BANDS[si][0] + BANDS[si][1]) / 2 - 0.04;
     },
     findMe: () => focus(live.current.current),
-    zoom: (d: number) => { cam.current.tZ = Math.max(1.6, Math.min(5, cam.current.tZ + d)); cam.current.idle = Date.now(); },
+    zoom: (d: number) => { cam.current.tZ = Math.max(Z_MIN, Math.min(Z_MAX, cam.current.tZ + d)); cam.current.idle = Date.now(); },
+    overview: () => { cam.current.tZ = OVERVIEW.z; cam.current.tH = OVERVIEW.h; cam.current.idle = Date.now(); },
   }));
 
   // Drag to spin and climb, pinch to zoom, tap a lesson.
@@ -132,7 +139,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       if (touches && touches.length === 2) {
         const d = Math.hypot(touches[0].pageX - touches[1].pageX, touches[0].pageY - touches[1].pageY);
         if (!gesture.current.pinch) gesture.current.pinch = d;
-        cam.current.tZ = Math.max(1.6, Math.min(5, gesture.current.z0 * (gesture.current.pinch / d)));
+        cam.current.tZ = Math.max(Z_MIN, Math.min(Z_MAX, gesture.current.z0 * (gesture.current.pinch / d)));
         gesture.current.moved = true;
         return;
       }
@@ -162,6 +169,14 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       ? (gl.canvas as HTMLCanvasElement)
       : ({ width: W, height: H, style: {}, addEventListener: () => {}, removeEventListener: () => {}, clientHeight: H, getContext: () => gl } as unknown as HTMLCanvasElement);
     const renderer = new THREE.WebGLRenderer({ canvas, context: gl as unknown as WebGL2RenderingContext, antialias: true });
+    // Mouse wheel / trackpad zoom on a computer.
+    if (Platform.OS === 'web') {
+      (canvas as HTMLCanvasElement).addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam.current.tZ = Math.max(Z_MIN, Math.min(Z_MAX, cam.current.tZ * Math.exp(e.deltaY * 0.0015)));
+        cam.current.idle = Date.now();
+      }, { passive: false });
+    }
     renderer.setPixelRatio(1);
     renderer.setSize(W, H, false);
     renderer.setClearColor('#02040c');
@@ -572,7 +587,8 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       const L = st.light;
       hemi.intensity = 0.45 + L * 0.7;
       sun.intensity = 1.1 + L * 1.1;
-      (scene.fog as THREE.FogExp2).density = 0.16 - L * 0.08;
+      // thin the haze as the camera pulls back, so the whole mountain shows when zoomed out
+      (scene.fog as THREE.FogExp2).density = (0.16 - L * 0.08) * Math.min(1, Z_NEAR / c.z);
 
       const cur = st.current;
       const cp = nodePos[cur];
@@ -627,7 +643,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
           if (proj.z > 1) return;
           out.push({ i, x: (proj.x * 0.5 + 0.5) * size.current.w, y: (-proj.y * 0.5 + 0.5) * size.current.h, front: facing });
         });
-        cbs.current.onLabels(out, bandOf(c.h + 0.04));
+        cbs.current.onLabels(out, c.z > Z_NEAR + 0.8 ? bandOf(NODE_HA[st.current]?.h ?? 0) : bandOf(c.h + 0.04));
       }
     };
     frame();

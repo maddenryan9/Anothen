@@ -1,17 +1,9 @@
 import data from './tools.json';
-import type { StageId } from '@/lib/theme';
 
-// Scripture for the Tools tab (tools/build_tools.py, BSB).
-type ToolsFile = {
-  gospel: Record<GospelVerseKey, { ref: string; text: string }>;
-  plans: { id: string; stage: StageId; title: string; why: string; days: { ref: string; verses: [number, string][] }[] }[];
-};
+// Verses for the gospel slides (tools/build_tools.py, BSB).
+type ToolsFile = { gospel: Record<GospelVerseKey, { ref: string; text: string }> };
 type GospelVerseKey = 'loved' | 'broken' | 'cost' | 'rescued' | 'risen' | 'gift' | 'respond' | 'new' | 'next';
 const D = data as unknown as ToolsFile;
-
-export const PLANS = D.plans;
-export type Plan = (typeof PLANS)[number];
-export const PLAN_BY_ID = Object.fromEntries(PLANS.map((p) => [p.id, p])) as Record<string, Plan>;
 
 export type Scene = 'loved' | 'broken' | 'rescued' | 'risen' | 'gift' | 'respond' | 'pray' | 'new';
 export type GospelSlide = { scene: Scene; kicker: string; title: string; body: string; verse?: { ref: string; text: string }; color: string; rgb: string };

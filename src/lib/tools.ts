@@ -1,6 +1,6 @@
 import { LESSONS, memoryOf, type Lesson } from '@/content';
-import { PLAN_BY_ID, PLANS, type Plan } from '@/content/tools';
-import { currentLesson, isDone, localDay, type AppState, type PrayerItem, type PrayerTag } from './store';
+import { CHAPTERS, TOTAL_CHAPTERS, type PlanChapter } from '@/content/bible';
+import { currentLesson, isDone, localDay, type AppState, type PrayerItem, type PrayerTag, type ToolsState } from './store';
 
 // ---------- verse memory ----------
 export type DeckCard = { ref: string; text: string; lesson: Lesson; current: boolean; level: number };
@@ -18,16 +18,37 @@ export function firstLetters(t: string) {
   return t.replace(/([A-Za-z’'])[A-Za-z’'-]*/g, '$1');
 }
 
-// ---------- reading plan ----------
-export function planFor(s: AppState): Plan {
-  return PLAN_BY_ID[currentLesson(s).stage] ?? PLANS[0];
+// ---------- reading plan (whole Bible) ----------
+export const readSet = (s: AppState) => new Set(s.tools.reading.bible ?? []);
+export const readToday = (s: AppState) => s.tools.readLog[localDay()] ?? 0;
+/** First chapter not read yet, in plan order (or the last one when finished). */
+export function nextChapter(s: AppState): PlanChapter {
+  const r = readSet(s);
+  return CHAPTERS.find((c) => !r.has(c.i)) ?? CHAPTERS[CHAPTERS.length - 1];
 }
-export const daysRead = (s: AppState, planId: string) => s.tools.reading[planId] ?? [];
-/** First day of the plan not read yet (or the last day when finished). */
-export function nextDay(s: AppState, plan: Plan) {
-  const done = new Set(daysRead(s, plan.id));
-  const i = plan.days.findIndex((_, d) => !done.has(d));
-  return i < 0 ? plan.days.length - 1 : i;
+/** The chapters still to read today to meet the pace. */
+export function todaysChapters(s: AppState): PlanChapter[] {
+  const left = Math.max(0, s.tools.pace - readToday(s));
+  const r = readSet(s);
+  return CHAPTERS.filter((c) => !r.has(c.i)).slice(0, left);
+}
+/** Mark chapters read and count them toward today. */
+export function markRead(t: ToolsState, idx: number[]) {
+  const cur = new Set(t.reading.bible ?? []);
+  const fresh = idx.filter((i) => !cur.has(i));
+  if (!fresh.length) return;
+  fresh.forEach((i) => cur.add(i));
+  t.reading.bible = [...cur].sort((a, b) => a - b);
+  const d = localDay();
+  t.readLog = { ...Object.fromEntries(Object.entries(t.readLog).slice(-60)), [d]: (t.readLog[d] ?? 0) + fresh.length };
+}
+export function paceLabel(pace: number) {
+  const days = Math.ceil(TOTAL_CHAPTERS / pace);
+  const months = Math.round(days / 30.4);
+  if (months < 24) return `about ${months} months`;
+  const q = Math.round((days / 365) * 4) / 4;
+  const frac = ({ 0.25: '¼', 0.5: '½', 0.75: '¾' } as Record<number, string>)[q % 1] ?? '';
+  return `about ${Math.floor(q)}${frac} years`;
 }
 
 // ---------- prayer list ----------

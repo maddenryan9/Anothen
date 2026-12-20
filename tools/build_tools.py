@@ -1,7 +1,7 @@
-"""Build src/content/tools.json: the scripture behind the Tools tab.
+"""Build src/content/tools.json: the verses on the gospel slides in the Tools tab.
+(The whole-Bible reading plan is built by build_bible.py.)
 
 - gospel: the verses on each slide of the gospel swipe-through
-- plans: one Bible reading plan per stage, every chapter written out in full
 
 Same BSB verse file as build_passages.py:
     python3 tools/build_tools.py /tmp/bsb.txt
@@ -25,18 +25,6 @@ GOSPEL = {
     "next": "Acts 2:38",
 }
 
-# One plan per stage: (stage id, title, why, book, chapters, ...)
-PLANS = [
-    ("rooted", "Meet Jesus", "Walk with Jesus through the Gospel of John.", [("John", 1, 21)]),
-    ("growing", "Fire & Power", "Watch the Holy Spirit fill ordinary people in Acts.", [("Acts", 1, 28)]),
-    ("established", "Stand Firm", "Get grounded in who you are in Christ.",
-     [("Romans", 1, 16), ("Ephesians", 1, 6), ("James", 1, 5)]),
-    ("sent", "Follow & Fish", "See Jesus heal, teach and send in Mark.", [("Mark", 1, 16)]),
-    ("multiplying", "Pass It On", "Paul's letters to the people he discipled.",
-     [("1 Thessalonians", 1, 5), ("1 Timothy", 1, 6), ("2 Timothy", 1, 4), ("Titus", 1, 3)]),
-]
-
-
 def tidy(t):
     """A verse cut from a longer sentence: end it cleanly and drop an unclosed quote."""
     if t.count("“") > t.count("”"):
@@ -50,18 +38,10 @@ def tidy(t):
 def main(src):
     verses = load(src)
     gospel = {k: {"ref": ref.replace("-", "–"), "text": tidy(" ".join(v["t"] for v in passage(verses, ref)))} for k, ref in GOSPEL.items()}
-    plans = []
-    for stage, title, why, books in PLANS:
-        days = []
-        for book, a, b in books:
-            for ch in range(a, b + 1):
-                p = passage(verses, f"{book} {ch}")
-                days.append({"ref": f"{book} {ch}", "verses": [[v["v"], v["t"]] for v in p]})
-        plans.append({"id": stage, "stage": stage, "title": title, "why": why, "days": days})
-    out = {"translation": TRANSLATION, "gospel": gospel, "plans": plans}
+    out = {"translation": TRANSLATION, "gospel": gospel}
     dest = ROOT / "src/content/tools.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print(dest, dest.stat().st_size, "bytes,", sum(len(p["days"]) for p in plans), "chapters")
+    print(dest, dest.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":

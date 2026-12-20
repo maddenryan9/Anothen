@@ -94,7 +94,7 @@ export default function Gospel() {
             <>
               <Button title="I prayed this prayer" onPress={sayYes} />
               <Button kind="ghost" title={notYet ? 'Read about Jesus in John' : 'Not yet'} onPress={() => {
-                if (notYet) router.replace({ pathname: '/tools/reading', params: { plan: 'rooted' } });
+                if (notYet) router.replace({ pathname: '/tools/read', params: { ch: '0' } });
                 else { tap(); setNotYet(true); }
               }} />
             </>

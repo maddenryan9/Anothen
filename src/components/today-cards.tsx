@@ -9,7 +9,8 @@ import { STAGE_BY_ID, STAGES, memoryOf } from '@/content';
 import { success, tap } from '@/lib/feel';
 import { currentLesson, graceStreak, isDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
-import { MASTERED, TAGS, activePrayers, daysRead, nextDay, planFor, prayForToday, prayedToday } from '@/lib/tools';
+import { PHASES, chapterRef, rangeRef } from '@/content/bible';
+import { MASTERED, TAGS, activePrayers, markRead, nextChapter, prayForToday, prayedToday, todaysChapters } from '@/lib/tools';
 
 const TAG_COLOR = Object.fromEntries(TAGS.map((t) => [t.id, t.color]));
 
@@ -107,29 +108,29 @@ function PrayToday() {
 
 function ReadToday() {
   const { state, updateTools } = useStore();
-  const plan = planFor(state);
-  const look = STAGE_LOOK[plan.stage];
-  const [day] = useState(() => nextDay(state, plan));
-  const done = daysRead(state, plan.id).includes(day);
+  const GREEN = '#7dffa8';
   const [fire, setFire] = useState(0);
-  const ch = plan.days[day];
+  const today = todaysChapters(state);
+  const next = nextChapter(state);
+  const done = !today.length;
+  const pace = state.tools.pace;
   const check = () => {
     success();
     setFire((f) => f + 1);
-    updateTools((t) => { const s = new Set(t.reading[plan.id] ?? []); s.add(day); t.reading[plan.id] = [...s].sort((a, b) => a - b); });
+    updateTools((t) => markRead(t, today.map((c) => c.i)));
   };
   return (
-    <Glass accent={`rgba(${look.rgb},0.35)`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-      <Pressable style={{ flex: 1, gap: 3 }} onPress={() => { tap(); router.push({ pathname: '/tools/read', params: { plan: plan.id, day: String(day) } }); }}>
-        <Label color={look.color}>{`Today’s reading · day ${day + 1}`}</Label>
-        <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 19 }}>{ch.ref}</Text>
-        <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>{plan.title} · tap to read</Text>
+    <Glass accent="rgba(125,255,168,0.35)" style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+      <Pressable style={{ flex: 1, gap: 3 }} onPress={() => { tap(); router.push({ pathname: '/tools/read', params: { ch: String(today[0]?.i ?? next.i) } }); }}>
+        <Label color={GREEN}>{`Today’s reading · ${pace} a day`}</Label>
+        <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 19 }}>{done ? 'Done for today ✓' : rangeRef(today)}</Text>
+        <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>{done ? `Next up: ${chapterRef(next)}` : `${PHASES[today[0].phase].title} · tap to read`}</Text>
       </Pressable>
-      <Pressable onPress={check} disabled={done} accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel={`Mark ${ch.ref} read`}>
+      <Pressable onPress={check} disabled={done} accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel="Mark today’s reading done">
         <View style={{ width: 50, height: 50, alignItems: 'center', justifyContent: 'center' }}>
-          <Burst fire={fire} color={look.color} size={100} />
-          <View style={{ width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, borderColor: look.color, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? look.color : 'transparent' }}>
-            <Text style={{ fontFamily: F.bodyBold, color: done ? C.bg : look.color, fontSize: 20 }}>{done ? '✓' : ''}</Text>
+          <Burst fire={fire} color={GREEN} size={100} />
+          <View style={{ width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, borderColor: GREEN, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? GREEN : 'transparent' }}>
+            <Text style={{ fontFamily: F.bodyBold, color: done ? C.bg : GREEN, fontSize: 20 }}>{done ? '✓' : ''}</Text>
           </View>
         </View>
       </Pressable>

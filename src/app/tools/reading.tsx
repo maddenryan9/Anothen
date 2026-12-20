@@ -1,69 +1,112 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { BackRow, Bar, Rise } from '@/components/tools-ui';
-import { Button, Glass, H1, P, Screen } from '@/components/ui';
-import { STAGE_BY_ID } from '@/content';
-import { PLANS, PLAN_BY_ID } from '@/content/tools';
+import { Button, Chip, Glass, H1, P, Screen } from '@/components/ui';
+import { CHAPTERS, PHASES, PHASE_START, TOTAL_CHAPTERS, rangeRef } from '@/content/bible';
 import { tap } from '@/lib/feel';
 import { useStore } from '@/lib/store';
-import { C, F, STAGE_LOOK } from '@/lib/theme';
-import { daysRead, nextDay, planFor } from '@/lib/tools';
+import { C, F } from '@/lib/theme';
+import { nextChapter, paceLabel, readSet, readToday, todaysChapters } from '@/lib/tools';
 
+const GREEN = '#7dffa8';
+
+// The whole Bible, all 66 books, in an order made for new believers.
 export default function Reading() {
-  const { state } = useStore();
-  const params = useLocalSearchParams<{ plan?: string }>();
-  const mine = planFor(state);
-  const [planId, setPlanId] = useState(params.plan && PLAN_BY_ID[params.plan] ? params.plan : mine.id);
-  const plan = PLAN_BY_ID[planId];
-  const look = STAGE_LOOK[plan.stage];
-  const done = new Set(daysRead(state, plan.id));
-  const nd = nextDay(state, plan);
-  const finished = done.size >= plan.days.length;
-  const open = (day: number) => { tap(); router.push({ pathname: '/tools/read', params: { plan: plan.id, day: String(day) } }); };
+  const { state, updateTools } = useStore();
+  const read = readSet(state);
+  const next = nextChapter(state);
+  const today = todaysChapters(state);
+  const doneToday = readToday(state);
+  const pace = state.tools.pace;
+  const finished = read.size >= TOTAL_CHAPTERS;
+  const [open, setOpen] = useState<number>(next.phase);
+  const openCh = (i: number) => { tap(); router.push({ pathname: '/tools/read', params: { ch: String(i) } }); };
 
   return (
-    <Screen glow={look.glow} glow2={`rgba(${look.rgb},0.06)`}>
-      <BackRow title="Bible reading" color={look.color} />
-      <H1 style={{ marginBottom: 4 }}>One chapter a day</H1>
-      <P muted style={{ marginBottom: 14 }}>Each stage has its own plan. Yours is {mine.title}.</P>
+    <Screen glow="rgba(125,255,168,0.15)" glow2="rgba(198,255,58,0.06)">
+      <BackRow title="Bible reading" color={GREEN} />
+      <H1 style={{ marginBottom: 4 }}>The whole Bible</H1>
+      <P muted style={{ marginBottom: 14 }}>All 66 books in an order made for new believers: Jesus first, then the church, then back to the beginning.</P>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -20, marginBottom: 16 }} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
-        {PLANS.map((p) => {
-          const lk = STAGE_LOOK[p.stage];
-          const on = p.id === planId;
-          return (
-            <Pressable key={p.id} onPress={() => { tap(); setPlanId(p.id); }}
-              style={{ borderRadius: 999, borderWidth: 1, borderColor: on ? lk.color : C.line, backgroundColor: on ? `rgba(${lk.rgb},0.14)` : C.glass, paddingVertical: 8, paddingHorizontal: 14 }}>
-              <Text style={{ fontFamily: F.bodyBold, color: on ? lk.color : C.mute, fontSize: 13 }}>{lk.world} · {p.title}</Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
-
-      <Rise key={plan.id}>
-        <Glass accent={`rgba(${look.rgb},0.45)`} style={{ gap: 12 }}>
-          <Text style={{ fontFamily: F.bodyBold, color: look.color, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase' }}>{STAGE_BY_ID[plan.stage].land} · {plan.days.length} days</Text>
-          <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 28, lineHeight: 34 }}>{plan.title}</Text>
-          <P muted style={{ fontSize: 15 }}>{plan.why}</P>
-          <Bar value={done.size / plan.days.length} color={look.color} />
-          <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 13 }}>{done.size} of {plan.days.length} days read</Text>
-          <Button title={finished ? 'Plan complete 🎉 Read again' : `Day ${nd + 1}: read ${plan.days[nd].ref}`} onPress={() => open(finished ? 0 : nd)} />
+      <Rise>
+        <Glass accent="rgba(125,255,168,0.45)" style={{ gap: 12 }}>
+          <Text style={{ fontFamily: F.bodyBold, color: GREEN, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase' }}>
+            Phase {next.phase + 1} of {PHASES.length} · {PHASES[next.phase].title}
+          </Text>
+          <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 26, lineHeight: 32 }}>
+            {finished ? 'You read the whole Bible! 🎉' : today.length ? `Today: ${rangeRef(today)}` : 'Today’s reading is done ✓'}
+          </Text>
+          <Bar value={read.size / TOTAL_CHAPTERS} color={GREEN} />
+          <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 13 }}>
+            {read.size.toLocaleString()} of {TOTAL_CHAPTERS.toLocaleString()} chapters · {doneToday} read today
+          </Text>
+          {!finished ? (
+            <Button title={today.length ? `Read ${today[0].book} ${today[0].ch}` : `Keep going: ${next.book} ${next.ch}`} onPress={() => openCh(today[0]?.i ?? next.i)} />
+          ) : null}
         </Glass>
       </Rise>
 
-      <Text style={{ fontFamily: F.bodyBold, color: look.color, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase', marginTop: 24, marginBottom: 10 }}>Every day</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {plan.days.map((d, k) => {
-          const isDone = done.has(k);
-          const isNext = k === nd && !finished;
+      <Text style={{ fontFamily: F.bodyBold, color: GREEN, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase', marginTop: 22, marginBottom: 8 }}>My pace</Text>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {[1, 2, 3].map((n) => (
+          <Chip key={n} label={`${n} a day`} on={pace === n} color={GREEN} onPress={() => updateTools((t) => { t.pace = n; })} />
+        ))}
+      </View>
+      <P muted style={{ fontSize: 13, marginTop: 6 }}>At {pace} {pace === 1 ? 'chapter' : 'chapters'} a day you’ll finish in {paceLabel(pace)}.</P>
+
+      <Text style={{ fontFamily: F.bodyBold, color: GREEN, fontSize: 12, letterSpacing: 1.6, textTransform: 'uppercase', marginTop: 22, marginBottom: 10 }}>The 12 phases</Text>
+      <View style={{ gap: 10 }}>
+        {PHASES.map((ph, p) => {
+          const start = PHASE_START[p];
+          const count = ph.books.reduce((n, b) => n + b.chapters, 0);
+          const done = CHAPTERS.slice(start, start + count).filter((c) => read.has(c.i)).length;
+          const isOpen = open === p;
+          const current = p === next.phase && !finished;
           return (
-            <Pressable key={d.ref} onPress={() => open(k)} accessibilityLabel={`Day ${k + 1}, ${d.ref}${isDone ? ', read' : ''}`}
-              style={{ width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1,
-                borderColor: isDone || isNext ? look.color : C.line, backgroundColor: isDone ? look.color : isNext ? `rgba(${look.rgb},0.16)` : C.glass }}>
-              <Text style={{ fontFamily: F.bodyBold, color: isDone ? C.bg : isNext ? look.color : C.mute, fontSize: 14 }}>{isDone ? '✓' : k + 1}</Text>
-            </Pressable>
+            <Glass key={ph.title} style={{ gap: 10, padding: 14, borderColor: current ? 'rgba(125,255,168,0.5)' : C.line }}>
+              <Pressable onPress={() => { tap(); setOpen(isOpen ? -1 : p); }} style={{ gap: 8 }} accessibilityRole="button" accessibilityState={{ expanded: isOpen }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                  <View style={{ width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: done === count ? GREEN : 'transparent', borderWidth: 1.5, borderColor: done || current ? GREEN : C.line }}>
+                    <Text style={{ fontFamily: F.bodyBold, color: done === count ? C.bg : current ? GREEN : C.mute, fontSize: 13 }}>{done === count ? '✓' : p + 1}</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 16 }}>{ph.title}</Text>
+                    <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 12 }} numberOfLines={isOpen ? undefined : 1}>{ph.books.map((b) => b.name).join(', ')}</Text>
+                  </View>
+                  <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 12 }}>{done}/{count}</Text>
+                </View>
+                <Bar value={done / count} color={GREEN} height={4} />
+              </Pressable>
+              {isOpen ? (
+                <View style={{ gap: 12, marginTop: 4 }}>
+                  <P muted style={{ fontSize: 13 }}>{ph.why}</P>
+                  {ph.books.map((b) => {
+                    const first = CHAPTERS.findIndex((c) => c.slug === b.slug);
+                    return (
+                      <View key={b.slug} style={{ gap: 6 }}>
+                        <Text style={{ fontFamily: F.bodyBold, color: C.ink, fontSize: 14 }}>{b.name}</Text>
+                        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                          {Array.from({ length: b.chapters }, (_, k) => {
+                            const i = first + k;
+                            const isRead = read.has(i);
+                            const isNext = i === next.i && !finished;
+                            return (
+                              <Pressable key={k} onPress={() => openCh(i)} accessibilityLabel={`${b.name} ${k + 1}${isRead ? ', read' : ''}`}
+                                style={{ width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1,
+                                  borderColor: isRead || isNext ? GREEN : C.line, backgroundColor: isRead ? GREEN : isNext ? 'rgba(125,255,168,0.16)' : 'transparent' }}>
+                                <Text style={{ fontFamily: F.bodyBold, fontSize: 12, color: isRead ? C.bg : isNext ? GREEN : C.mute }}>{k + 1}</Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      </View>
+                    );
+                  })}
+                </View>
+              ) : null}
+            </Glass>
           );
         })}
       </View>
