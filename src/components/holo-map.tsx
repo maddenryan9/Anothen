@@ -2,6 +2,10 @@ import { GLView, type ExpoWebGLRenderingContext } from 'expo-gl';
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { PanResponder, Platform, View, type GestureResponderEvent } from 'react-native';
 import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 
 import { LESSONS, STAGES } from '@/content';
 
@@ -19,9 +23,39 @@ const BANDS: [number, number][] = [[0.03, 0.17], [0.23, 0.4], [0.47, 0.7], [0.77
 const GATES = [0.2, 0.435, 0.735, 0.895];
 
 const hrad = (h: number) => 0.05 + 1.08 * Math.pow(Math.max(0, 1 - h), 1.05);
+
+// Smooth 3D value noise, sampled on a cylinder (cos a, sin a, h) so it wraps
+// seamlessly around the mountain. Ridged layers give crests, gullies and cliffs.
+const hash3 = (x: number, y: number, z: number) => {
+  const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
+  return n - Math.floor(n);
+};
+const smooth = (t: number) => t * t * (3 - 2 * t);
+function vnoise(x: number, y: number, z: number) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = smooth(x - xi), yf = smooth(y - yi), zf = smooth(z - zi);
+  const l = (a: number, b: number, t: number) => a + (b - a) * t;
+  const c = (dx: number, dy: number, dz: number) => hash3(xi + dx, yi + dy, zi + dz);
+  return l(
+    l(l(c(0, 0, 0), c(1, 0, 0), xf), l(c(0, 1, 0), c(1, 1, 0), xf), yf),
+    l(l(c(0, 0, 1), c(1, 0, 1), xf), l(c(0, 1, 1), c(1, 1, 1), xf), yf), zf);
+}
+/** Ridged fractal noise, 0..1: sharp crests where the value is high. */
+function ridged(h: number, a: number) {
+  let sum = 0, amp = 0.55, f = 1.6, norm = 0;
+  for (let o = 0; o < 4; o++) {
+    const n = vnoise(Math.cos(a) * f + 11, Math.sin(a) * f + 5, h * f * 2.4 + o * 3.1);
+    sum += (1 - Math.abs(n * 2 - 1)) ** 2 * amp;
+    norm += amp; amp *= 0.5; f *= 2.1;
+  }
+  return sum / norm;
+}
+// How craggy each height is: gentle meadows, rugged ridge, softer snowfield, quiet at the very top.
+const cragAmp = (h: number) => (h < 0.2 ? 0.05 + h * 0.3 : h < 0.75 ? 0.11 + (h - 0.2) * 0.12 : Math.max(0.02, 0.18 - (h - 0.75) * 0.65));
 const rough = (h: number, a: number) =>
   0.018 * Math.sin(a * 23 + h * 41) + 0.012 * Math.sin(a * 37 - h * 63) + (h > 0.49 && h < 0.83 ? 0.028 * Math.sin(a * 13 + h * 29) * Math.sin(a * 7 - h * 17) : 0);
-const hsurf = (h: number, a: number) => hrad(h) * (1 + 0.07 * Math.sin(3 * a + h * 9) + 0.045 * Math.sin(5 * a - h * 7) + 0.03 * Math.sin(8 * a + h * 3)) + rough(h, a) * hrad(h);
+const hsurf = (h: number, a: number) => hrad(h) * (1 + 0.07 * Math.sin(3 * a + h * 9) + 0.045 * Math.sin(5 * a - h * 7) + 0.03 * Math.sin(8 * a + h * 3)
+  + cragAmp(h) * (ridged(h, a) - 0.45)) + rough(h, a) * hrad(h) * 0.6;
 const bandOf = (h: number) => { const i = GATES.findIndex((g) => h < g); return i < 0 ? GATES.length : i; };
 const surf = (h: number, a: number, off = 0) => {
   const r = hsurf(h, a) + off;
@@ -69,7 +103,7 @@ export type MapState = {
   stageOpen: boolean[];
   light: number; // 0..1
 };
-export type MapHandle = { flyToStage: (si: number) => void; findMe: () => void; zoom: (d: number) => void };
+export type MapHandle = { flyToStage: (si: number) => void; findMe: () => void; zoom: (d: number) => void; overview: () => void };
 export type Label = { i: number; x: number; y: number; front: boolean };
 
 type Props = {
@@ -79,10 +113,15 @@ type Props = {
   handle?: Ref<MapHandle>;
 };
 
+// Zoom limits, and the far view that shows the whole mountain at once.
+const Z_MIN = 1.6, Z_MAX = 7, Z_NEAR = 3.1;
+const OVERVIEW = { h: 0.42, z: 5.6 };
+
+// The map opens zoomed out on the whole mountain, turned toward where you are.
 function initialCam(cur: number) {
   const n = NODE_HA[cur] ?? NODE_HA[0];
-  const yaw = frontYaw(n.a), h = Math.max(0, n.h - 0.03);
-  return { yaw, tYaw: yaw, h, tH: h, z: 3.1, tZ: 3.1, idle: 0, dragging: false };
+  const yaw = frontYaw(n.a);
+  return { yaw, tYaw: yaw, h: OVERVIEW.h, tH: OVERVIEW.h, z: OVERVIEW.z, tZ: OVERVIEW.z, idle: 0, dragging: false };
 }
 
 export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
@@ -104,6 +143,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     const c = cam.current;
     const n = NODE_HA[i];
     c.tH = Math.max(0, n.h - 0.03);
+    c.tZ = Math.min(c.tZ, Z_NEAR);
     const fy = frontYaw(n.a);
     c.tYaw = fy + Math.round((c.yaw - fy) / (Math.PI * 2)) * Math.PI * 2;
     c.idle = Date.now();
@@ -116,7 +156,8 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       cam.current.tH = (BANDS[si][0] + BANDS[si][1]) / 2 - 0.04;
     },
     findMe: () => focus(live.current.current),
-    zoom: (d: number) => { cam.current.tZ = Math.max(1.6, Math.min(5, cam.current.tZ + d)); cam.current.idle = Date.now(); },
+    zoom: (d: number) => { cam.current.tZ = Math.max(Z_MIN, Math.min(Z_MAX, cam.current.tZ + d)); cam.current.idle = Date.now(); },
+    overview: () => { cam.current.tZ = OVERVIEW.z; cam.current.tH = OVERVIEW.h; cam.current.idle = Date.now(); },
   }));
 
   // Drag to spin and climb, pinch to zoom, tap a lesson.
@@ -132,7 +173,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       if (touches && touches.length === 2) {
         const d = Math.hypot(touches[0].pageX - touches[1].pageX, touches[0].pageY - touches[1].pageY);
         if (!gesture.current.pinch) gesture.current.pinch = d;
-        cam.current.tZ = Math.max(1.6, Math.min(5, gesture.current.z0 * (gesture.current.pinch / d)));
+        cam.current.tZ = Math.max(Z_MIN, Math.min(Z_MAX, gesture.current.z0 * (gesture.current.pinch / d)));
         gesture.current.moved = true;
         return;
       }
@@ -162,11 +203,21 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       ? (gl.canvas as HTMLCanvasElement)
       : ({ width: W, height: H, style: {}, addEventListener: () => {}, removeEventListener: () => {}, clientHeight: H, getContext: () => gl } as unknown as HTMLCanvasElement);
     const renderer = new THREE.WebGLRenderer({ canvas, context: gl as unknown as WebGL2RenderingContext, antialias: true });
+    // Mouse wheel / trackpad zoom on a computer.
+    if (Platform.OS === 'web') {
+      (canvas as HTMLCanvasElement).addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam.current.tZ = Math.max(Z_MIN, Math.min(Z_MAX, cam.current.tZ * Math.exp(e.deltaY * 0.0015)));
+        cam.current.idle = Date.now();
+      }, { passive: false });
+    }
     renderer.setPixelRatio(1);
     renderer.setSize(W, H, false);
     renderer.setClearColor('#02040c');
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2('#02040c', 0.12);
@@ -178,12 +229,30 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     // ---- light ----
     const hemi = new THREE.HemisphereLight('#9fdcff', '#05121a', 0.7);
     const sun = new THREE.DirectionalLight('#fff1c9', 1.6);
-    sun.position.set(2, 5, 3);
+    sun.position.set(3, 4.2, 2.2);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(Platform.OS === 'web' ? 2048 : 1024, Platform.OS === 'web' ? 2048 : 1024);
+    Object.assign(sun.shadow.camera, { left: -2, right: 2, top: 2.4, bottom: -1.6, near: 0.5, far: 12 });
+    sun.shadow.bias = -0.0008;
+    sun.shadow.normalBias = 0.02;
     const rim = new THREE.DirectionalLight('#c6ff3a', 0.6);
     rim.position.set(-3, 1, -2);
     const summitLight = new THREE.PointLight('#ffd27a', 2.2, 3, 1.5);
     summitLight.position.set(0, HS * 1.08, 0);
     scene.add(hemi, sun, rim, summitLight);
+
+    // ---- sky: deep night that warms toward dawn as you climb ----
+    const skyU = { top: { value: new THREE.Color('#01030a') }, mid: { value: new THREE.Color('#071326') }, low: { value: new THREE.Color('#132a4a') } };
+    const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
+      side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
+      vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 low; varying vec3 vP; void main(){ float y = vP.y; vec3 c = mix(mid, top, smoothstep(0.05, 0.7, y)); c = mix(c, low, exp(-abs(y - 0.02) * 9.0) * 0.85); c = mix(c, vec3(0.008, 0.016, 0.04), smoothstep(-0.02, -0.35, y)); gl_FragColor = vec4(c, 1.0); }',
+    }));
+    sky.renderOrder = -1;
+    scene.add(sky);
+    const NIGHT = [new THREE.Color('#01030a'), new THREE.Color('#071326'), new THREE.Color('#132a4a')];
+    const DAWN = [new THREE.Color('#0b1735'), new THREE.Color('#22355f'), new THREE.Color('#d98a55')];
+    const starMats: THREE.PointsMaterial[] = [];
 
     // ---- stars ----
     {
@@ -194,14 +263,19 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       }
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: '#cfefff', size: 0.06, transparent: true, opacity: 0.8, fog: false })));
+      const sm = new THREE.PointsMaterial({ color: '#cfefff', size: 0.06, transparent: true, opacity: 0.8, fog: false });
+      starMats.push(sm);
+      scene.add(new THREE.Points(g, sm));
     }
 
     // ---- the mountain itself ----
-    const ROWS = 110, COLS = 160;
+    const ROWS = 170, COLS = 260;
     const mountainGeo = new THREE.BufferGeometry();
     const verts: number[] = [], colors: number[] = [], idx: number[] = [];
-    const bandBase = [new THREE.Color('#1f6b45'), new THREE.Color('#7a5424'), new THREE.Color('#2d4566'), new THREE.Color('#9fb3c9'), new THREE.Color('#d8c08f')];
+    // Natural ground by level: meadow, vineyard soil, grey rock, snowfield, the snowy crown.
+    const bandBase = [new THREE.Color('#3f7535'), new THREE.Color('#6e6a34'), new THREE.Color('#646a6e'), new THREE.Color('#dfe7ef'), new THREE.Color('#e9eef4')];
+    const ROCK = new THREE.Color('#57524c'), SNOW = new THREE.Color('#f1f5fa'), DRYGRASS = new THREE.Color('#7f8a45'), SOIL = new THREE.Color('#7a5a36');
+    const cragAt: number[] = [];
     const tmp = new THREE.Color();
     const colorAt = (h: number, a: number) => {
       const b = bandOf(h);
@@ -210,10 +284,15 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       const g = GATES[b];
       if (g !== undefined && h > g - 0.03) tmp.lerp(bandBase[b + 1], (h - (g - 0.03)) / 0.03 * 0.5);
       if (b > 0 && h < GATES[b - 1] + 0.03) tmp.lerp(bandBase[b - 1], (1 - (h - GATES[b - 1]) / 0.03) * 0.5);
-      const v = 0.82 + 0.36 * (0.5 + 0.5 * Math.sin(a * 17 + h * 53) * Math.sin(a * 5 - h * 31));
-      tmp.multiplyScalar(v);
-      // snow on the upper mountain and the peak
-      if ((b === 2 && h > 0.62 && Math.sin(a * 9 + h * 70) > 0.1 - (h - 0.62) * 6) || b === 3) tmp.lerp(new THREE.Color('#eef6ff'), b === 3 ? 0.55 : 0.75);
+      const n = vnoise(Math.cos(a) * 6 + 3, Math.sin(a) * 6 + 9, h * 14);
+      if (b === 0) tmp.lerp(DRYGRASS, n * 0.55);
+      // vineyard terraces: rows of soil between the green
+      if (b === 1) tmp.lerp(SOIL, Math.max(0, Math.sin(h * 260)) * 0.45 + n * 0.2);
+      if (b === 2) tmp.lerp(ROCK, n * 0.5);
+      tmp.multiplyScalar(0.78 + n * 0.4);
+      // snow creeps down the gullies of the upper ridge, then covers the summit
+      const snowLine = 0.6 + (n - 0.5) * 0.12;
+      if (h > snowLine && b >= 2) tmp.lerp(SNOW, Math.min(1, (h - snowLine) * 9));
       if (b > 0 && !st0.stageOpen[b]) tmp.lerp(new THREE.Color('#1a2230'), 0.65);
       return tmp;
     };
@@ -225,6 +304,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
         verts.push(p.x, p.y, p.z);
         const col = colorAt(h, a);
         colors.push(col.r, col.g, col.b);
+        cragAt.push(ridged(h, a));
       }
     }
     for (let r = 0; r < ROWS; r++) {
@@ -241,8 +321,29 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     mountainGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     mountainGeo.setIndex(idx);
     mountainGeo.computeVertexNormals();
-    const mountainMat = new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92, metalness: 0.05 });
-    scene.add(new THREE.Mesh(mountainGeo, mountainMat));
+    // Steep faces turn to bare rock, gullies sit in shade, crests catch a little light.
+    {
+      const nrm = mountainGeo.getAttribute('normal'), col = mountainGeo.getAttribute('color');
+      const c = new THREE.Color(), radial = new THREE.Vector3(), nv = new THREE.Vector3();
+      for (let i = 0; i < cragAt.length; i++) {
+        const x = verts[i * 3], y = verts[i * 3 + 1], z = verts[i * 3 + 2];
+        const h = y / HS, b = bandOf(h);
+        radial.set(x, 0, z).normalize();
+        nv.set(nrm.getX(i), nrm.getY(i), nrm.getZ(i));
+        const steep = 1 - Math.max(0, nv.y); // 0 flat .. 1 vertical
+        c.setRGB(col.getX(i), col.getY(i), col.getZ(i));
+        const open = b === 0 || st0.stageOpen[b];
+        if (open && steep > 0.5) c.lerp(h > 0.66 ? new THREE.Color('#6b6a6c') : ROCK, Math.min(0.85, (steep - 0.5) * 2.2));
+        c.multiplyScalar(0.7 + cragAt[i] * 0.45);
+        col.setXYZ(i, c.r, c.g, c.b);
+      }
+      col.needsUpdate = true;
+    }
+    const mountainMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0 });
+    const mountain = new THREE.Mesh(mountainGeo, mountainMat);
+    mountain.castShadow = true;
+    mountain.receiveShadow = true;
+    scene.add(mountain);
 
     // ---- holographic contour lines (the prototype's look) ----
     const contourMats: THREE.LineBasicMaterial[] = [];
@@ -250,7 +351,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       const b = bandOf(h), open = b === 0 || st0.stageOpen[b];
       const pts: THREE.Vector3[] = [];
       for (let q = 0; q <= 120; q++) pts.push(surf(h, (q / 120) * Math.PI * 2, 0.006));
-      const m = new THREE.LineBasicMaterial({ color: open ? STAGE_HEX[b] : '#5a6b8c', transparent: true, opacity: open ? 0.28 : 0.1, blending: THREE.AdditiveBlending, depthWrite: false });
+      const m = new THREE.LineBasicMaterial({ color: open ? STAGE_HEX[b] : '#5a6b8c', transparent: true, opacity: open ? 0.09 : 0.05, blending: THREE.AdditiveBlending, depthWrite: false });
       contourMats.push(m);
       scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), m));
     }
@@ -268,7 +369,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     trailPts.push(surf(NODE_HA.at(-1)!.h, NODE_HA.at(-1)!.a, 0.03));
     trailIdx.push(NODE_HA.length - 1);
     const fullCurve = new THREE.CatmullRomCurve3(trailPts);
-    scene.add(new THREE.Mesh(new THREE.TubeGeometry(fullCurve, 600, 0.006, 6), new THREE.MeshBasicMaterial({ color: '#8af9ff', transparent: true, opacity: 0.35 })));
+    scene.add(new THREE.Mesh(new THREE.TubeGeometry(fullCurve, 600, 0.007, 6), new THREE.MeshStandardMaterial({ color: '#cbb48a', roughness: 1, transparent: true, opacity: 0.75 })));
     const litCount = trailIdx.filter((x) => x <= st0.current + 0.001).length;
     let litCurve: THREE.CatmullRomCurve3 | null = null;
     if (litCount > 1) {
@@ -299,13 +400,14 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     };
     const dimIf = (si: number, c: string) => (si === 0 || st0.stageOpen[si] ? c : '#2a3340');
     {
-      const crowns = new THREE.InstancedMesh(new THREE.ConeGeometry(0.028, 0.08, 7), new THREE.MeshStandardMaterial({ color: dimIf(0, '#3fbf74'), flatShading: true, roughness: 0.8 }), 110);
-      const round = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.026, 0), new THREE.MeshStandardMaterial({ color: dimIf(0, '#62d98f'), flatShading: true }), 60);
+      const crowns = new THREE.InstancedMesh(new THREE.ConeGeometry(0.028, 0.08, 7), new THREE.MeshStandardMaterial({ color: dimIf(0, '#2f8a4a'), flatShading: true, roughness: 0.8 }), 110);
+      const round = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.026, 0), new THREE.MeshStandardMaterial({ color: dimIf(0, '#4f9f55'), flatShading: true }), 60);
       const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.004, 0.006, 0.03, 5), new THREE.MeshStandardMaterial({ color: '#6b4a2b' }), 170);
       let t = 0;
       scatter(110, 0.0, 0.21, (h, a, i) => { const s = 0.7 + rnd() * 0.7; place(h, a, s, 0.055); crowns.setMatrixAt(i, dummy.matrix); place(h, a, s, 0.015); trunks.setMatrixAt(t++, dummy.matrix); });
       scatter(60, 0.0, 0.21, (h, a, i) => { const s = 0.7 + rnd() * 0.6; place(h, a, s, 0.04); round.setMatrixAt(i, dummy.matrix); place(h, a, s, 0.012); trunks.setMatrixAt(t++, dummy.matrix); });
       trunks.count = t;
+      [crowns, round, trunks].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
       scene.add(crowns, round, trunks);
       // flowers
       const n = 420, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
@@ -321,7 +423,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
       scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.014, vertexColors: true })));
       // a pond at the foot of the garden
-      const pond = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), new THREE.MeshStandardMaterial({ color: '#0e6f86', emissive: '#c6ff3a', emissiveIntensity: 0.25, roughness: 0.2, metalness: 0.4 }));
+      const pond = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), new THREE.MeshStandardMaterial({ color: '#1b5f73', emissive: '#0a2a33', emissiveIntensity: 0.4, roughness: 0.08, metalness: 0.6 }));
       pond.rotation.x = -Math.PI / 2;
       pond.position.set(Math.cos(2.6) * 1.32, 0.005, Math.sin(2.6) * 1.32);
       scene.add(pond);
@@ -350,6 +452,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
         }
       }
       posts.count = pi; bushes.count = bi;
+      [posts, bushes].forEach((m) => { m.castShadow = true; });
       scene.add(posts, bushes);
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.Float32BufferAttribute(grapes, 3));
@@ -358,10 +461,11 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
 
     // ---- level 3: the Ridge ----
     {
-      const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.03, 0), new THREE.MeshStandardMaterial({ color: dimIf(2, '#5d7391'), flatShading: true, roughness: 1 }), 160);
-      const pines = new THREE.InstancedMesh(new THREE.ConeGeometry(0.018, 0.075, 5), new THREE.MeshStandardMaterial({ color: dimIf(2, '#2f6f6a'), flatShading: true }), 90);
+      const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.03, 0), new THREE.MeshStandardMaterial({ color: dimIf(2, '#76716a'), flatShading: true, roughness: 1 }), 160);
+      const pines = new THREE.InstancedMesh(new THREE.ConeGeometry(0.018, 0.075, 5), new THREE.MeshStandardMaterial({ color: dimIf(2, '#2f5a3c'), flatShading: true }), 90);
       scatter(160, GATES[1] + 0.01, GATES[2] - 0.01, (h, a, i) => { place(h, a, 0.5 + rnd() * 1.1, 0.01); dummy.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); dummy.updateMatrix(); rocks.setMatrixAt(i, dummy.matrix); }, 0.05);
       scatter(90, GATES[1] + 0.01, GATES[1] + 0.18, (h, a, i) => { place(h, a, 0.7 + rnd() * 0.6, 0.035); pines.setMatrixAt(i, dummy.matrix); });
+      [rocks, pines].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
       scene.add(rocks, pines);
     }
 
@@ -389,6 +493,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     arm.position.y = 0.18;
     cross.add(post, arm);
     cross.position.set(0, HS - 0.01, 0);
+    cross.traverse((o) => { o.castShadow = true; });
     scene.add(cross);
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.12, 6, 24, 1, true), new THREE.MeshBasicMaterial({ color: '#ffd27a', transparent: true, opacity: 0.07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
     beam.position.set(0, HS + 3, 0);
@@ -428,7 +533,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
     {
       const grid = new THREE.GridHelper(6, 24, '#c6ff3a', '#c6ff3a');
       (grid.material as THREE.Material).transparent = true;
-      (grid.material as THREE.Material).opacity = 0.07;
+      (grid.material as THREE.Material).opacity = 0.035;
       grid.position.y = -0.01;
       scene.add(grid);
       [1.25, 1.42, 1.6].forEach((r, j) => {
@@ -465,6 +570,17 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
         scene.add(s);
       }
     });
+
+    // ---- drifting mist that wraps the slopes at every level ----
+    for (let k = 0; k < 26; k++) {
+      const h = 0.08 + rnd() * 0.78, a = rnd() * Math.PI * 2, off = 0.12 + rnd() * 0.16;
+      const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: '#dbe6f2', transparent: true, opacity: 0.07 + rnd() * 0.06, depthWrite: false }));
+      m.position.copy(surf(h, a, off));
+      m.scale.set(0.9 + rnd() * 0.8, 0.22 + rnd() * 0.12, 1);
+      m.userData = { a, h, off, sp: (0.01 + rnd() * 0.025) * (rnd() < 0.5 ? -1 : 1) };
+      clouds.push(m);
+      scene.add(m);
+    }
 
     // ---- lesson nodes ----
     const nodeMeshes: THREE.Mesh[] = [];
@@ -540,6 +656,20 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       return hit ? (hit.object.userData.i as number) : -1;
     };
 
+    // ---- glow: a soft bloom on the beam, cross, fire and lit lessons (web) ----
+    let composer: EffectComposer | null = null;
+    let bloom: UnrealBloomPass | null = null;
+    if (Platform.OS === 'web') {
+      try {
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.5, 0.5, 0.8);
+        composer.addPass(bloom);
+        composer.addPass(new OutputPass());
+        composer.setSize(W, H);
+      } catch { composer = null; }
+    }
+
     // ---- loop ----
     const t0 = Date.now();
     let lastLabels = 0;
@@ -554,6 +684,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       const bw = gl.drawingBufferWidth, bh = gl.drawingBufferHeight;
       if (bw !== renderer.domElement.width || bh !== renderer.domElement.height) {
         renderer.setSize(bw, bh, false);
+        composer?.setSize(bw, bh);
         camera.aspect = bw / bh;
         camera.updateProjectionMatrix();
       }
@@ -571,8 +702,15 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       // light grows with progress
       const L = st.light;
       hemi.intensity = 0.45 + L * 0.7;
+      skyU.top.value.copy(NIGHT[0]).lerp(DAWN[0], L);
+      skyU.mid.value.copy(NIGHT[1]).lerp(DAWN[1], L);
+      skyU.low.value.copy(NIGHT[2]).lerp(DAWN[2], L);
+      starMats.forEach((m) => { m.opacity = 0.85 - L * 0.6; });
+      sky.position.copy(camera.position);
+      (scene.fog as THREE.FogExp2).color.copy(skyU.mid.value).multiplyScalar(0.6);
       sun.intensity = 1.1 + L * 1.1;
-      (scene.fog as THREE.FogExp2).density = 0.16 - L * 0.08;
+      // thin the haze as the camera pulls back, so the whole mountain shows when zoomed out
+      (scene.fog as THREE.FogExp2).density = (0.16 - L * 0.08) * Math.min(1, Z_NEAR / c.z);
 
       const cur = st.current;
       const cp = nodePos[cur];
@@ -611,7 +749,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
       }
       moteGeo.attributes.position.needsUpdate = true;
 
-      renderer.render(scene, camera);
+      if (composer) composer.render(); else renderer.render(scene, camera);
       gl.endFrameEXP();
 
       // labels for the lessons facing you, a few times a second
@@ -627,7 +765,7 @@ export function HoloMap({ state, onTapNode, onLabels, handle }: Props) {
           if (proj.z > 1) return;
           out.push({ i, x: (proj.x * 0.5 + 0.5) * size.current.w, y: (-proj.y * 0.5 + 0.5) * size.current.h, front: facing });
         });
-        cbs.current.onLabels(out, bandOf(c.h + 0.04));
+        cbs.current.onLabels(out, c.z > Z_NEAR + 0.8 ? bandOf(NODE_HA[st.current]?.h ?? 0) : bandOf(c.h + 0.04));
       }
     };
     frame();

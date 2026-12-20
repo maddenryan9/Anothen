@@ -43,5 +43,5 @@ export const F = {
 
 export const MAX_W = 560;
 
-// Ryan's main tagline: the line people should hear over and over.
-export const TAGLINE = 'Time is running out; are you becoming like Jesus?';
+// Main tagline (Ryan dropped "Time is running out" on 2026-12-20; this one is a stand-in until he picks).
+export const TAGLINE = 'Made new. Now live new.';

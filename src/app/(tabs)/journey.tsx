@@ -100,7 +100,11 @@ export default function Journey() {
       {/* zoom and find me */}
       <View pointerEvents="box-none" style={{ position: 'absolute', right: 14, bottom: 120, gap: 8, alignItems: 'flex-end' }}>
         <MapBtn label="+" onPress={() => map.current?.zoom(-0.45)} />
-        <MapBtn label="−" onPress={() => map.current?.zoom(0.45)} />
+        <MapBtn label="−" onPress={() => map.current?.zoom(0.6)} />
+        <Pressable onPress={() => { tap(); map.current?.overview(); }}
+          style={{ paddingHorizontal: 14, height: 40, borderRadius: 20, justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(190,255,150,0.25)', backgroundColor: 'rgba(4,10,18,0.8)' }}>
+          <Text style={{ fontFamily: F.bodyBold, fontSize: 13, color: C.ink }}>⛰ Whole mountain</Text>
+        </Pressable>
         <Pressable onPress={() => { tap(); map.current?.findMe(); }}
           style={{ paddingHorizontal: 14, height: 40, borderRadius: 20, justifyContent: 'center', borderWidth: 1, borderColor: look.color, backgroundColor: `rgba(${look.rgb},0.16)` }}>
           <Text style={{ fontFamily: F.bodyBold, fontSize: 13, color: look.color }}>◎ Find me</Text>
