@@ -120,6 +120,6 @@ if __name__ == '__main__':
     p.add_argument('video'); p.add_argument('lesson_id')
     p.add_argument('--at', type=float, default=15)
     p.add_argument('--title'); p.add_argument('--label'); p.add_argument('--out')
-    p.add_argument('--tagline', help='optional line under the title')
+    p.add_argument('--tagline', default='Made new. Now live new.', help='line under the title (empty string for none)')
     a = p.parse_args()
     make(a.video, a.lesson_id, a.at, a.title, a.label, a.out, a.tagline)
