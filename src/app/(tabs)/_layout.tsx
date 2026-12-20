@@ -10,7 +10,7 @@ import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
 
 type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
-const LABELS: Record<string, string> = { today: 'Today', journey: 'Journey', community: 'Community', me: 'Me' };
+const LABELS: Record<string, string> = { today: 'Today', journey: 'Journey', tools: 'Tools', me: 'Me' };
 
 function NeonTabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   const { state: app } = useStore();
@@ -20,7 +20,7 @@ function NeonTabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
       <View style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', flexDirection: 'row', backgroundColor: 'rgba(4,10,18,0.92)', borderColor: C.line, borderWidth: 1, borderRadius: 26, paddingVertical: 8 }}>
         {state.routes.map((r, i) => {
           const on = i === state.index;
-          const color = on ? (r.name === 'community' ? C.magenta : r.name === 'journey' ? accent : C.cyan) : C.mute;
+          const color = on ? (r.name === 'journey' ? accent : C.cyan) : C.mute;
           return (
             <Pressable key={r.key} accessibilityRole="tab" accessibilityState={{ selected: on }}
               onPress={() => { tap(); navigateToTab(r.key); }}
@@ -44,7 +44,7 @@ export default function TabLayout() {
     <Tabs tabBar={(p) => <NeonTabBar {...p} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: C.bg } }}>
       <Tabs.Screen name="today" />
       <Tabs.Screen name="journey" />
-      <Tabs.Screen name="community" />
+      <Tabs.Screen name="tools" />
       <Tabs.Screen name="me" />
     </Tabs>
   );

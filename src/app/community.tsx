@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { BackRow } from '@/components/tools-ui';
 import { Button, Chip, Eyebrow, Field, Glass, H1, P, Screen } from '@/components/ui';
 import { LESSON_BY_ID } from '@/content';
 import { ROOMS, roomOpen, useWall } from '@/lib/community';
@@ -13,6 +14,7 @@ export default function Community() {
   const [view, setView] = useState<'rooms' | 'wall'>('rooms');
   return (
     <Screen glow="rgba(255,43,214,0.14)" glow2="rgba(198,255,58,0.06)">
+      <BackRow />
       <Eyebrow color={C.magenta}>Community</Eyebrow>
       <H1 style={{ marginTop: 6, marginBottom: 14 }}>You’re not alone</H1>
       <View style={{ flexDirection: 'row', gap: 8, marginBottom: 16 }}>
