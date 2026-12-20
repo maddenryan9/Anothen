@@ -8,7 +8,7 @@
     "scheme": "anothen",
     "userInterfaceStyle": "dark",
     "ios": {
-      "bundleIdentifier": "app.anothen",
+      "bundleIdentifier": "anothen.app",
       "supportsTablet": true,
       "icon": "./assets/images/icon.png",
       "config": {
