@@ -4,12 +4,13 @@ import type { ReactNode } from 'react';
 import { Animated, Pressable, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { BookIcon, CardsIcon, HandsIcon, Ripples, Rise, useLoop } from '@/components/tools-ui';
+import { BookIcon, CardsIcon, CrownIcon, HandsIcon, Ripples, Rise, useLoop } from '@/components/tools-ui';
 import { Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { tap } from '@/lib/feel';
 import { useStore } from '@/lib/store';
 import { C, F } from '@/lib/theme';
 import { TOTAL_CHAPTERS } from '@/content/bible';
+import { DECLARATIONS } from '@/content/tools';
 import { MASTERED, activePrayers, answeredPrayers, readSet, verseDeck } from '@/lib/tools';
 
 export default function Tools() {
@@ -49,18 +50,22 @@ export default function Tools() {
 
       <View style={{ gap: 12, marginTop: 14 }}>
         <Rise delay={240}>
+          <ToolCard href="/tools/declarations" color="#ffd27a" title="Who I am in Christ" icon={<CrownIcon c="#ffd27a" />}
+            line={`${DECLARATIONS.length} declarations to speak over your life`} />
+        </Rise>
+        <Rise delay={320}>
           <ToolCard href="/tools/prayer" color="#ffb347" title="Prayer list" icon={<HandsIcon c="#ffb347" />}
             line={praying ? `${praying} praying${answered ? ` · ${answered} answered 🙌` : ''}` : 'Keep the people on your heart in one place'} />
         </Rise>
-        <Rise delay={320}>
+        <Rise delay={400}>
           <ToolCard href="/tools/verses" color="#7df9ff" title="Verse memory" icon={<CardsIcon c="#7df9ff" />}
             line={`${mastered} of ${deck.length} verses mastered`} />
         </Rise>
-        <Rise delay={400}>
+        <Rise delay={480}>
           <ToolCard href="/tools/reading" color="#7dffa8" title="Bible reading plan" icon={<BookIcon c="#7dffa8" />}
             line={`All 66 books · ${read.toLocaleString()} of ${TOTAL_CHAPTERS.toLocaleString()} chapters`} />
         </Rise>
-        <Rise delay={480}>
+        <Rise delay={560}>
           <Pressable onPress={() => { tap(); router.push('/community'); }}>
             <Glass style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
               <Text style={{ fontSize: 20 }}>💬</Text>

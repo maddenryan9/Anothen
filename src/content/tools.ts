@@ -1,7 +1,10 @@
 import data from './tools.json';
 
 // Verses for the gospel slides (tools/build_tools.py, BSB).
-type ToolsFile = { gospel: Record<GospelVerseKey, { ref: string; text: string }> };
+type ToolsFile = {
+  gospel: Record<GospelVerseKey, { ref: string; text: string }>;
+  declarations: { group: string; say: string; ref: string; text: string }[];
+};
 type GospelVerseKey = 'loved' | 'broken' | 'cost' | 'rescued' | 'risen' | 'gift' | 'respond' | 'new' | 'next';
 const D = data as unknown as ToolsFile;
 
@@ -34,4 +37,19 @@ export const NEXT_STEPS = [
   { icon: '💧', title: 'Get baptized in water', body: 'Show the world the old you is buried and the new you is alive.' },
   { icon: '🔥', title: 'Be filled with the Holy Spirit', body: 'Ask Jesus to baptize you in His Spirit. The promise is for you.' },
   { icon: '📣', title: 'Tell someone today', body: 'Text a friend: “I just gave my life to Jesus.”' },
+];
+
+// Who I am in Christ: first-person declarations, each with its verse (tools/build_tools.py).
+export type Declaration = { group: string; say: string; ref: string; text: string };
+export const DECLARATIONS: Declaration[] = D.declarations.map((d) => {
+  const text = d.text.replace(/“/g, '‘').replace(/”/g, '’');
+  return { ...d, text: text[0].toUpperCase() + text.slice(1) };
+});
+export const DECLARATION_GROUPS: { id: string; label: string; color: string }[] = [
+  { id: 'New', label: 'Made new', color: '#c6ff3a' },
+  { id: 'Forgiven', label: 'Forgiven', color: '#7df9ff' },
+  { id: 'Loved', label: 'Loved', color: '#ffd27a' },
+  { id: 'Empowered', label: 'Empowered', color: '#ff9f43' },
+  { id: 'Secure', label: 'Secure', color: '#b18cff' },
+  { id: 'Sent', label: 'Sent', color: '#7dffa8' },
 ];
