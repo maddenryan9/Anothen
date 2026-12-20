@@ -26,7 +26,8 @@ export function videoUrl(lessonId: string): string | null {
 
 // Stream's hosted player. Used on web, where Chrome and Firefox can't play
 // HLS in a plain <video> tag.
-export function videoEmbedUrl(lessonId: string): string | null {
+// autoplay is used after the person taps the thumbnail (a tap allows sound).
+export function videoEmbedUrl(lessonId: string, autoplay = false): string | null {
   const base = streamBase(lessonId);
-  return base ? `${base}/iframe?preload=metadata` : null;
+  return base ? `${base}/iframe?preload=metadata${autoplay ? '&autoplay=true' : ''}` : null;
 }

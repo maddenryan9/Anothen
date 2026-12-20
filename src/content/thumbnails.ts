@@ -1,0 +1,7 @@
+import type { ImageSourcePropType } from 'react-native';
+
+// Lesson video thumbnails (1080x1920), made with tools/thumbnail.py from a
+// frame of the video. Add a line here after generating a new one.
+export const THUMBNAILS: Record<string, ImageSourcePropType> = {
+  'made-new': require('../../assets/thumbnails/made-new.jpg'),
+};
