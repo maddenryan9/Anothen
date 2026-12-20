@@ -6,7 +6,7 @@
 const CUSTOMER_CODE = process.env.EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE || 'yasmvxycgc9209cv';
 export const VIDEO_IDS: Record<string, string | null> = {
   'made-new': 'd0f890e5f10e0dc5f201fa06292e3c79',
-  'the-exchange': null,
+  'the-exchange': 'e0a06efedf892fe337c3c6d3b154cd9e',
   adopted: null,
   'turn-around': null,
   'fire-power': null,
