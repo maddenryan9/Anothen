@@ -86,6 +86,15 @@ h1 .line2 .w{background:linear-gradient(100deg,var(--n1),var(--n2) 50%,var(--n3)
 .hero .verse b{font:700 12px Manrope;font-style:normal;letter-spacing:.2em;color:var(--neon);margin-left:8px}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero .fade{opacity:0;animation:up 1s 2.5s forwards;width:100%}
+.intro{position:relative;max-width:640px;margin:34px auto 0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(198,255,58,.35),0 0 50px rgba(198,255,58,.18),0 30px 80px rgba(0,0,0,.6)}
+.intro video{display:block;width:100%;height:100%;object-fit:cover}
+.intro .snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+  font:700 14px Manrope;color:#04110a;background:linear-gradient(100deg,var(--n1),#5cf77a);box-shadow:0 0 34px rgba(198,255,58,.55);transition:transform .15s,opacity .3s}
+.intro .snd:hover{transform:translate(-50%,-50%) scale(1.05)}
+.intro .snd svg{width:22px;height:22px;fill:#04110a}
+.intro.live .snd{opacity:0;pointer-events:none}
+@media (max-width:480px){.intro{border-radius:16px;margin-top:26px}.intro .snd{font-size:13px;padding:10px 16px 10px 12px}}
 .scroll-cue{position:absolute;bottom:26px;left:50%;margin-left:-12px;width:24px;height:38px;border:1.5px solid rgba(198,255,58,.35);border-radius:14px;opacity:0;animation:up 1s 3.2s forwards}
 .scroll-cue:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--neon);animation:cue 1.8s infinite}
 @keyframes cue{60%{transform:translateY(12px);opacity:0}}
@@ -248,6 +257,10 @@ footer .brand img{width:22px;height:22px}
   <p class="verse">"Truly, truly, I tell you, no one can see the kingdom of God unless he is born again."<b>JOHN 3:3</b></p>
 
   <div class="fade">
+    <div class="intro" id="intro">
+      <video id="introVid" src="/video/intro.mp4" poster="/video/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Ryan introduces Anothen"></video>
+      <button class="snd" type="button" id="introSnd"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch with sound</button>
+    </div>
     <form class="wait" id="join" novalidate>
       <input type="email" name="email_address" placeholder="Enter your email" autocomplete="email" required aria-label="Email address">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -661,6 +674,22 @@ document.querySelectorAll('form.wait').forEach(form => {
     finally { btn.disabled = false; btn.textContent = label; }
   });
 });
+// Intro video: silent preview while on screen (captions are burned in), tap to watch from the start with sound.
+(() => {
+  const box = document.getElementById('intro'), v = document.getElementById('introVid'), b = document.getElementById('introSnd');
+  if (!box || !v) return;
+  if (!reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => {
+      if (box.classList.contains('live')) { if (!e.isIntersecting) v.pause(); return; }
+      e.isIntersecting ? v.play().catch(() => {}) : v.pause();
+    }), { threshold: .4 }).observe(box);
+  }
+  b.addEventListener('click', () => {
+    box.classList.add('live');
+    v.loop = false; v.muted = false; v.controls = true; v.currentTime = 0;
+    v.play().catch(() => {});
+  });
+})();
 </script>
 </body>
 </html>
