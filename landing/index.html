@@ -63,7 +63,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .rings i:nth-child(3){width:820px;height:820px;animation-delay:-5.2s}
 @keyframes ring{to{transform:translate(-50%,-50%) rotate(360deg)}}
 
-.mark{width:120px;height:120px;margin-bottom:30px;overflow:visible;filter:drop-shadow(0 0 18px rgba(198,255,58,.55)) drop-shadow(0 0 60px rgba(34,245,154,.3))}
+.mark{width:104px;height:104px;margin-bottom:22px;overflow:visible;filter:drop-shadow(0 0 18px rgba(198,255,58,.55)) drop-shadow(0 0 60px rgba(34,245,154,.3))}
 .mark path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards}
 .mark path:nth-child(2){animation-delay:.5s}
 .mark path:nth-child(3){animation-delay:1s}
@@ -71,10 +71,11 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .mark-wrap{animation:float 6s 2.6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 
-.clock{display:inline-flex;align-items:center;gap:12px;font:600 13px Manrope;color:var(--mute);padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(5,11,20,.6);backdrop-filter:blur(8px);margin-bottom:30px;opacity:0;animation:up .9s 1.2s forwards}
-.clock .dot{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon);animation:pulse 1s infinite}
+.holo{position:relative;width:min(230px,56vw);height:min(250px,60vw);margin:14px auto -10px;opacity:0;animation:up 1.2s 1.6s forwards}
+.holo canvas{position:absolute;inset:0;width:100%;height:100%}
+.holo:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(1,2,6,.35) 2px 3px)}
+.holo .cap{position:absolute;left:0;right:0;bottom:-4px;font:700 10px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--neon);opacity:.75;text-shadow:0 0 10px rgba(198,255,58,.6)}
 @keyframes pulse{50%{opacity:.25}}
-.clock b{font:700 14px Sora;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.02em}
 
 h1{font:800 clamp(44px,8.6vw,118px)/.96 Sora;letter-spacing:-.045em;max-width:1100px}
 h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);filter:blur(10px);animation:word .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -240,9 +241,9 @@ footer .brand img{width:22px;height:22px}
     </svg>
   </div>
 
-  <div class="clock"><span class="dot"></span><span>Seconds left today</span><b id="secs">--,---</b></div>
-
   <h1 id="h1"><span class="line1">Made new.</span><br><span class="line2">Now live new.</span></h1>
+
+  <div class="holo" aria-hidden="true"><canvas id="holo"></canvas><div class="cap" id="holocap">Old self</div></div>
 
   <p class="verse">"Truly, truly, I tell you, no one can see the kingdom of God unless he is born again."<b>JOHN 3:3</b></p>
 
@@ -432,11 +433,108 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   });
 })();
 
-// seconds left in the visitor's day
+// hologram: a body of light, made new from above
 (() => {
-  const el = document.getElementById('secs');
-  const tick = () => { const n = new Date(), end = new Date(n); end.setHours(24, 0, 0, 0); el.textContent = Math.floor((end - n) / 1000).toLocaleString(); };
-  tick(); setInterval(tick, 1000);
+  const c = document.getElementById('holo'); if (!c) return;
+  const x = c.getContext('2d'), cap = document.getElementById('holocap');
+  // body built from capsules: [x1,y1,z1, x2,y2,z2, r1, r2, depthScale]
+  const parts = [
+    [0, 1.78, 0, 0, 1.80, 0, .12, .12, .95],      // head
+    [0, 1.58, 0, 0, 1.68, 0, .05, .05, 1],        // neck
+    [0, 1.06, 0, 0, 1.52, 0, .16, .2, .55],       // chest
+    [0, 0.86, 0, 0, 1.06, 0, .16, .15, .6],       // hips
+    [-.2, 1.5, 0, -.4, 1.18, 0, .055, .045, 1],    // upper arms, open
+    [.2, 1.5, 0, .4, 1.18, 0, .055, .045, 1],
+    [-.4, 1.18, 0, -.56, .96, .06, .045, .035, 1], // forearms
+    [.4, 1.18, 0, .56, .96, .06, .045, .035, 1],
+    [-.08, .86, 0, -.11, .46, 0, .075, .055, 1],  // thighs
+    [.08, .86, 0, .11, .46, 0, .075, .055, 1],
+    [-.11, .46, 0, -.12, .06, 0, .05, .035, 1],   // shins
+    [.11, .46, 0, .12, .06, 0, .05, .035, 1],
+  ];
+  const pts = [];
+  for (const [ax, ay, az, bx, by, bz, r1, r2, ds] of parts) {
+    const dx = bx - ax, dy = by - ay, dz = bz - az, len = Math.hypot(dx, dy, dz) || .001;
+    const n = Math.round((len + r1 + r2) * (r1 + r2) * 2600) + 40;
+    // basis perpendicular to the axis
+    let ux = dy, uy = -dx, uz = 0; const ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul;
+    if (len < .05) { ux = 1; uy = 0; }
+    const vx = 0, vy = 0, vz = 1;
+    for (let i = 0; i < n; i++) {
+      const t = Math.random(), a = Math.random() * 6.283;
+      let r = r1 + (r2 - r1) * t, px = ax + dx * t, py = ay + dy * t, pz = az + dz * t;
+      if (len < .05) { // sphere for the head
+        const u = Math.random() * 2 - 1, s = Math.sqrt(1 - u * u);
+        pts.push(mk(px + Math.cos(a) * s * r * .85, py + u * r * 1.15, pz + Math.sin(a) * s * r * ds)); continue;
+      }
+      const ca = Math.cos(a) * r, sa = Math.sin(a) * r * ds;
+      pts.push(mk(px + ux * ca + vx * sa, py + uy * ca + vy * sa, pz + uz * ca + vz * sa));
+    }
+  }
+  function mk(px, py, pz) {
+    return {x: px, y: py, z: pz, ox: (Math.random() - .5) * .22, oy: -Math.random() * .14, oz: (Math.random() - .5) * .22, f: Math.random() * 6.28};
+  }
+  const lerp = (a, b, t) => a + (b - a) * t, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let w, h, dpr;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); const r = c.getBoundingClientRect(); w = c.width = r.width * dpr; h = c.height = r.height * dpr; };
+  size(); addEventListener('resize', size);
+  const CYCLE = 9, t0 = performance.now();
+  const frame = now => {
+    const T = (now - t0) / 1000, k = reduce ? .7 : (T % CYCLE) / CYCLE;
+    // 0-.12 old, .12-.55 light scans down from above, .55-.88 alive + heartbeat, .88-1 fades back
+    const scan = k < .12 ? 2.2 : k < .55 ? lerp(2.1, -.1, ease((k - .12) / .43)) : -.2;
+    const back = k > .88 ? (k - .88) / .12 : 0;
+    const beatT = k > .55 && k < .88 ? (k - .55) * CYCLE : -1;
+    const beat = beatT < 0 ? 0 : Math.max(Math.exp(-Math.pow((beatT % 1.1) - .1, 2) * 120), .7 * Math.exp(-Math.pow((beatT % 1.1) - .32, 2) * 140));
+    cap.textContent = k < .14 ? 'Old self' : k < .55 ? 'Being made new' : k < .9 ? 'New creation' : 'Old self';
+    x.clearRect(0, 0, w, h);
+    const S = h / 2.35, cx = w / 2, by = h * .93, rot = reduce ? .5 : T * .55;
+    const cs = Math.cos(rot), sn = Math.sin(rot);
+    // projector base
+    x.globalCompositeOperation = 'lighter';
+    const g = x.createRadialGradient(cx, by, 0, cx, by, S * .5);
+    g.addColorStop(0, `rgba(198,255,58,${.32 + beat * .3})`); g.addColorStop(1, 'rgba(198,255,58,0)');
+    x.fillStyle = g; x.beginPath(); x.ellipse(cx, by, S * .5, S * .09, 0, 0, 6.283); x.fill();
+    x.strokeStyle = 'rgba(198,255,58,.5)'; x.lineWidth = dpr; x.beginPath(); x.ellipse(cx, by, S * .36, S * .06, 0, 0, 6.283); x.stroke();
+    // heartbeat ring from the chest
+    if (beat > .02) {
+      const rr = S * (.2 + (1 - beat) * .5);
+      x.strokeStyle = `rgba(242,255,61,${beat * .55})`; x.lineWidth = 2 * dpr;
+      x.beginPath(); x.ellipse(cx, by - 1.35 * S, rr, rr * .9, 0, 0, 6.283); x.stroke();
+    }
+    for (const p of pts) {
+      let m = p.y >= scan ? 1 : 0;
+      if (back > 0 && (2.2 - p.y) / 2.2 < back) m = 0;
+      const near = Math.abs(p.y - scan);
+      // old self: scattered, sagging, flickering grey
+      const sc = 1 - m, fl = .5 + .5 * Math.sin(T * 3 + p.f);
+      const px = p.x + p.ox * sc * (1 + .2 * Math.sin(T + p.f)), py = p.y + p.oy * sc, pz = p.z + p.oz * sc;
+      const X = px * cs + pz * sn, Z = -px * sn + pz * cs, persp = 1 / (1 + Z * .25);
+      const sx = cx + X * S * persp, sy = by - py * S * persp;
+      let r, gg, b, a, sz = (1.1 + (Z < 0 ? .5 : 0)) * dpr;
+      if (m) {
+        const hgt = Math.min(1, p.y / 1.9);
+        r = lerp(34, 242, hgt); gg = lerp(245, 255, hgt); b = lerp(154, 61, hgt);
+        a = .55 + .35 * persp * (Z < 0 ? 1 : .7) + beat * .4; sz *= 1 + beat * .5;
+      } else { r = 120; gg = 135; b = 140; a = .18 + .2 * fl; }
+      if (near < .06 && scan > -.1 && scan < 2.1) { r = 255; gg = 255; b = 210; a = 1; sz *= 1.8; }
+      x.fillStyle = `rgba(${r | 0},${gg | 0},${b | 0},${Math.min(a, 1)})`;
+      x.fillRect(sx - sz / 2, sy - sz / 2, sz, sz);
+    }
+    // the scanning plane of light
+    if (scan > -.1 && scan < 2.1) {
+      const sy = by - scan * S;
+      const lg = x.createLinearGradient(cx - S * .7, 0, cx + S * .7, 0);
+      lg.addColorStop(0, 'rgba(242,255,61,0)'); lg.addColorStop(.5, 'rgba(242,255,61,.9)'); lg.addColorStop(1, 'rgba(242,255,61,0)');
+      x.fillStyle = lg; x.fillRect(cx - S * .7, sy - dpr, S * 1.4, 2 * dpr);
+      const glow = x.createLinearGradient(0, sy - S * .25, 0, sy);
+      glow.addColorStop(0, 'rgba(198,255,58,0)'); glow.addColorStop(1, 'rgba(198,255,58,.12)');
+      x.fillStyle = glow; x.fillRect(cx - S * .55, sy - S * .25, S * 1.1, S * .25);
+    }
+    x.globalCompositeOperation = 'source-over';
+    if (!reduce) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 })();
 
 // starfield + rising motes of light
