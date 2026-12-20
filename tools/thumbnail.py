@@ -59,7 +59,7 @@ def wrap(draw, text, f, maxw):
     return lines + [cur]
 
 
-def make(video, lesson_id, at, title=None, label=None, out=None):
+def make(video, lesson_id, at, title=None, label=None, out=None, tagline=None):
     lessons = json.load(open(os.path.join(ROOT, 'src', 'content', 'lessons.json')))
     lessons = lessons if isinstance(lessons, list) else lessons.get('lessons') or list(lessons.values())
     num = next(i for i, l in enumerate(lessons, 1) if l['id'] == lesson_id)
@@ -86,7 +86,7 @@ def make(video, lesson_id, at, title=None, label=None, out=None):
         size -= 6
     lh = round(size * 1.02)
     block = lh * len(lines)
-    y0 = H - 250 - block
+    y0 = H - (250 if tagline else 170) - block
 
     mask = Image.new('L', (W, H), 0)
     md = ImageDraw.Draw(mask)
@@ -100,7 +100,8 @@ def make(video, lesson_id, at, title=None, label=None, out=None):
     d = ImageDraw.Draw(img)
     lf = font('Manrope_800ExtraBold', 40)
     d.text((74, y0 - 78), label, font=lf, fill=(198, 255, 58))
-    d.text((74, H - 200), 'Time is running out; are you becoming like Jesus?', font=font('Manrope_600SemiBold', 33), fill=(235, 240, 235))
+    if tagline:
+        d.text((74, H - 200), tagline, font=font('Manrope_600SemiBold', 33), fill=(235, 240, 235))
 
     mark = os.path.join(ROOT, 'assets', 'brand', 'anothen-mark.png')
     if os.path.exists(mark):
@@ -119,5 +120,6 @@ if __name__ == '__main__':
     p.add_argument('video'); p.add_argument('lesson_id')
     p.add_argument('--at', type=float, default=15)
     p.add_argument('--title'); p.add_argument('--label'); p.add_argument('--out')
+    p.add_argument('--tagline', help='optional line under the title')
     a = p.parse_args()
-    make(a.video, a.lesson_id, a.at, a.title, a.label, a.out)
+    make(a.video, a.lesson_id, a.at, a.title, a.label, a.out, a.tagline)
