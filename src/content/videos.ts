@@ -1,9 +1,11 @@
 // Lesson videos are hosted on Cloudflare Stream.
 // After uploading a video, paste its Stream video id next to the lesson id below.
-// Also set EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE in your .env (the "customer-xxxx" part
-// of your Stream URLs, without "customer-").
+// The customer code is the xxxx in customer-xxxx.cloudflarestream.com. It is public
+// (it appears in every video URL), so Ryan's code is the default here;
+// EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE overrides it.
+const CUSTOMER_CODE = process.env.EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE || 'yasmvxycgc9209cv';
 export const VIDEO_IDS: Record<string, string | null> = {
-  'made-new': null,
+  'made-new': 'd0f890e5f10e0dc5f201fa06292e3c79',
   'the-exchange': null,
   adopted: null,
   'turn-around': null,
@@ -12,9 +14,8 @@ export const VIDEO_IDS: Record<string, string | null> = {
 
 function streamBase(lessonId: string): string | null {
   const id = VIDEO_IDS[lessonId];
-  const code = process.env.EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE;
-  if (!id || !code) return null;
-  return `https://customer-${code}.cloudflarestream.com/${id}`;
+  if (!id || !CUSTOMER_CODE) return null;
+  return `https://customer-${CUSTOMER_CODE}.cloudflarestream.com/${id}`;
 }
 
 // HLS stream, for the native iOS/Android player.
