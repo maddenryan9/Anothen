@@ -106,3 +106,9 @@ npm run typecheck
 npx expo lint
 npm run build:web
 ```
+
+## Phone preview
+
+The `app-preview` branch combines the open app PRs and deploys to the Vercel project
+`anothen-app` (team Anothen) at anothen-app.vercel.app, and at app.anothen.app once DNS is set.
+It runs in "on this device" mode with sample data, so no accounts are needed.
