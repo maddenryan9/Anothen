@@ -51,7 +51,7 @@ const demo = {
     { id: 'demo-d2', role: 'partner', otherId: 'maya', otherName: 'Maya' },
   ] as Link[],
   disciples: [
-    { id: 'jordan', name: 'Jordan', lessonsDone: 1, current: { lessonId: 'the-exchange', title: 'The Exchange', steps: 2, since: ago(5) }, lastActive: ago(4), momentToday: false },
+    { id: 'jordan', name: 'Jordan', lessonsDone: 1, current: { lessonId: 'the-exchange', title: 'The Great Trade', steps: 2, since: ago(5) }, lastActive: ago(4), momentToday: false },
     { id: 'maya', name: 'Maya', lessonsDone: 4, lastCompleted: { title: 'Turn Around', at: ago(1) }, current: { lessonId: 'fire-power', title: 'Fire & Power', steps: 0, since: ago(1) }, lastActive: ago(0), momentToday: true },
   ] as Disciple[],
   inbox: [
