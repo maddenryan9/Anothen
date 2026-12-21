@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { BadgeReveal } from '@/components/badge';
 import { LessonVideo } from '@/components/lesson-video';
 import { StepRing } from '@/components/step-ring';
 import { Backdrop, Button, Check, Eyebrow, Field, Glass, H2, P, Serif } from '@/components/ui';
 import { LESSON_BY_ID, LESSONS, STAGE_BY_ID, STAGES, STEPS, TRANSLATION, memoryOf, teachingOf, type Lesson, type Passage, type StepKey } from '@/content';
+import { badgeFor } from '@/lib/badges';
 import { success, tap } from '@/lib/feel';
 import { canComplete, isDone, useStore } from '@/lib/store';
 import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
@@ -343,14 +345,21 @@ function Celebrate({ lesson: l, visible, onClose }: { lesson: Lesson; visible: b
   const stage = STAGE_BY_ID[l.stage];
   const nextStage = l.finale ? STAGES[STAGES.findIndex((s) => s.id === l.stage) + 1] : undefined;
   const nextLesson = LESSONS[LESSONS.findIndex((x) => x.id === l.id) + 1];
+  const badge = badgeFor(l.id);
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.82)', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
         <Glass accent={l.milestone || l.finale ? C.gold : look.color} style={{ width: '100%', maxWidth: 420, alignItems: 'center', gap: 12, paddingVertical: 32, backgroundColor: 'rgba(4,10,18,0.96)' }}>
-          <Text style={{ fontSize: 54 }}>{l.finale ? '🏔️' : l.milestone ? '✨' : '🌱'}</Text>
+          {badge && visible ? <BadgeReveal badge={badge} size={130} /> : <Text style={{ fontSize: 54 }}>{l.finale ? '🏔️' : l.milestone ? '✨' : '🌱'}</Text>}
           <Eyebrow color={l.milestone || l.finale ? C.gold : look.color}>{l.finale ? `${stage.name} complete` : l.milestone ? 'Milestone reached' : 'Lesson complete'}</Eyebrow>
           <H2 style={{ textAlign: 'center' }}>{l.title}</H2>
-          {l.badge ? <P style={{ textAlign: 'center' }}>You earned {l.badge.name.startsWith('The ') ? '' : 'the '}<Text style={{ color: C.gold, fontFamily: F.bodyBold }}>{l.badge.name}</Text> badge ({l.badge.ref}).</P> : null}
+          {badge ? (
+            <View style={{ alignItems: 'center', gap: 2 }}>
+              <Text style={{ fontFamily: F.bodyBold, color: C.cyan, fontSize: 12, letterSpacing: 2 }}>BADGE EARNED</Text>
+              <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 20 }}>{badge.name}</Text>
+              {badge.ref ? <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 13 }}>{badge.ref}</Text> : null}
+            </View>
+          ) : null}
           {nextStage ? <P muted style={{ textAlign: 'center' }}>{nextStage.land} is now open, and so is its room.</P> : nextLesson ? <P muted style={{ textAlign: 'center' }}>Next up: {nextLesson.title}</P> : null}
           <Button title="Continue" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 8 }} />
         </Glass>

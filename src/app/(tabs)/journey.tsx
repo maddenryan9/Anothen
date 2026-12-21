@@ -9,6 +9,7 @@ import { Button, Eyebrow, Glass, P } from '@/components/ui';
 import { LESSONS, LESSON_BY_ID, STAGES, STEPS, cap, type Lesson } from '@/content';
 import { tap } from '@/lib/feel';
 import { currentLesson, isDone, lessonOpen, lightLevel, nextStep, stageOpen, stepsDone, useStore } from '@/lib/store';
+import { badgeFor } from '@/lib/badges';
 import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
 
 // The holographic mountain: the Garden at the base, then the Vineyard, the
@@ -153,7 +154,7 @@ function Peek({ lesson: l, onClose }: { lesson: Lesson | null; onClose: () => vo
               </View>
             </View>
             <P muted style={{ fontSize: 15 }}>{l.bigIdea}</P>
-            {l.badge ? <Text style={{ fontFamily: F.bodySemi, fontSize: 13, color: C.gold }}>Badge: {l.badge.name} ({l.badge.ref})</Text> : null}
+            {badgeFor(l.id) ? <Text style={{ fontFamily: F.bodySemi, fontSize: 13, color: C.cyan }}>Badge: {badgeFor(l.id)!.name}{badgeFor(l.id)!.ref ? ` (${badgeFor(l.id)!.ref})` : ''}</Text> : null}
             {open ? (
               <Button
                 kind={done ? 'ghost' : 'primary'}

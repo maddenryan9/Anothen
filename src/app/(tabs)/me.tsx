@@ -1,10 +1,13 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Alert, Platform, Pressable, Text, View } from 'react-native';
 
+import { BadgeTile } from '@/components/badge';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
-import { LESSONS, LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
+import { LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
 import { usePartners } from '@/lib/partners';
-import { currentLesson, doneCount, graceStreak, isDone, lightLevel, useStore } from '@/lib/store';
+import { BADGES, earnedBadges } from '@/lib/badges';
+import { currentLesson, doneCount, isDone, lightLevel, useStore } from '@/lib/store';
 import { cloudEnabled } from '@/lib/supabase';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
 
@@ -18,7 +21,9 @@ export default function Me() {
   const partners = usePartners();
   const cur = currentLesson(state);
   const look = STAGE_LOOK[cur.stage];
-  const badges = LESSONS.filter((l) => l.badge && isDone(state, l.id));
+  const earned = earnedBadges(state);
+  const [gridW, setGridW] = useState(0);
+  const tileW = gridW ? (gridW - 2 * 12) / 3 : 0;
   const story = Object.entries(state.journal)
     .filter(([, j]) => j.reflection.trim() || j.testimony.trim())
     .sort((a, b) => b[1].updatedAt.localeCompare(a[1].updatedAt));
@@ -37,7 +42,6 @@ export default function Me() {
 
       <View style={{ flexDirection: 'row', gap: 10 }}>
         <Stat n={String(doneCount(state))} l="lessons" />
-        <Stat n={String(graceStreak(state))} l="day streak" color={C.gold} />
         <Stat n={`${Math.round(lightLevel(state) * 100)}%`} l="light" color={look.color} />
       </View>
 
@@ -56,14 +60,12 @@ export default function Me() {
         </Glass>
       </Pressable>
 
-      <Eyebrow color={C.gold}>{'\n'}Badges</Eyebrow>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
-        {badges.length ? badges.map((l) => (
-          <View key={l.id} style={{ borderWidth: 1, borderColor: 'rgba(255,210,122,0.5)', borderRadius: 14, padding: 10, backgroundColor: 'rgba(255,210,122,0.07)' }}>
-            <Text style={{ fontFamily: F.bodyBold, color: C.gold }}>{l.badge!.name}</Text>
-            <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 12 }}>{l.badge!.ref}</Text>
-          </View>
-        )) : <P muted style={{ fontSize: 14 }}>Finish lessons to earn badges named after people in the Bible.</P>}
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 26 }}>
+        <Eyebrow>Badges</Eyebrow>
+        <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 13 }}>{earned.length} of {BADGES.length}</Text>
+      </View>
+      <View onLayout={(e) => setGridW(e.nativeEvent.layout.width)} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 18, marginTop: 12 }}>
+        {tileW ? BADGES.map((b) => <BadgeTile key={b.lessonId} badge={b} locked={!isDone(state, b.lessonId)} width={tileW} />) : null}
       </View>
 
       <Eyebrow>{'\n'}My Story</Eyebrow>

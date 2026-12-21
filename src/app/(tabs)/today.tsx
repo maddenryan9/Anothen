@@ -3,12 +3,12 @@ import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import { Logo } from '@/components/logo';
-import { PartnerToday } from '@/components/partner-cards';
 import { StepRing } from '@/components/step-ring';
+import { StreakChip } from '@/components/streak';
 import { TodayCards } from '@/components/today-cards';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
-import { currentLesson, graceStreak, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
+import { currentLesson, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK, TAGLINE } from '@/lib/theme';
 
 function greet() {
@@ -36,7 +36,7 @@ export default function Today() {
           <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 20, letterSpacing: 1 }}>ANOTHEN</Text>
         </View>
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Stat label="🔥" value={String(graceStreak(state))} color={C.gold} />
+          <StreakChip />
           <Stat label="✦" value={`${Math.round(light * 100)}%`} color={look.color} />
         </View>
       </View>
@@ -71,9 +71,8 @@ export default function Today() {
         </Glass>
       </Pressable>
 
-      <View style={{ marginTop: 14, gap: 12 }}>
+      <View style={{ marginTop: 14 }}>
         <TodayCards />
-        <PartnerToday />
       </View>
     </Screen>
   );
