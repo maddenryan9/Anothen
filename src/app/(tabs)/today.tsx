@@ -1,13 +1,16 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { GrowingWithCard } from '@/components/circle';
 import { Logo } from '@/components/logo';
 import { StepRing } from '@/components/step-ring';
 import { StreakChip } from '@/components/streak';
 import { TodayCards } from '@/components/today-cards';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
+import { takePendingInvite } from '@/lib/circle';
 import { currentLesson, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK, TAGLINE } from '@/lib/theme';
 
@@ -27,6 +30,11 @@ export default function Today() {
   const allDone = isDone(state, l.id);
   const count = stepsDone(state, l.id);
   const light = lightLevel(state);
+
+  // An invite link opened before the app was set up waits until now.
+  useEffect(() => {
+    takePendingInvite().then((code) => { if (code) router.push({ pathname: '/join/[code]', params: { code } }); });
+  }, []);
 
   return (
     <Screen glow={look.glow} glow2={`rgba(${look.rgb},0.06)`} light={light}>
@@ -71,7 +79,8 @@ export default function Today() {
         </Glass>
       </Pressable>
 
-      <View style={{ marginTop: 14 }}>
+      <View style={{ marginTop: 14, gap: 12 }}>
+        <GrowingWithCard />
         <TodayCards />
       </View>
     </Screen>
