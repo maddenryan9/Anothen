@@ -8,9 +8,12 @@
     "scheme": "anothen",
     "userInterfaceStyle": "dark",
     "ios": {
-      "bundleIdentifier": "app.anothen",
+      "bundleIdentifier": "anothen.app",
       "supportsTablet": true,
-      "icon": "./assets/images/icon.png"
+      "icon": "./assets/images/icon.png",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -47,6 +50,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#010206"
+    "backgroundColor": "#010206",
+    "owner": "rmaddens-team",
+    "extra": {
+      "eas": {
+        "projectId": "689ba74d-d8b8-4547-a12d-b5cdcc34ba57"
+      }
+    }
   }
 }
