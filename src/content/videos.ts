@@ -10,6 +10,8 @@ export const VIDEO_IDS: Record<string, string | null> = {
   adopted: null,
   'turn-around': null,
   'fire-power': null,
+  // Seasons: one short video per day, keyed "<season>-<day>", e.g. 'fire-1' for 21 Days of Fire day 1.
+  'fire-1': null,
 };
 
 function streamBase(lessonId: string): string | null {

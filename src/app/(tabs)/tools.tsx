@@ -1,15 +1,17 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Animated, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { BookIcon, CardsIcon, CrownIcon, HandsIcon, Ripples, Rise, useLoop } from '@/components/tools-ui';
-import { Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
+import { MiniCountdown, SeasonOrb } from '@/components/seasons-ui';
+import { BookIcon, CardsIcon, CrownIcon, HandsIcon, Rise } from '@/components/tools-ui';
+import { Eyebrow, Glass, H1, Screen } from '@/components/ui';
 import { tap } from '@/lib/feel';
 import { useStore } from '@/lib/store';
 import { C, F } from '@/lib/theme';
 import { TOTAL_CHAPTERS } from '@/content/bible';
+import { featured } from '@/content/seasons';
 import { DECLARATIONS } from '@/content/tools';
 import { MASTERED, activePrayers, answeredPrayers, readSet, verseDeck } from '@/lib/tools';
 
@@ -27,31 +29,16 @@ export default function Tools() {
       <Rise><Eyebrow>Tools</Eyebrow></Rise>
       <Rise delay={80}><H1 style={{ marginTop: 6, marginBottom: 16 }}>Equipped to go</H1></Rise>
 
-      <Rise delay={160}>
-        <Pressable onPress={() => { tap(); router.push('/tools/gospel'); }} accessibilityRole="button" accessibilityLabel="Share the gospel">
-          {({ pressed }) => (
-            <View style={{ borderRadius: 26, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,210,122,0.45)', transform: [{ scale: pressed ? 0.985 : 1 }] }}>
-              <LinearGradient colors={['rgba(255,210,122,0.26)', 'rgba(198,255,58,0.08)', 'rgba(1,2,6,0.6)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 20, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-                <View style={{ flex: 1, gap: 6 }}>
-                  <Eyebrow color={C.gold}>Share the gospel</Eyebrow>
-                  <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 25, lineHeight: 30 }}>Show a friend who Jesus is</Text>
-                  <P muted style={{ fontSize: 14, lineHeight: 20 }}>Seven animated swipes, ending with a prayer to receive Jesus. Hand them your phone.</P>
-                  <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
-                    <Pill text={`Shared ${g.shown}×`} />
-                    {g.yes ? <Pill text={`🎉 ${g.yes} said yes`} color={C.gold} /> : null}
-                  </View>
-                </View>
-                <CrossGlow />
-              </LinearGradient>
-            </View>
-          )}
-        </Pressable>
-      </Rise>
+      <Rise delay={160}><SeasonHero /></Rise>
 
       <View style={{ gap: 12, marginTop: 14 }}>
         <Rise delay={240}>
           <ToolCard href="/tools/declarations" color="#ffd27a" title="Who I am in Christ" icon={<CrownIcon c="#ffd27a" />}
             line={`${DECLARATIONS.length} declarations to speak over your life`} />
+        </Rise>
+        <Rise delay={280}>
+          <ToolCard href="/tools/gospel" color={C.gold} title="Share the gospel" icon={<CrossIcon c={C.gold} />}
+            line={`Seven swipes to show a friend who Jesus is${g.shown ? ` · shared ${g.shown}×` : ''}${g.yes ? ` · ${g.yes} said yes 🎉` : ''}`} />
         </Rise>
         <Rise delay={320}>
           <ToolCard href="/tools/prayer" color="#ffb347" title="Prayer list" icon={<HandsIcon c="#ffb347" />}
@@ -82,27 +69,42 @@ export default function Tools() {
   );
 }
 
-function Pill({ text, color = C.mute }: { text: string; color?: string }) {
+// Seasons come first: the one running now, or a live countdown to the next.
+function SeasonHero() {
+  const { state } = useStore();
+  const r = featured();
+  const c = r.season.color;
+  const live = r.status === 'live';
+  const doneToday = state.tools.seasons[r.key]?.done.includes(r.today);
   return (
-    <View style={{ borderRadius: 999, borderWidth: 1, borderColor: C.line, paddingVertical: 4, paddingHorizontal: 10, backgroundColor: 'rgba(0,0,0,0.3)' }}>
-      <Text style={{ fontFamily: F.bodyBold, color, fontSize: 12 }}>{text}</Text>
-    </View>
+    <Pressable onPress={() => { tap(); router.push('/tools/seasons'); }} accessibilityRole="button" accessibilityLabel={`Seasons: ${r.season.title}`}>
+      {({ pressed }) => (
+        <View style={{ borderRadius: 26, overflow: 'hidden', borderWidth: 1, borderColor: c, transform: [{ scale: pressed ? 0.985 : 1 }] }}>
+          <LinearGradient colors={[`rgba(${r.season.rgb},0.26)`, 'rgba(5,11,20,0.7)', 'rgba(1,2,6,0.9)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 20, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+            <View style={{ flex: 1, gap: 4 }}>
+              <Eyebrow color={c}>{live ? 'Seasons · live now' : 'Seasons · next up'}</Eyebrow>
+              <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 25, lineHeight: 30 }}>{r.season.title}</Text>
+              {live ? (
+                <Text style={{ fontFamily: F.bodyBold, color: c, fontSize: 14, marginTop: 4 }}>
+                  Day {r.today} of {r.season.length}{doneToday ? ' · done ✓' : ' · open today →'}
+                </Text>
+              ) : (
+                <View style={{ marginTop: 4 }}>
+                  <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 12 }}>Starts in</Text>
+                  <MiniCountdown to={r.start} color={c} />
+                </View>
+              )}
+            </View>
+            <SeasonOrb color={c} size={88} />
+          </LinearGradient>
+        </View>
+      )}
+    </Pressable>
   );
 }
 
-function CrossGlow() {
-  const pulse = useLoop(2400);
-  return (
-    <View style={{ width: 92, height: 92, alignItems: 'center', justifyContent: 'center' }}>
-      <Ripples color={C.gold} size={92} n={2} ms={2800} />
-      <Animated.View style={{ transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1.08] }) }] }}>
-        <Svg width={44} height={64} viewBox="0 0 44 64">
-          <Path d="M22 4 V60 M6 20 H38" stroke={C.gold} strokeWidth={7} strokeLinecap="round" />
-          <Path d="M22 4 V60 M6 20 H38" stroke="#fff" strokeOpacity={0.6} strokeWidth={2.5} strokeLinecap="round" />
-        </Svg>
-      </Animated.View>
-    </View>
-  );
+function CrossIcon({ c, size = 26 }: { c: string; size?: number }) {
+  return <Svg width={size} height={size} viewBox="0 0 24 24"><Path d="M12 3v18M6 8.5h12" stroke={c} strokeWidth={2.2} strokeLinecap="round" fill="none" /></Svg>;
 }
 
 function ToolCard({ href, color, title, line, icon }: { href: Href; color: string; title: string; line: string; icon: ReactNode }) {
