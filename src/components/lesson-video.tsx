@@ -1,8 +1,9 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { Text, View } from 'react-native';
+import { createElement } from 'react';
+import { Platform, Text, View } from 'react-native';
 
-import { videoUrl } from '@/content/videos';
+import { videoEmbedUrl, videoUrl } from '@/content/videos';
 import { Logo } from '@/components/logo';
 import { C, F } from '@/lib/theme';
 
@@ -13,7 +14,7 @@ export function LessonVideo({ lessonId, hook, color, maxHeight = 520 }: { lesson
   const width = Math.min(maxHeight * (9 / 16), 360);
   return (
     <View style={{ width, aspectRatio: 9 / 16, alignSelf: 'center', borderRadius: 24, overflow: 'hidden', borderWidth: 1, borderColor: C.line }}>
-      {url ? <Player url={url} /> : (
+      {url ? (Platform.OS === 'web' ? <WebPlayer src={videoEmbedUrl(lessonId)!} /> : <Player url={url} />) : (
         <LinearGradient colors={[`${color}33`, '#02060c', '#000']} style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16 }}>
           <Logo size={64} />
           <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 20, textAlign: 'center' }}>{hook.replace(/^"|"\.?$/g, '').replace(/\.?"$/, '')}</Text>
@@ -27,4 +28,15 @@ export function LessonVideo({ lessonId, hook, color, maxHeight = 520 }: { lesson
 function Player({ url }: { url: string }) {
   const player = useVideoPlayer(url, (p) => { p.loop = false; });
   return <VideoView player={player} style={{ flex: 1 }} contentFit="cover" nativeControls allowsPictureInPicture />;
+}
+
+// Web: Cloudflare Stream's own player in an iframe (plays HLS in every browser).
+function WebPlayer({ src }: { src: string }) {
+  return createElement('iframe', {
+    src,
+    title: 'Lesson video',
+    allow: 'accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen',
+    allowFullScreen: true,
+    style: { border: 'none', width: '100%', height: '100%' },
+  });
 }
