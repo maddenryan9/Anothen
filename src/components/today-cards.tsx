@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Animated, Pressable, Text, View } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
+import { Pressable, Text, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 
-import { Burst, Ripples, Rise, useLoop } from '@/components/tools-ui';
+import { Burst, Rise } from '@/components/tools-ui';
 import { Glass } from '@/components/ui';
 import { STAGE_BY_ID, STAGES, memoryOf } from '@/content';
 import { success, tap } from '@/lib/feel';
@@ -14,7 +14,7 @@ import { MASTERED, TAGS, activePrayers, markRead, nextChapter, prayForToday, pra
 
 const TAG_COLOR = Object.fromEntries(TAGS.map((t) => [t.id, t.color]));
 
-// Everything under "Today's step": the day's verse, people, chapter, progress and a nudge to share.
+// Everything under "Today's step": the day's verse, people, chapter and progress.
 export function TodayCards() {
   return (
     <View style={{ gap: 12 }}>
@@ -22,7 +22,6 @@ export function TodayCards() {
       <Rise delay={160}><PrayToday /></Rise>
       <Rise delay={240}><ReadToday /></Rise>
       <Rise delay={320}><Progress /></Rise>
-      <Rise delay={400}><ShareNudge /></Rise>
     </View>
   );
 }
@@ -165,26 +164,5 @@ function Progress() {
         </Text>
       </View>
     </Glass>
-  );
-}
-
-function ShareNudge() {
-  const pulse = useLoop(2400);
-  return (
-    <Pressable onPress={() => { tap(); router.push('/tools/gospel'); }} accessibilityRole="button" accessibilityLabel="Share the gospel">
-      <Glass accent="rgba(255,210,122,0.4)" style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-        <View style={{ width: 52, height: 52, alignItems: 'center', justifyContent: 'center' }}>
-          <Ripples color={C.gold} size={52} n={2} ms={2600} />
-          <Animated.View style={{ transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1.08] }) }] }}>
-            <Svg width={22} height={32} viewBox="0 0 44 64"><Path d="M22 4 V60 M6 20 H38" stroke={C.gold} strokeWidth={7} strokeLinecap="round" /></Svg>
-          </Animated.View>
-        </View>
-        <View style={{ flex: 1 }}>
-          <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 16 }}>Who can you show Jesus to today?</Text>
-          <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>Open the gospel walkthrough and hand them your phone.</Text>
-        </View>
-        <Text style={{ color: C.gold, fontFamily: F.bodyBold, fontSize: 18 }}>→</Text>
-      </Glass>
-    </Pressable>
   );
 }

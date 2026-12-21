@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import { Logo } from '@/components/logo';
-import { PartnerToday } from '@/components/partner-cards';
 import { StepRing } from '@/components/step-ring';
 import { StreakChip } from '@/components/streak';
 import { TodayCards } from '@/components/today-cards';
@@ -72,9 +71,8 @@ export default function Today() {
         </Glass>
       </Pressable>
 
-      <View style={{ marginTop: 14, gap: 12 }}>
+      <View style={{ marginTop: 14 }}>
         <TodayCards />
-        <PartnerToday />
       </View>
     </Screen>
   );
