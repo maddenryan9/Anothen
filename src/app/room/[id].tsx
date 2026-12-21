@@ -1,14 +1,18 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Backdrop, Button, P } from '@/components/ui';
-import { ROOMS, roomOpen, useRoom } from '@/lib/community';
+import { COMMUNITY_ON, ROOMS, roomOpen, useRoom } from '@/lib/community';
 import { useStore } from '@/lib/store';
 import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
 
-export default function RoomScreen() {
+export default function RoomRoute() {
+  return COMMUNITY_ON ? <RoomScreen /> : <Redirect href="/tools" />;
+}
+
+function RoomScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const room = ROOMS.find((r) => r.id === id) ?? ROOMS[0];
   const { state } = useStore();

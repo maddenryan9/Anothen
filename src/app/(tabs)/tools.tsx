@@ -7,6 +7,7 @@ import Svg, { Path } from 'react-native-svg';
 import { MiniCountdown, SeasonOrb } from '@/components/seasons-ui';
 import { BookIcon, CardsIcon, CrownIcon, HandsIcon, Rise } from '@/components/tools-ui';
 import { Eyebrow, Glass, H1, Screen } from '@/components/ui';
+import { COMMUNITY_ON } from '@/lib/community';
 import { tap } from '@/lib/feel';
 import { useStore } from '@/lib/store';
 import { C, F } from '@/lib/theme';
@@ -52,18 +53,20 @@ export default function Tools() {
           <ToolCard href="/tools/reading" color="#7dffa8" title="Bible reading plan" icon={<BookIcon c="#7dffa8" />}
             line={`All 66 books · ${read.toLocaleString()} of ${TOTAL_CHAPTERS.toLocaleString()} chapters`} />
         </Rise>
-        <Rise delay={560}>
-          <Pressable onPress={() => { tap(); router.push('/community'); }}>
-            <Glass style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
-              <Text style={{ fontSize: 20 }}>💬</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 15 }}>Community</Text>
-                <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>Stage rooms and the testimony wall</Text>
-              </View>
-              <Text style={{ color: C.magenta, fontFamily: F.bodyBold }}>→</Text>
-            </Glass>
-          </Pressable>
-        </Rise>
+        {COMMUNITY_ON ? (
+          <Rise delay={560}>
+            <Pressable onPress={() => { tap(); router.push('/community'); }}>
+              <Glass style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 }}>
+                <Text style={{ fontSize: 20 }}>💬</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 15 }}>Community</Text>
+                  <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>Stage rooms and the testimony wall</Text>
+                </View>
+                <Text style={{ color: C.magenta, fontFamily: F.bodyBold }}>→</Text>
+              </Glass>
+            </Pressable>
+          </Rise>
+        ) : null}
       </View>
     </Screen>
   );

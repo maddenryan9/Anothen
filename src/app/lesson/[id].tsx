@@ -9,6 +9,7 @@ import { StepRing } from '@/components/step-ring';
 import { Backdrop, Button, Check, Eyebrow, Field, Glass, H2, P, Serif } from '@/components/ui';
 import { LESSON_BY_ID, LESSONS, STAGE_BY_ID, STAGES, STEPS, TRANSLATION, memoryOf, teachingOf, type Lesson, type Passage, type StepKey } from '@/content';
 import { badgeFor } from '@/lib/badges';
+import { COMMUNITY_ON } from '@/lib/community';
 import { success, tap } from '@/lib/feel';
 import { canComplete, isDone, useStore } from '@/lib/store';
 import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
@@ -360,7 +361,7 @@ function Celebrate({ lesson: l, visible, onClose }: { lesson: Lesson; visible: b
               {badge.ref ? <Text style={{ fontFamily: F.bodySemi, color: C.mute, fontSize: 13 }}>{badge.ref}</Text> : null}
             </View>
           ) : null}
-          {nextStage ? <P muted style={{ textAlign: 'center' }}>{nextStage.land} is now open, and so is its room.</P> : nextLesson ? <P muted style={{ textAlign: 'center' }}>Next up: {nextLesson.title}</P> : null}
+          {nextStage ? <P muted style={{ textAlign: 'center' }}>{nextStage.land} is now open{COMMUNITY_ON ? ', and so is its room' : ''}.</P> : nextLesson ? <P muted style={{ textAlign: 'center' }}>Next up: {nextLesson.title}</P> : null}
           <Button title="Continue" onPress={onClose} style={{ alignSelf: 'stretch', marginTop: 8 }} />
         </Glass>
       </View>
