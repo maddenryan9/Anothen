@@ -150,6 +150,15 @@ form.wait input::placeholder{color:var(--faint)}
 
 section{position:relative;padding:140px 0}
 
+.quizband{padding:120px 0 40px}
+.quizband .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.qcard{padding:30px;border-radius:28px;border:1px solid rgba(198,255,58,.3);background:rgba(5,11,20,.8);box-shadow:0 0 70px -10px rgba(198,255,58,.2)}
+.qcard h3{font:700 24px/1.25 Sora;letter-spacing:-.02em;margin-bottom:20px}
+.qcard a{display:block;padding:16px 20px;margin-top:10px;border-radius:18px;border:1px solid var(--line);text-decoration:none;font-size:17px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s}
+.qcard a:hover,.qcard a:focus-visible{border-color:var(--neon);background:rgba(198,255,58,.08);transform:translateX(4px)}
+.qcard p{margin-top:18px;font-size:14px;color:var(--mute)}
+@media (max-width:900px){.quizband{padding:90px 0 0}.quizband .wrap{grid-template-columns:1fr;gap:34px}.qcard{padding:24px 20px}}
+
 .showcase{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
 .phones{position:relative;height:640px;perspective:1600px}
 .phone{position:absolute;top:50%;left:50%;width:270px;aspect-ratio:406/860;border-radius:44px;padding:10px;
@@ -305,6 +314,25 @@ footer .brand img{width:22px;height:22px}
   <span>Your word is a lamp to my feet.<b>PS 119:105</b></span>
   <span>Come, follow Me.<b>MATT 4:19</b></span>
 </div></div>
+
+<section class="quizband" id="quiz">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Two-minute quiz</div>
+      <h2>Why am I <span class="grad">not growing?</span></h2>
+      <p class="sub">Seven honest questions to find what's most likely in your way, and three steps to take this week. Start with the first one here.</p>
+    </div>
+    <!-- Same first question, in the same order, as QUESTIONS[0] in quiz.html -->
+    <div class="qcard reveal">
+      <h3>When you feel far from God, what's usually going on?</h3>
+      <a href="/quiz#start-1">I messed up, and I feel like He's disappointed in me</a>
+      <a href="/quiz#start-2">Life got full and He got squeezed out</a>
+      <a href="/quiz#start-3">I'm carrying everything by myself</a>
+      <a href="/quiz#start-4">I went back to something I keep going back to</a>
+      <p>This isn't a grade on your faith, and your answers are never saved.</p>
+    </div>
+  </div>
+</section>
 
 <section id="app">
   <div class="wrap showcase">
