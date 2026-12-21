@@ -1,5 +1,6 @@
 import { LESSONS, memoryOf, type Lesson } from '@/content';
 import { CHAPTERS, TOTAL_CHAPTERS, type PlanChapter } from '@/content/bible';
+import { year, type Run } from '@/content/seasons';
 import { currentLesson, isDone, localDay, type AppState, type PrayerItem, type PrayerTag, type ToolsState } from './store';
 
 // ---------- verse memory ----------
@@ -49,6 +50,14 @@ export function paceLabel(pace: number) {
   const q = Math.round((days / 365) * 4) / 4;
   const frac = ({ 0.25: '¼', 0.5: '½', 0.75: '¾' } as Record<number, string>)[q % 1] ?? '';
   return `about ${Math.floor(q)}${frac} years`;
+}
+
+// ---------- seasons ----------
+/** Seasons to show on Today: the joined ones running now, else the next joined one to start. */
+export function joinedSeasons(s: AppState): Run[] {
+  const joined = year().filter((r) => s.tools.seasons[r.key]?.joined);
+  const live = joined.filter((r) => r.status === 'live');
+  return live.length ? live : joined.slice(0, 1);
 }
 
 // ---------- prayer list ----------
