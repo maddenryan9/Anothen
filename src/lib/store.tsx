@@ -164,8 +164,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const p = pending.current;
     pending.current = { progress: new Set(), journal: new Set(), moment: new Set(), profile: false };
     const jobs: PromiseLike<unknown>[] = [];
+    // The people you grow with see your streak and when you were last active (never your answers or journal).
+    const shared = { streak: streakInfo(s).count, streak_day: today(), last_active: new Date().toISOString() };
     if (p.profile) {
-      jobs.push(supabase.from('profiles').update({ display_name: s.name, answers: s.answers, sound_on: s.sound }).eq('id', uid));
+      jobs.push(supabase.from('profiles').update({ display_name: s.name, answers: s.answers, sound_on: s.sound, ...shared }).eq('id', uid));
+    } else if (p.progress.size || p.moment.size) {
+      jobs.push(supabase.from('profiles').update(shared).eq('id', uid));
     }
     if (p.progress.size) {
       jobs.push(supabase.from('lesson_progress').upsert([...p.progress].map((id) => {
@@ -200,7 +204,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const updateTools = useCallback((fn: (t: ToolsState) => void) => {
     setState((s) => { const n = structuredClone(s); fn(n.tools); return n; });
-  }, []);
+    queue('profile'); // keeps the streak your circle sees up to date
+  }, [queue]);
 
   const touchDay = (s: AppState) => { const d = today(); if (!s.activeDays.includes(d)) s.activeDays = [...s.activeDays, d].slice(-400); };
 

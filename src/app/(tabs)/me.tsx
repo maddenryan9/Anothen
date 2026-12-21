@@ -5,7 +5,8 @@ import { Alert, Platform, Pressable, Text, View } from 'react-native';
 import { BadgeTile } from '@/components/badge';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
-import { usePartners } from '@/lib/partners';
+import { FriendAvatar } from '@/components/circle';
+import { MAX_CIRCLE, useCircle } from '@/lib/circle';
 import { BADGES, earnedBadges } from '@/lib/badges';
 import { currentLesson, doneCount, isDone, lightLevel, useStore } from '@/lib/store';
 import { cloudEnabled } from '@/lib/supabase';
@@ -18,7 +19,7 @@ function confirm(msg: string, ok: () => void) {
 
 export default function Me() {
   const { state, session, signOut, resetAll, patchProgress } = useStore();
-  const partners = usePartners();
+  const circle = useCircle();
   const cur = currentLesson(state);
   const look = STAGE_LOOK[cur.stage];
   const earned = earnedBadges(state);
@@ -45,17 +46,22 @@ export default function Me() {
         <Stat n={`${Math.round(lightLevel(state) * 100)}%`} l="light" color={look.color} />
       </View>
 
-      <Pressable onPress={() => router.push('/partner')} style={{ marginTop: 16 }}>
+      <Pressable onPress={() => router.push('/circle')} style={{ marginTop: 16 }}>
         <Glass accent="rgba(255,43,214,0.4)" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ flex: 1, gap: 2 }}>
-            <Eyebrow color={C.magenta}>Discipleship partner</Eyebrow>
+            <Eyebrow color={C.magenta}>Growing with</Eyebrow>
             <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 16 }}>
-              {partners.partner ? `${partners.partner.otherName} walks with you` : 'Invite someone to walk with you'}
+              {circle.friends.length ? circle.friends.map((f) => f.name).join(', ') : 'Invite someone to grow with you'}
             </Text>
-            {partners.disciples.length ? (
-              <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>You walk with {partners.disciples.map((d) => d.name).join(', ')}</Text>
-            ) : null}
+            <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>
+              {circle.friends.length ? `${circle.friends.length} of ${MAX_CIRCLE} · they see your progress, never your journal` : 'You’ll see each other’s progress'}
+            </Text>
           </View>
+          {circle.friends.length ? (
+            <View style={{ flexDirection: 'row' }}>
+              {circle.friends.slice(0, 3).map((f, i) => <View key={f.linkId} style={{ marginLeft: i ? -12 : 0 }}><FriendAvatar f={f} size={34} /></View>)}
+            </View>
+          ) : null}
           <Text style={{ color: C.magenta, fontFamily: F.bodyBold }}>→</Text>
         </Glass>
       </Pressable>
