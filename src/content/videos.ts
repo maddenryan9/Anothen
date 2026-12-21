@@ -6,7 +6,7 @@
 const CUSTOMER_CODE = process.env.EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE || 'yasmvxycgc9209cv';
 export const VIDEO_IDS: Record<string, string | null> = {
   'made-new': '4edec6cfeca9306c93344c0bf4264133',
-  'the-exchange': null,
+  'the-exchange': '9ef4d2510ce98806b9e116bdbc6c84dd', // The Great Trade
   adopted: null,
   'turn-around': null,
   'fire-power': null,
