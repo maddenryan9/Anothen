@@ -1,4 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Animated, Pressable, ScrollView, Text, View } from 'react-native';
 
@@ -12,7 +13,8 @@ const GOLD = '#ffd27a';
 const colorOf = (g: string) => DECLARATION_GROUPS.find((x) => x.id === g)?.color ?? GOLD;
 
 export default function Declarations() {
-  const [group, setGroup] = useState<string | null>(null);
+  const { group: start } = useLocalSearchParams<{ group?: string }>();
+  const [group, setGroup] = useState<string | null>(DECLARATION_GROUPS.some((g) => g.id === start) ? start! : null);
   const [i, setI] = useState(0);
   const [fire, setFire] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
