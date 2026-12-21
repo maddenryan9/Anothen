@@ -294,21 +294,61 @@ export function lightLevel(s: AppState) {
   return Math.min(1, (doneCount(s) + partial) / LESSONS.length);
 }
 
-// Grace streak: one missed day per week is forgiven instead of resetting.
-export function graceStreak(s: AppState) {
+// Grace streak: a missed day is restored instead of resetting the streak.
+// You get one restore, plus one more for every full week of streak.
+export type DayMark = 'lit' | 'restored' | 'off' | 'today';
+export type StreakInfo = {
+  count: number;
+  /** The last 7 days, oldest first, ending today. */
+  week: { day: string; mark: DayMark }[];
+  /** Restores still in hand before a missed day would end the streak. */
+  restoresLeft: number;
+  litToday: boolean;
+  /** Yesterday was missed; doing something today restores it. */
+  restoring: boolean;
+  /** The next streak milestone and how far along you are (0..1). */
+  goal: number;
+  toGoal: number;
+};
+export const STREAK_GOALS = [3, 7, 21, 40, 100, 365];
+
+export function streakInfo(s: AppState): StreakInfo {
   const days = new Set(s.activeDays);
+  const todayKey = localDay();
+  const litToday = days.has(todayKey);
+  // Count as if today is lit, so a missed yesterday shows as "restore it today" instead of 0.
+  days.add(todayKey);
   let streak = 0, graceUsed = 0;
+  const restored = new Set<string>();
   const d = new Date();
-  if (!days.has(localDay(d))) d.setDate(d.getDate() - 1); // today not done yet is fine
   for (let i = 0; i < 400; i++) {
     const k = localDay(d);
     if (days.has(k)) streak++;
-    else if (graceUsed < Math.floor(streak / 7) + 1 && streak > 0) graceUsed++;
+    else if (graceUsed < Math.floor(streak / 7) + 1) { graceUsed++; restored.add(k); }
     else break;
     d.setDate(d.getDate() - 1);
   }
-  return streak;
+  // The last restore before a break bridges nothing; give it back.
+  const oldest = new Date(d); oldest.setDate(oldest.getDate() + 1);
+  if (restored.has(localDay(oldest))) { restored.delete(localDay(oldest)); graceUsed--; }
+  const count = streak - (litToday ? 0 : 1);
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const week: StreakInfo['week'] = [];
+  for (let i = 6; i >= 0; i--) {
+    const x = new Date(); x.setDate(x.getDate() - i);
+    const k = localDay(x);
+    week.push({ day: k, mark: i === 0 ? (litToday ? 'lit' : 'today') : s.activeDays.includes(k) ? 'lit' : restored.has(k) && count > 0 ? 'restored' : 'off' });
+  }
+  const restoresLeft = Math.max(0, Math.floor(streak / 7) + 1 - graceUsed);
+  const goal = STREAK_GOALS.find((g) => g > count) ?? count + 100;
+  const prev = [...STREAK_GOALS].reverse().find((g) => g <= count) ?? 0;
+  return {
+    count, week, restoresLeft, litToday,
+    restoring: !litToday && count > 0 && restored.has(localDay(y)),
+    goal, toGoal: (count - prev) / (goal - prev),
+  };
 }
+export const graceStreak = (s: AppState) => streakInfo(s).count;
 
 export function nextStep(s: AppState, l: Lesson): StepKey {
   return STEPS.find((x) => !s.progress[l.id]?.steps[x.key])?.key ?? 'challenge';

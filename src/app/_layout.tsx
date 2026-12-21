@@ -28,6 +28,7 @@ function Gate() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg }, animation: 'fade' }}>
       <Stack.Screen name="lesson/[id]" options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+      <Stack.Screen name="streak" options={{ presentation: 'modal', animation: 'fade_from_bottom' }} />
       <Stack.Screen name="tools/gospel" options={{ presentation: 'fullScreenModal', animation: 'fade_from_bottom' }} />
     </Stack>
   );

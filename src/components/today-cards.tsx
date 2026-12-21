@@ -7,7 +7,7 @@ import { Burst, Ripples, Rise, useLoop } from '@/components/tools-ui';
 import { Glass } from '@/components/ui';
 import { STAGE_BY_ID, STAGES, memoryOf } from '@/content';
 import { success, tap } from '@/lib/feel';
-import { currentLesson, graceStreak, isDone, useStore } from '@/lib/store';
+import { currentLesson, isDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
 import { PHASES, chapterRef, rangeRef } from '@/content/bible';
 import { MASTERED, TAGS, activePrayers, markRead, nextChapter, prayForToday, prayedToday, todaysChapters } from '@/lib/tools';
@@ -147,7 +147,6 @@ function Progress() {
   const left = stage.lessons.length - done;
   const pct = done / stage.lessons.length;
   const next = STAGES[STAGES.findIndex((s) => s.id === stage.id) + 1];
-  const streak = graceStreak(state);
   const size = 76, r = 31, circ = 2 * Math.PI * r;
   return (
     <Glass style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
@@ -164,7 +163,6 @@ function Progress() {
         <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 16, lineHeight: 22 }}>
           {next ? `${left} ${left === 1 ? 'lesson' : 'lessons'} to ${STAGE_BY_ID[next.id].land}` : `${left} ${left === 1 ? 'lesson' : 'lessons'} to the top`}
         </Text>
-        <Text style={{ fontFamily: F.bodySemi, color: C.gold, fontSize: 13 }}>🔥 {streak}-day streak</Text>
       </View>
     </Glass>
   );
