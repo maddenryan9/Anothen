@@ -69,6 +69,7 @@ export function GrowingWithCard() {
 
   async function invite() {
     setNote('');
+    if (c.needsAccount) { router.push('/signup'); return; }
     try { if ((await c.invite()) === 'copied') setNote('Invite copied. Paste it into a text.'); }
     catch (e) { setNote(e instanceof Error ? e.message : 'Something went wrong.'); }
   }
@@ -82,7 +83,7 @@ export function GrowingWithCard() {
           <View style={{ flex: 1, gap: 3 }}>
             <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 19, lineHeight: 24 }}>Who are you growing with?</Text>
             <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 14, lineHeight: 20 }}>
-              {waiting ? 'Invite sent. When they join, you’ll see each other’s progress here.' : 'Invite a friend to do this together. You’ll see each other’s progress.'}
+              {c.needsAccount ? 'Create a free account, then invite a friend. You’ll see each other’s progress.' : waiting ? 'Invite sent. When they join, you’ll see each other’s progress here.' : 'Invite a friend to do this together. You’ll see each other’s progress.'}
             </Text>
           </View>
         </View>

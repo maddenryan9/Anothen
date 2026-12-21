@@ -17,6 +17,7 @@ export default function CircleScreen() {
   const [busy, setBusy] = useState(false);
 
   async function invite() {
+    if (c.needsAccount) { router.push('/signup'); return; }
     setErr(''); setMsg(''); setBusy(true);
     try { if ((await c.invite()) === 'copied') setMsg('Invite copied. Paste it into a text to your friend.'); }
     catch (e) { setErr(e instanceof Error ? e.message : 'Something went wrong.'); }
@@ -34,14 +35,18 @@ export default function CircleScreen() {
         </P>
       </Rise>
 
-      {!c.live ? (
+      {c.needsAccount ? (
+        <Glass accent="rgba(255,43,214,0.4)" style={{ marginBottom: 14 }}>
+          <P style={{ fontSize: 14 }}>Growing together needs a free account, so your friend can find you. Your progress on this device comes with you.</P>
+        </Glass>
+      ) : !c.live ? (
         <Glass style={{ marginBottom: 14 }}>
           <P muted style={{ fontSize: 13 }}>Preview: accounts aren’t switched on yet, so invites use a sample code and friends are sample people.</P>
         </Glass>
       ) : null}
 
       <Rise delay={80}>
-        <Button kind="magenta" title={c.full ? `You’re growing with ${MAX_CIRCLE}` : 'Invite someone'} disabled={c.full} loading={busy} onPress={invite} />
+        <Button kind="magenta" title={c.full ? `You’re growing with ${MAX_CIRCLE}` : c.needsAccount ? 'Create an account to invite' : 'Invite someone'} disabled={c.full} loading={busy} onPress={invite} />
         {msg ? <Text style={{ fontFamily: F.bodySemi, color: C.mint, marginTop: 10 }}>{msg}</Text> : null}
         {err ? <Text style={{ fontFamily: F.bodySemi, color: C.danger, marginTop: 10 }}>{err}</Text> : null}
       </Rise>

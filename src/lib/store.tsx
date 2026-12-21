@@ -87,6 +87,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [syncedFor, setSyncedFor] = useState<string | null>(null);
   const stateRef = useRef(state);
+  const flushRef = useRef<() => Promise<void>>(async () => {});
+  // Debounced write-through to Supabase.
+  const pending = useRef<{ progress: Set<string>; journal: Set<string>; moment: Set<string>; profile: boolean }>({
+    progress: new Set(), journal: new Set(), moment: new Set(), profile: false,
+  });
   useEffect(() => { stateRef.current = state; }, [state]);
 
   // Load local copy first so the app opens instantly, even offline.
@@ -125,6 +130,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         supabase.from('journal_entries').select('*').eq('user_id', uid),
         supabase.from('daily_moments').select('*').eq('user_id', uid).order('day', { ascending: false }).limit(60),
       ]);
+      // A brand-new account on a device that already has progress: send that progress up.
+      const local = stateRef.current;
+      const cloudEmpty = !(prof.data?.answers && Object.keys(prof.data.answers).length) && !(prog.data ?? []).length;
+      if (cloudEmpty && local.onboarded) {
+        pending.current.profile = true;
+        Object.keys(local.progress).forEach((id) => pending.current.progress.add(id));
+        Object.keys(local.journal).forEach((id) => pending.current.journal.add(id));
+        Object.keys(local.moments).forEach((d) => pending.current.moment.add(d));
+      }
       setState((s) => {
         const n = { ...s, email: session.user.email ?? s.email };
         if (prof.data) {
@@ -151,13 +165,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return { ...n, progress, journal, moments, activeDays };
       });
       setSyncedFor(uid);
+      if (cloudEmpty && local.onboarded) setTimeout(() => flushRef.current(), 0);
     })();
   }, [session]);
 
-  // Debounced write-through to Supabase.
-  const pending = useRef<{ progress: Set<string>; journal: Set<string>; moment: Set<string>; profile: boolean }>({
-    progress: new Set(), journal: new Set(), moment: new Set(), profile: false,
-  });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flush = useCallback(async () => {
     if (!supabase || !session) return;
@@ -191,6 +202,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
     await Promise.all(jobs);
   }, [session]);
+  useEffect(() => { flushRef.current = flush; }, [flush]);
   const queue = useCallback((kind: 'progress' | 'journal' | 'moment' | 'profile', id?: string) => {
     if (!supabase) return;
     if (kind === 'profile') pending.current.profile = true;
