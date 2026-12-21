@@ -107,7 +107,7 @@ for line in lines:
 
 assert len(lessons) == 25, len(lessons)
 for l in lessons:
-    assert len(l["quiz"]) == 7, (l["title"], len(l["quiz"]))
+    assert len(l["quiz"]) == 5, (l["title"], len(l["quiz"]))
     assert l["prayer"] and l["memory"]["text"] and len(l["challenge"]["options"]) == 3, l["title"]
 json.dump({"stages": stages, "lessons": lessons}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(f"{len(stages)} stages, {len(lessons)} lessons -> {out}")
