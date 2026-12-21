@@ -29,7 +29,9 @@ export type ToolsState = {
   pace: number; // chapters a day: 1, 2 or 3
   readLog: Record<string, number>; // yyyy-mm-dd -> chapters read that day
   gospel: { shown: number; yes: number };
+  seasons: Record<string, SeasonProgress>; // 'fire-2027' -> joined + days done
 };
+export type SeasonProgress = { joined?: string; done: number[] };
 
 export type AppState = {
   name: string;
@@ -49,7 +51,7 @@ const fresh = (): AppState => ({
   name: '', email: '', answers: {}, onboarded: false, progress: {}, journal: {}, activeDays: [], moments: {}, sound: true,
   tools: freshTools(),
 });
-export const freshTools = (): ToolsState => ({ prayers: [], verses: {}, reading: {}, pace: 1, readLog: {}, gospel: { shown: 0, yes: 0 } });
+export const freshTools = (): ToolsState => ({ prayers: [], verses: {}, reading: {}, pace: 1, readLog: {}, gospel: { shown: 0, yes: 0 }, seasons: {} });
 const emptyProgress = (): LessonProgress => ({ steps: {}, quiz: {}, challenge: {} });
 // The person's local calendar day, yyyy-mm-dd.
 export function localDay(d = new Date()) {
