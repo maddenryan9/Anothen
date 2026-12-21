@@ -7,8 +7,15 @@
 <meta name="description" content="Made new. Now live new. Anothen is a discipleship app that walks you from new believer to disciple-maker, one short lesson at a time.">
 <meta name="theme-color" content="#010206">
 <meta property="og:title" content="Anothen: New Creation in Christ">
-<meta property="og:description" content="Made new. Now live new. Join the waitlist.">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="The discipleship app that walks you from new believer to disciple-maker, one five-minute video lesson at a time. Join the waitlist.">
+<link rel="canonical" href="https://www.anothen.app/">
+<meta property="og:url" content="https://www.anothen.app/">
+<meta property="og:site_name" content="Anothen">
+<meta property="og:image" content="https://www.anothen.app/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anothen, the discipleship app. Made new. Now live new.">
+<meta name="twitter:image" content="https://www.anothen.app/og-share.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -48,7 +55,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .brand img{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(198,255,58,.5))}
 .navcta{font:600 14px Sora;text-decoration:none;padding:10px 18px;border-radius:999px;color:#061006;background:linear-gradient(100deg,var(--n1),#5cf77a);box-shadow:0 0 20px rgba(198,255,58,.3)}
 
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:104px 24px 80px;overflow:hidden}
+.hero-grid{width:100%;max-width:1160px;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;text-align:left}
+.hero-media{display:flex;flex-direction:column;align-items:center;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font:700 11px Manrope;letter-spacing:.2em;text-transform:uppercase;color:var(--neon);padding:8px 14px;border:1px solid rgba(198,255,58,.3);border-radius:999px;background:rgba(198,255,58,.06);margin-bottom:22px;opacity:0;animation:up .8s .5s forwards}
+.pill i{width:4px;height:4px;border-radius:50%;background:var(--neon);box-shadow:0 0 6px var(--neon)}
+.pill span:last-child{color:var(--mute)}
+.mark{display:block}
+@media (max-width:440px){.pill i,.pill span:last-child{display:none}}
+.lede{font-size:19px;line-height:1.55;color:#c9dbd6;max-width:500px;margin-top:22px;opacity:0;animation:up 1s 1.9s forwards}
 .beam{position:absolute;top:-10%;left:50%;width:min(900px,140vw);height:120%;transform:translateX(-50%);pointer-events:none;z-index:-1;
   background:
     radial-gradient(18% 60% at 50% 0%,rgba(242,255,61,.35),transparent 70%),
@@ -63,7 +78,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .rings i:nth-child(3){width:820px;height:820px;animation-delay:-5.2s}
 @keyframes ring{to{transform:translate(-50%,-50%) rotate(360deg)}}
 
-.mark{width:104px;height:104px;margin-bottom:22px;overflow:visible;filter:drop-shadow(0 0 18px rgba(198,255,58,.55)) drop-shadow(0 0 60px rgba(34,245,154,.3))}
+.mark{width:64px;height:64px;margin-bottom:18px;overflow:visible;filter:drop-shadow(0 0 18px rgba(198,255,58,.55)) drop-shadow(0 0 60px rgba(34,245,154,.3))}
 .mark path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards}
 .mark path:nth-child(2){animation-delay:.5s}
 .mark path:nth-child(3){animation-delay:1s}
@@ -71,30 +86,30 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .mark-wrap{animation:float 6s 2.6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 
-.holo{position:relative;width:min(230px,56vw);height:min(250px,60vw);margin:14px auto -10px;opacity:0;animation:up 1.2s 1.6s forwards}
+.holo{position:relative;width:min(200px,48vw);height:min(218px,52vw);margin:0 auto 14px;opacity:0;animation:up 1.2s 1.6s forwards}
 .holo canvas{position:absolute;inset:0;width:100%;height:100%}
 .holo:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(1,2,6,.35) 2px 3px)}
 .holo .cap{position:absolute;left:0;right:0;bottom:-4px;font:700 10px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--neon);opacity:.75;text-shadow:0 0 10px rgba(198,255,58,.6)}
 @keyframes pulse{50%{opacity:.25}}
 
-h1{font:800 clamp(44px,8.6vw,118px)/.96 Sora;letter-spacing:-.045em;max-width:1100px}
+h1{font:800 clamp(44px,6.2vw,92px)/.96 Sora;letter-spacing:-.045em;max-width:1100px}
 h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotateX(-40deg);filter:blur(10px);animation:word .9s cubic-bezier(.2,.7,.2,1) forwards}
 h1 .line2 .w{background:linear-gradient(100deg,var(--n1),var(--n2) 50%,var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent;animation-name:word2}
 @keyframes word{to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes word2{to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 30px rgba(198,255,58,.35))}}
-.hero .verse{font:italic 400 clamp(17px,2vw,21px) Literata;color:var(--mute);margin-top:30px;max-width:640px;opacity:0;animation:up 1s 2.2s forwards}
+.hero .verse{font:italic 400 16px Literata;color:var(--mute);margin-top:20px;max-width:520px;opacity:0;animation:up 1s 2.2s forwards}
 .hero .verse b{font:700 12px Manrope;font-style:normal;letter-spacing:.2em;color:var(--neon);margin-left:8px}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.hero .fade{opacity:0;animation:up 1s 2.5s forwards;width:100%}
-.intro{position:relative;max-width:640px;margin:34px auto 0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;
+.hero .fade{opacity:0;animation:up 1s 2.2s forwards;width:100%}
+.intro{position:relative;width:100%;max-width:560px;margin:0 auto;aspect-ratio:16/9;opacity:0;animation:up 1s 2.4s forwards;border-radius:22px;overflow:hidden;background:#000;
   box-shadow:0 0 0 1px rgba(198,255,58,.35),0 0 50px rgba(198,255,58,.18),0 30px 80px rgba(0,0,0,.6)}
 .intro video{display:block;width:100%;height:100%;object-fit:cover}
-.intro .snd{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
+.intro .snd{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border:0;border-radius:999px;cursor:pointer;white-space:nowrap;
   font:700 14px Manrope;color:#04110a;background:linear-gradient(100deg,var(--n1),#5cf77a);box-shadow:0 0 34px rgba(198,255,58,.55);transition:transform .15s,opacity .3s}
-.intro .snd:hover{transform:translate(-50%,-50%) scale(1.05)}
+.intro .snd:hover{transform:scale(1.05)}
 .intro .snd svg{width:22px;height:22px;fill:#04110a}
 .intro.live .snd{opacity:0;pointer-events:none}
-@media (max-width:480px){.intro{border-radius:16px;margin-top:26px}.intro .snd{font-size:13px;padding:10px 16px 10px 12px}}
+@media (max-width:480px){.intro{border-radius:16px}.intro .snd{left:10px;top:10px;font-size:12px;padding:8px 14px 8px 10px}.intro .snd svg{width:18px;height:18px}}
 .scroll-cue{position:absolute;bottom:26px;left:50%;margin-left:-12px;width:24px;height:38px;border:1.5px solid rgba(198,255,58,.35);border-radius:14px;opacity:0;animation:up 1s 3.2s forwards}
 .scroll-cue:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:var(--neon);animation:cue 1.8s infinite}
 @keyframes cue{60%{transform:translateY(12px);opacity:0}}
@@ -116,6 +131,14 @@ form.wait input::placeholder{color:var(--faint)}
 .formnote{font-size:13px;color:var(--faint);margin-top:14px;min-height:20px}
 .formnote.ok{color:var(--neon)}.formnote.err{color:#ff8a9a}
 .hp{position:absolute;left:-9999px}
+.hero form.wait{margin:30px 0 0}
+@media (max-width:900px){
+  .hero{padding-top:96px}
+  .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero-copy .mark{width:52px;height:52px;margin:0 auto 14px}
+  .lede{margin-left:auto;margin-right:auto;font-size:17px}
+  .hero form.wait{margin:26px auto 0}
+}
 @media (max-width:480px){form.wait{flex-direction:column;border-radius:26px}form.wait input{padding:14px 16px;text-align:center}}
 
 .marquee{border-block:1px solid rgba(198,255,58,.1);background:rgba(198,255,58,.02);overflow:hidden;padding:22px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
@@ -175,11 +198,11 @@ section{position:relative;padding:140px 0}
 .lessons i{font:600 13px Manrope;font-style:normal;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}
 @media (max-width:900px){
   .climb-inner{grid-template-columns:1fr;gap:0}
-  .climb-sticky{height:auto;top:72px;z-index:2;background:linear-gradient(var(--bg) 75%,transparent);padding:16px 0 30px;flex-direction:row;align-items:center;gap:20px}
+  .climb-sticky{height:auto;top:72px;z-index:2;background:linear-gradient(var(--bg) 88%,transparent);padding:16px 0 18px;flex-direction:row;align-items:center;gap:20px}
   .climb-sticky .kicker,.climb-sticky h2{display:none}
   .mountain{width:110px;margin:0;flex:none}
   .alt{font-size:54px}
-  .stages{padding:6vh 0 20vh}.stage{min-height:62vh}
+  .stages{padding:6vh 0 20vh}.stage{min-height:62vh;padding-top:24px}
 }
 
 .steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:56px}
@@ -239,7 +262,9 @@ footer .brand img{width:22px;height:22px}
   <div class="beam"></div><div class="halo"></div>
   <div class="rings"><i></i><i></i><i></i></div>
 
-  <div class="mark-wrap">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="mark-wrap">
     <svg class="mark" viewBox="0 0 512 512" role="img" aria-label="Anothen logo">
       <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="70" y1="40" x2="442" y2="472"><stop offset="0" stop-color="#f2ff3d"/><stop offset=".5" stop-color="#a8ff3e"/><stop offset="1" stop-color="#22f59a"/></linearGradient></defs>
       <g fill="none" stroke="url(#g)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
@@ -249,24 +274,26 @@ footer .brand img{width:22px;height:22px}
       </g>
     </svg>
   </div>
-
-  <h1 id="h1"><span class="line1">Made new.</span><br><span class="line2">Now live new.</span></h1>
-
-  <div class="holo" aria-hidden="true"><canvas id="holo"></canvas><div class="cap" id="holocap">Old self</div></div>
-
-  <p class="verse">"Truly, truly, I tell you, no one can see the kingdom of God unless he is born again."<b>JOHN 3:3</b></p>
-
-  <div class="fade">
-    <div class="intro" id="intro">
-      <video id="introVid" src="/video/intro.mp4" poster="/video/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Ryan introduces Anothen"></video>
-      <button class="snd" type="button" id="introSnd"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch with sound</button>
-    </div>
-    <form class="wait" id="join" novalidate>
+      <div class="pill"><span>The discipleship app</span><i></i><span>iPhone, Android &amp; web</span></div>
+      <h1 id="h1"><span class="line1">Made new.</span><br><span class="line2">Now live new.</span></h1>
+      <p class="lede">Anothen is an app that walks you from new believer to disciple-maker, one five-minute video lesson at a time.</p>
+      <div class="fade">
+        <form class="wait" id="join" novalidate>
       <input type="email" name="email_address" placeholder="Enter your email" autocomplete="email" required aria-label="Email address">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Get early access</button>
     </form>
-    <p class="formnote" aria-live="polite">Be first in when the Garden opens. No spam, ever.</p>
+        <p class="formnote" aria-live="polite">Be first in when the Garden opens. No spam, ever.</p>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="holo" aria-hidden="true"><canvas id="holo"></canvas><div class="cap" id="holocap">Old self</div></div>
+      <div class="intro" id="intro">
+        <video id="introVid" src="/video/intro.mp4" poster="/video/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Ryan introduces Anothen"></video>
+        <button class="snd" type="button" id="introSnd"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch with sound</button>
+      </div>
+      <p class="verse">"Truly, truly, I tell you, no one can see the kingdom of God unless he is born again."<b>JOHN 3:3</b></p>
+    </div>
   </div>
   <div class="scroll-cue" aria-hidden="true"></div>
 </header>
@@ -289,11 +316,11 @@ footer .brand img{width:22px;height:22px}
     <div class="reveal">
       <div class="kicker">The app</div>
       <h2>Not another reading plan you <span class="grad">quit by Thursday.</span></h2>
-      <p class="sub">A clear path, one step a day, and people walking it with you.</p>
+      <p class="sub">A clear path from your first day in Christ to making disciples yourself, one step a day.</p>
       <div class="feats">
         <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></svg></div><div><h3>Five-minute video lessons</h3><p>Vertical teachings on who you are in Christ, made for your phone.</p></div></div>
         <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div><div><h3>Scripture that sticks</h3><p>Read the passage, then lock in a memory verse with fill-in-the-blanks.</p></div></div>
-        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h3>A partner and a community</h3><p>Someone praying for you, and a room for every stage of the climb.</p></div></div>
+        <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 20L9 7l4 7 3-4 6 10z"/><path d="M9 3v4"/></svg></div><div><h3>Your climb, mapped</h3><p>A 3D mountain shows where you are, how far you've come and what's next.</p></div></div>
         <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg></div><div><h3>Real-world challenges</h3><p>Every lesson ends with a step you take out there, not just in here.</p></div></div>
       </div>
     </div>
