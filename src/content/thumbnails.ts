@@ -4,4 +4,5 @@ import type { ImageSourcePropType } from 'react-native';
 // frame of the video. Add a line here after generating a new one.
 export const THUMBNAILS: Record<string, ImageSourcePropType> = {
   'made-new': require('../../assets/thumbnails/made-new.jpg'),
+  'the-exchange': require('../../assets/thumbnails/the-exchange.jpg'),
 };
