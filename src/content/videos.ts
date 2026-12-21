@@ -14,6 +14,12 @@ export const VIDEO_IDS: Record<string, string | null> = {
   'fire-1': null,
 };
 
+// Video lengths in seconds, used for the lesson time on Today. Add one with each new id.
+export const VIDEO_SECONDS: Record<string, number> = {
+  'made-new': 282,
+  'the-exchange': 237,
+};
+
 function streamBase(lessonId: string): string | null {
   const id = VIDEO_IDS[lessonId];
   if (!id || !CUSTOMER_CODE) return null;

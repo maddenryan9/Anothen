@@ -1,0 +1,30 @@
+// One line on what each lesson is about, shown on Today before the lesson starts.
+// The fuller "big idea" stays inside the lesson. Kept out of lessons.json because
+// tools/import_guide.py regenerates that file.
+export const ABOUT: Record<string, string> = {
+  'made-new': 'Who you became when you received Jesus, and why baptism comes next.',
+  'the-exchange': 'What Jesus took on the cross, and what He gave you in return.',
+  adopted: 'You are God’s son or daughter, and He is a loving Father.',
+  'turn-around': 'How to turn back to God every day, and forgive like He does.',
+  'fire-power': 'How Jesus fills you with the Holy Spirit and power to be His witness.',
+  'daily-bread': 'How to make God’s Word your daily food and final authority.',
+  'look-at-jesus': 'Want to know what the Father is like? Look at Jesus.',
+  'truth-wins': 'How to believe what God says when your feelings say otherwise.',
+  'open-line': 'How to talk to your Father about everything, and praise Him before the answer.',
+  'the-table': 'Why you need a church family, and what you bring to the table.',
+  'love-walk': 'How God’s love in you moves you toward people.',
+  'the-circle': 'No one grows alone. Find your circle and your Barnabas.',
+  'free-indeed': 'How to take hold of the freedom Jesus already won for you.',
+  'renewed-mind': 'How to think like the new person you already are.',
+  'seated-with-him': 'How to use the authority Jesus gave you.',
+  'faith-speaks': 'How faith grows by hearing God’s Word, and then speaks.',
+  'led-by-the-spirit': 'How to hear God’s voice and follow His Spirit.',
+  'no-condemnation': 'Why you are right with God because of Jesus, not your performance.',
+  'pure-path': 'Holiness isn’t a list of rules. It’s living as who you are now.',
+  gifted: 'The gifts the Holy Spirit gives you to build up others.',
+  'the-narrow-road': 'What following Jesus costs, and why He is worth it.',
+  'summit-story': 'Look back at how far God has brought you, and tell the story.',
+  'go-light': 'How to share Jesus with the people already around you.',
+  'healing-hands': 'How to pray for the sick the way Jesus sent us to.',
+  'pass-it-on': 'How to make disciples who make disciples.',
+};

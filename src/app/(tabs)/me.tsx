@@ -4,11 +4,11 @@ import { Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import { BadgeTile } from '@/components/badge';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
-import { LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
+import { LESSONS, LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
 import { FriendAvatar } from '@/components/circle';
 import { MAX_CIRCLE, useCircle } from '@/lib/circle';
 import { BADGES, earnedBadges } from '@/lib/badges';
-import { currentLesson, doneCount, isDone, lightLevel, useStore } from '@/lib/store';
+import { currentLesson, doneCount, isDone, useStore } from '@/lib/store';
 import { cloudEnabled } from '@/lib/supabase';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
 
@@ -41,9 +41,8 @@ export default function Me() {
         </View>
       </View>
 
-      <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Stat n={String(doneCount(state))} l="lessons" />
-        <Stat n={`${Math.round(lightLevel(state) * 100)}%`} l="light" color={look.color} />
+      <View style={{ flexDirection: 'row' }}>
+        <Stat n={`${doneCount(state)} of ${LESSONS.length}`} l="lessons complete" />
       </View>
 
       <Pressable onPress={() => router.push('/circle')} style={{ marginTop: 16 }}>
