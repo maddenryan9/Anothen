@@ -5,7 +5,7 @@
 // EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE overrides it.
 const CUSTOMER_CODE = process.env.EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE || 'yasmvxycgc9209cv';
 export const VIDEO_IDS: Record<string, string | null> = {
-  'made-new': 'd0f890e5f10e0dc5f201fa06292e3c79',
+  'made-new': '4edec6cfeca9306c93344c0bf4264133',
   'the-exchange': null,
   adopted: null,
   'turn-around': null,
