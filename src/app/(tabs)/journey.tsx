@@ -1,113 +1,92 @@
-import { router } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, Text, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { router, useIsFocused } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Modal, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HoloMap, type Label, type MapHandle } from '@/components/holo-map';
+import { MountainMap, type MapHandle, type MapView } from '@/components/mountain-map';
 import { StepRing } from '@/components/step-ring';
-import { Button, Eyebrow, Glass, P } from '@/components/ui';
+import { Button, Glass, P } from '@/components/ui';
 import { LESSONS, LESSON_BY_ID, STAGES, STEPS, cap, type Lesson } from '@/content';
-import { tap } from '@/lib/feel';
-import { currentLesson, isDone, lessonOpen, lightLevel, nextStep, stageOpen, stepsDone, useStore } from '@/lib/store';
 import { badgeFor } from '@/lib/badges';
+import { tap } from '@/lib/feel';
+import { currentLesson, isDone, lessonOpen, nextStep, stageOpen, stepsDone, useStore } from '@/lib/store';
 import { C, F, MAX_W, STAGE_LOOK } from '@/lib/theme';
 
-// The holographic mountain: the Garden at the base, then the Vineyard, the
-// Ridge, the Summit and the Beacon at the very top. Drag to turn it, pinch
-// or use +/- to zoom, tap a lesson to preview it.
+// The mountain: the Garden at the shore, then the Vineyard, the Ridge, the
+// Summit and the Beacon at the very top. It opens on where you are. Drag to
+// look around, pinch to zoom, tap a checkpoint to preview its lesson.
+
+const PIN_W = 180;
 
 export default function Journey() {
   const { state } = useStore();
+  const focused = useIsFocused();
   const [peek, setPeek] = useState<Lesson | null>(null);
-  const [labels, setLabels] = useState<Label[]>([]);
-  const [focusStage, setFocusStage] = useState(0);
-  const map = useRef<MapHandle>(null);
   const cur = currentLesson(state);
   const curIdx = LESSONS.findIndex((l) => l.id === cur.id);
-  const allDone = isDone(state, cur.id);
-  const light = lightLevel(state);
-  const look = STAGE_LOOK[cur.stage];
+  const [view, setView] = useState<MapView>({ stage: STAGES.findIndex((s) => s.id === cur.stage), near: true, home: true });
+  const map = useRef<MapHandle>(null);
+  const [pin] = useState(() => new Animated.ValueXY({ x: -999, y: -999 }));
+  const [pinOpacity] = useState(() => new Animated.Value(0));
 
-  const mapState = useMemo(() => ({
-    done: LESSONS.map((l) => isDone(state, l.id)),
-    current: allDone ? LESSONS.length - 1 : curIdx,
-    stageOpen: STAGES.map((s) => stageOpen(state, s.id)),
-    light,
-  }), [state, curIdx, allDone, light]);
+  // Only a finished lesson changes the mountain, not every step inside one.
+  const doneKey = LESSONS.map((l) => (isDone(state, l.id) ? 1 : 0)).join('');
+  const progress = useMemo(() => {
+    const done = [...doneKey].map((x) => x === '1');
+    const isOpen = (si: number) => si === 0 || STAGES[si - 1].lessons.every((id) => done[LESSONS.findIndex((l) => l.id === id)]);
+    return { done, current: curIdx, stageOpen: STAGES.map((_, si) => isOpen(si)) };
+  }, [doneKey, curIdx]);
 
-  const onTapNode = useCallback((i: number) => { tap(); setPeek(LESSONS[i]); }, []);
-  const onLabels = useCallback((ls: Label[], fs: number) => {
-    setLabels(ls);
-    setFocusStage(fs);
-  }, []);
+  const openLesson = useCallback((i: number) => { tap(); map.current?.flyToLesson(i); setPeek(LESSONS[i]); }, []);
 
-  const fs = STAGES[Math.max(0, Math.min(STAGES.length - 1, focusStage))];
+  const fs = STAGES[view.stage];
   const fsOpen = stageOpen(state, fs.id);
-  const fsPrev = STAGES[STAGES.indexOf(fs) - 1];
+  const fsPrev = STAGES[view.stage - 1];
+  const fsDone = fs.lessons.filter((id) => isDone(state, id)).length;
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#010206' }}>
-      <HoloMap state={mapState} onTapNode={onTapNode} onLabels={onLabels} handle={map} />
+    <View style={{ flex: 1, backgroundColor: '#5f9fd8' }}>
+      <MountainMap progress={progress} active={focused} sheet={!!peek} onTapLesson={openLesson} onView={setView} pin={pin} pinOpacity={pinOpacity} handle={map} />
 
-      {/* lesson labels that follow the mountain as it turns */}
-      <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 }}>
-        {labels.map((lb) => {
-          const l = LESSONS[lb.i];
-          const done = mapState.done[lb.i];
-          const here = lb.i === mapState.current && !allDone;
-          const open = lessonOpen(state, l);
-          const sl = STAGE_LOOK[l.stage];
-          if (!lb.front && !here) return null;
-          return (
-            <View key={l.id} style={{ position: 'absolute', left: lb.x + 16, top: lb.y - 18, opacity: lb.front ? 1 : 0.45, maxWidth: 150 }}>
-              <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: here ? 15 : 13, color: open || done ? C.ink : C.faint, textShadowColor: '#000', textShadowRadius: 6 }}>{l.title}</Text>
-              <Text style={{ fontFamily: F.bodySemi, fontSize: 11, color: here ? sl.color : l.milestone || l.finale ? C.gold : C.mute, textShadowColor: '#000', textShadowRadius: 6 }}>
-                {here ? 'You are here' : done ? 'Complete' : l.milestone ? 'Milestone' : l.finale ? 'Stage finale' : open ? `Lesson ${l.num}` : 'Locked'}
-              </Text>
-            </View>
-          );
-        })}
-      </View>
+      {/* the one label on the map: where you are */}
+      <Animated.View pointerEvents="none" style={{ position: 'absolute', left: -PIN_W / 2, top: 34, width: PIN_W, alignItems: 'center', opacity: pinOpacity, transform: pin.getTranslateTransform() }}>
+        <View style={{ backgroundColor: 'rgba(4,16,30,0.82)', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, alignItems: 'center' }}>
+          <Text style={{ fontFamily: F.bodyBold, fontSize: 11, color: C.gold }}>You are here</Text>
+          <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 14, color: '#fff' }}>{cur.title}</Text>
+        </View>
+      </Animated.View>
 
+      <LinearGradient pointerEvents="none" colors={['rgba(6,26,52,0.55)', 'rgba(6,26,52,0.3)', 'rgba(6,26,52,0)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 210 }} />
       <SafeAreaView edges={['top']} pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
-        <View pointerEvents="box-none" style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 8 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Eyebrow color={look.color}>Your climb</Eyebrow>
-          </View>
-          <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
+        <View pointerEvents="box-none" style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 10 }}>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
             {STAGES.map((s, si) => {
+              const on = si === view.stage;
               const open = stageOpen(state, s.id);
-              const sl = STAGE_LOOK[s.id];
-              const on = si === focusStage;
               return (
-                <Pressable key={s.id} onPress={() => { tap(); map.current?.flyToStage(si); }}
-                  style={{ flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 999, borderWidth: 1, opacity: open ? 1 : 0.6, borderColor: on ? sl.color : C.line, backgroundColor: on ? `rgba(${sl.rgb},0.14)` : 'rgba(4,10,18,0.7)' }}>
-                  <Text numberOfLines={1} style={{ fontFamily: F.bodyBold, fontSize: 11, color: open ? sl.color : C.faint }}>{s.land.replace('The ', '')}</Text>
+                <Pressable key={s.id} onPress={() => { tap(); map.current?.flyToStage(si); }} accessibilityRole="button" accessibilityLabel={`${s.land}${open ? '' : ', not open yet'}`}
+                  hitSlop={{ top: 8, bottom: 8 }}
+                  style={{ flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 999, backgroundColor: on ? STAGE_LOOK[s.id].color : 'rgba(4,16,30,0.55)' }}>
+                  <Text numberOfLines={1} style={{ fontFamily: F.bodyBold, fontSize: 11.5, color: on ? '#06203a' : open ? '#fff' : 'rgba(255,255,255,0.72)' }}>{s.land.replace('The ', '')}</Text>
                 </Pressable>
               );
             })}
           </View>
-          <View pointerEvents="none" style={{ marginTop: 14 }}>
-            <Text style={{ fontFamily: F.displayHeavy, fontSize: 22, color: STAGE_LOOK[fs.id].color, textShadowColor: '#000', textShadowRadius: 8 }}>{fs.land}</Text>
-            <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: C.mute }}>{fs.name} · {fs.when}</Text>
-            {!fsOpen && fsPrev ? (
-              <Text style={{ fontFamily: F.bodySemi, fontSize: 12, color: C.mute, marginTop: 2 }}>☁ Fog clears after {LESSON_BY_ID[fsPrev.lessons.at(-1) ?? '']?.title}</Text>
-            ) : null}
+          <View pointerEvents="none" style={{ marginTop: 12 }}>
+            <Text style={{ fontFamily: F.displayHeavy, fontSize: 24, color: '#fff', textShadowColor: 'rgba(4,20,40,0.6)', textShadowRadius: 8 }}>{fs.land}</Text>
+            <Text style={{ fontFamily: F.bodySemi, fontSize: 13, color: '#fff', textShadowColor: 'rgba(4,20,40,0.8)', textShadowRadius: 6 }}>
+              {fsOpen ? `${fs.name} · ${fsDone} of ${fs.lessons.length} lessons` : `Mist clears after ${LESSON_BY_ID[fsPrev?.lessons.at(-1) ?? '']?.title}`}
+            </Text>
           </View>
         </View>
       </SafeAreaView>
 
-      {/* zoom and find me */}
-      <View pointerEvents="box-none" style={{ position: 'absolute', right: 14, bottom: 120, gap: 8, alignItems: 'flex-end' }}>
-        <MapBtn label="+" onPress={() => map.current?.zoom(-0.45)} />
-        <MapBtn label="−" onPress={() => map.current?.zoom(0.6)} />
-        <Pressable onPress={() => { tap(); map.current?.overview(); }}
-          style={{ paddingHorizontal: 14, height: 40, borderRadius: 20, justifyContent: 'center', borderWidth: 1, borderColor: 'rgba(190,255,150,0.25)', backgroundColor: 'rgba(4,10,18,0.8)' }}>
-          <Text style={{ fontFamily: F.bodyBold, fontSize: 13, color: C.ink }}>⛰ Whole mountain</Text>
-        </Pressable>
-        <Pressable onPress={() => { tap(); map.current?.findMe(); }}
-          style={{ paddingHorizontal: 14, height: 40, borderRadius: 20, justifyContent: 'center', borderWidth: 1, borderColor: look.color, backgroundColor: `rgba(${look.rgb},0.16)` }}>
-          <Text style={{ fontFamily: F.bodyBold, fontSize: 13, color: look.color }}>◎ Find me</Text>
+      {/* one button: step back to see it all, or come back to where you are */}
+      <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: 112, alignItems: 'center' }}>
+        <Pressable accessibilityRole="button" onPress={() => { tap(); if (view.home) map.current?.overview(); else map.current?.findMe(); }}
+          style={{ paddingHorizontal: 18, height: 44, borderRadius: 22, justifyContent: 'center', backgroundColor: 'rgba(4,16,30,0.82)' }}>
+          <Text style={{ fontFamily: F.bodyBold, fontSize: 14, color: '#fff' }}>{view.home ? 'See the whole mountain' : 'Back to where I am'}</Text>
         </Pressable>
       </View>
 
@@ -116,18 +95,14 @@ export default function Journey() {
   );
 }
 
-function MapBtn({ label, onPress }: { label: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={() => { tap(); onPress(); }} accessibilityLabel={label === '+' ? 'Zoom in' : 'Zoom out'}
-      style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: C.line, backgroundColor: 'rgba(4,10,18,0.8)' }}>
-      <Text style={{ fontFamily: F.bodyBold, fontSize: 20, color: C.ink }}>{label}</Text>
-    </Pressable>
-  );
-}
-
-// Preview card shown when a lesson on the map is tapped.
+// Lesson preview that slides up when a checkpoint is tapped.
 function Peek({ lesson: l, onClose }: { lesson: Lesson | null; onClose: () => void }) {
   const { state, progressOf } = useStore();
+  const [slide] = useState(() => new Animated.Value(0));
+  useEffect(() => {
+    slide.setValue(0);
+    if (l) Animated.spring(slide, { toValue: 1, useNativeDriver: true, speed: 14, bounciness: 4 }).start();
+  }, [l, slide]);
   if (!l) return null;
   const sl = STAGE_LOOK[l.stage];
   const done = isDone(state, l.id);
@@ -140,8 +115,9 @@ function Peek({ lesson: l, onClose }: { lesson: Lesson | null; onClose: () => vo
     : `Finish ${currentLesson(state).title} first.`;
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' }}>
-        <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', padding: 14, paddingBottom: 28 }}>
+      <Pressable onPress={onClose} style={{ flex: 1, backgroundColor: 'rgba(4,16,30,0.28)', justifyContent: 'flex-end' }}>
+        <Animated.View style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', transform: [{ translateY: slide.interpolate({ inputRange: [0, 1], outputRange: [360, 0] }) }] }}>
+        <Pressable onPress={() => {}} style={{ padding: 14, paddingBottom: 28 }}>
           <Glass accent={l.milestone || l.finale ? C.gold : sl.color} style={{ backgroundColor: 'rgba(4,10,18,0.97)', gap: 10 }}>
             <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
               <StepRing done={done ? Object.fromEntries(STEPS.map((x) => [x.key, true])) : progressOf(l.id).steps} color={sl.color} size={60} />
@@ -165,6 +141,7 @@ function Peek({ lesson: l, onClose }: { lesson: Lesson | null; onClose: () => vo
             )}
           </Glass>
         </Pressable>
+        </Animated.View>
       </Pressable>
     </Modal>
   );
