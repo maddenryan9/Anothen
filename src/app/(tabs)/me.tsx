@@ -4,11 +4,11 @@ import { Alert, Platform, Pressable, Text, View } from 'react-native';
 
 import { BadgeTile } from '@/components/badge';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
-import { LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
+import { LESSONS, LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
 import { FriendAvatar } from '@/components/circle';
 import { MAX_CIRCLE, useCircle } from '@/lib/circle';
 import { BADGES, earnedBadges } from '@/lib/badges';
-import { currentLesson, doneCount, isDone, lightLevel, useStore } from '@/lib/store';
+import { currentLesson, doneCount, isDone, useStore } from '@/lib/store';
 import { cloudEnabled } from '@/lib/supabase';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
 
@@ -41,9 +41,8 @@ export default function Me() {
         </View>
       </View>
 
-      <View style={{ flexDirection: 'row', gap: 10 }}>
-        <Stat n={String(doneCount(state))} l="lessons" />
-        <Stat n={`${Math.round(lightLevel(state) * 100)}%`} l="light" color={look.color} />
+      <View style={{ flexDirection: 'row' }}>
+        <Stat n={`${doneCount(state)} of ${LESSONS.length}`} l="lessons complete" />
       </View>
 
       <Pressable onPress={() => router.push('/circle')} style={{ marginTop: 16 }}>
@@ -88,8 +87,14 @@ export default function Me() {
       <Eyebrow color={C.mute}>{'\n'}Account</Eyebrow>
       <Glass style={{ gap: 10, marginTop: 8 }}>
         <P muted style={{ fontSize: 14 }}>
-          {session ? `Signed in as ${session.user.email}. Progress syncs to your account.` : cloudEnabled ? 'Not signed in. Progress is saved on this device.' : 'Progress is saved on this device.'}
+          {session ? `Signed in as ${session.user.email}. Progress syncs to your account.` : cloudEnabled ? 'Progress is saved on this device. Create a free account to back it up and grow with friends.' : 'Progress is saved on this device.'}
         </P>
+        {!session && cloudEnabled ? (
+          <>
+            <Button small title="Create a free account" onPress={() => router.push('/signup')} />
+            <Button kind="ghost" small title="Sign in" onPress={() => router.push({ pathname: '/signup', params: { mode: 'signin' } })} />
+          </>
+        ) : null}
         {session ? <Button kind="ghost" small title="Sign out" onPress={async () => { await signOut(); router.replace('/welcome'); }} /> : null}
         {!session ? <Button kind="ghost" small title="Start over" onPress={() => confirm('Erase all progress on this device?', async () => { await resetAll(); router.replace('/welcome'); })} /> : null}
       </Glass>

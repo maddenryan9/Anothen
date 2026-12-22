@@ -9,18 +9,20 @@ import { STAGE_BY_ID, STAGES, memoryOf } from '@/content';
 import { success, tap } from '@/lib/feel';
 import { currentLesson, isDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
-import { PHASES, chapterRef, rangeRef } from '@/content/bible';
-import { MASTERED, TAGS, activePrayers, markRead, nextChapter, prayForToday, prayedToday, todaysChapters } from '@/lib/tools';
+import { longDate, type Run } from '@/content/seasons';
+import { MASTERED, TAGS, activePrayers, joinedSeasons, prayForToday, prayedToday } from '@/lib/tools';
 
 const TAG_COLOR = Object.fromEntries(TAGS.map((t) => [t.id, t.color]));
 
-// Everything under "Today's step": the day's verse, people, chapter and progress.
+// Everything under "Today's step": the day's verse, people, a joined season's
+// reading and progress.
 export function TodayCards() {
+  const { state } = useStore();
   return (
     <View style={{ gap: 12 }}>
       <Rise delay={80}><VerseOfDay /></Rise>
       <Rise delay={160}><PrayToday /></Rise>
-      <Rise delay={240}><ReadToday /></Rise>
+      {joinedSeasons(state).map((run) => <Rise key={run.key} delay={240}><SeasonToday run={run} /></Rise>)}
       <Rise delay={320}><Progress /></Rise>
     </View>
   );
@@ -105,35 +107,31 @@ function PrayToday() {
   );
 }
 
-function ReadToday() {
-  const { state, updateTools } = useStore();
-  const GREEN = '#7dffa8';
-  const [fire, setFire] = useState(0);
-  const today = todaysChapters(state);
-  const next = nextChapter(state);
-  const done = !today.length;
-  const pace = state.tools.pace;
-  const check = () => {
-    success();
-    setFire((f) => f + 1);
-    updateTools((t) => markRead(t, today.map((c) => c.i)));
+// The season you joined in Tools: today's reading, or the start date before it begins.
+function SeasonToday({ run: r }: { run: Run }) {
+  const { state } = useStore();
+  const { season } = r;
+  const live = r.status === 'live';
+  const day = season.days.find((d) => d.n === (live ? r.today : 1));
+  const done = live && !!state.tools.seasons[r.key]?.done.includes(r.today);
+  const open = () => {
+    tap();
+    if (live && day) router.push({ pathname: '/tools/season-day', params: { id: season.id, n: String(r.today) } });
+    else router.push({ pathname: '/tools/season/[id]', params: { id: season.id } });
   };
   return (
-    <Glass accent="rgba(125,255,168,0.35)" style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-      <Pressable style={{ flex: 1, gap: 3 }} onPress={() => { tap(); router.push({ pathname: '/tools/read', params: { ch: String(today[0]?.i ?? next.i) } }); }}>
-        <Label color={GREEN}>{`Today’s reading · ${pace} a day`}</Label>
-        <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 19 }}>{done ? 'Done for today ✓' : rangeRef(today)}</Text>
-        <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>{done ? `Next up: ${chapterRef(next)}` : `${PHASES[today[0].phase].title} · tap to read`}</Text>
-      </Pressable>
-      <Pressable onPress={check} disabled={done} accessibilityRole="checkbox" accessibilityState={{ checked: done }} accessibilityLabel="Mark today’s reading done">
-        <View style={{ width: 50, height: 50, alignItems: 'center', justifyContent: 'center' }}>
-          <Burst fire={fire} color={GREEN} size={100} />
-          <View style={{ width: 44, height: 44, borderRadius: 14, borderWidth: 1.5, borderColor: GREEN, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? GREEN : 'transparent' }}>
-            <Text style={{ fontFamily: F.bodyBold, color: done ? C.bg : GREEN, fontSize: 20 }}>{done ? '✓' : ''}</Text>
-          </View>
+    <Pressable onPress={open} accessibilityRole="button">
+      <Glass accent={`rgba(${season.rgb},0.4)`} style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+        <View style={{ flex: 1, gap: 3 }}>
+          <Label color={season.color}>{live ? `${season.title} · Day ${r.today} of ${season.length}` : season.title}</Label>
+          <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 19 }}>{live ? day?.reading.ref ?? `Day ${r.today}` : `Starts ${longDate(r.start)}`}</Text>
+          <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>
+            {done ? 'Done for today' : live ? `${day ? `${day.title} · ` : ''}tap to read` : 'You’re in. Your daily reading will show here.'}
+          </Text>
         </View>
-      </Pressable>
-    </Glass>
+        <Text style={{ fontFamily: F.bodyBold, color: season.color, fontSize: 20 }}>{done ? '✓' : '→'}</Text>
+      </Glass>
+    </Pressable>
   );
 }
 

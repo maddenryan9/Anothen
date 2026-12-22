@@ -138,3 +138,6 @@ export function BookIcon({ c, size = 26 }: { c: string; size?: number }) {
 export function CrownIcon({ c, size = 26 }: { c: string; size?: number }) {
   return <Svg width={size} height={size} viewBox="0 0 24 24"><Path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8zM5 21h14" {...ip(c)} /></Svg>;
 }
+export function HeartIcon({ c, size = 26 }: { c: string; size?: number }) {
+  return <Svg width={size} height={size} viewBox="0 0 24 24"><Path d="M12 20.5S3.5 15.5 3.5 9.2A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.5 2.8c0 6.3-8.5 11.3-8.5 11.3z" {...ip(c)} /></Svg>;
+}

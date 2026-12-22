@@ -5,7 +5,7 @@ import { Platform, Share } from 'react-native';
 
 import { LESSONS, LESSON_BY_ID, STEPS, type Lesson } from '@/content';
 import { localDay, useStore } from './store';
-import { supabase } from './supabase';
+import { appUrl, supabase } from './supabase';
 
 // "Who are you growing with?"
 // Two people agree to grow together, and from then on each sees the other's progress:
@@ -36,11 +36,7 @@ export const SHARED = ['Which lesson you’re on and your step', 'Your stage on 
 export const PRIVATE = ['Your journal and My Story', 'Your prayers and prayer list', 'Your quiz answers and verse practice'];
 
 // ---------- link + message ----------
-const APP_URL = process.env.EXPO_PUBLIC_APP_URL ?? 'https://anothen-app.vercel.app';
-export function inviteLink(code: string) {
-  const base = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.origin : APP_URL;
-  return `${base}/join/${code}`;
-}
+export const inviteLink = (code: string) => `${appUrl()}/join/${code}`;
 export const prettyCode = (c: string) => (c.length === 8 ? `${c.slice(0, 4)}-${c.slice(4)}` : c);
 export const cleanCode = (c: string) => c.toUpperCase().replace(/[^A-Z0-9]/g, '');
 
@@ -141,6 +137,9 @@ export function useCircle() {
         invites: (inv.data ?? []).map((r) => ({ code: r.code, at: r.created_at })),
         cheers: (ch.data ?? []).map((r) => ({ id: r.id, fromName: r.from_name || 'A friend', body: r.body, at: r.created_at })),
       }));
+    } else if (supabase) {
+      // Accounts are on but nobody is signed in: nothing to show until they make one.
+      set(() => ({ loaded: true, friends: [], invites: [], cheers: [] }));
     } else {
       const raw = await AsyncStorage.getItem(DEMO_KEY).catch(() => null);
       const saved = raw ? JSON.parse(raw) : {};
@@ -235,7 +234,7 @@ export function useCircle() {
   }, [live]);
 
   return {
-    live, ...d, full: d.friends.length >= MAX_CIRCLE,
+    live, needsAccount: !!supabase && !uid, ...d, full: d.friends.length >= MAX_CIRCLE,
     load, invite, createInvite, cancelInvite, peek, accept, previewAccepted, remove, cheer, seeCheer,
   };
 }
