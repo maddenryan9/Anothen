@@ -2,11 +2,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 
-// Anothen uses its own Supabase project. Put the project URL and anon (publishable)
-// key in .env as EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.
-// Without them the app runs in "on this device" mode and keeps progress locally.
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
-const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+// Anothen's own Supabase project (Ryan's personal account). The URL and publishable key
+// are public by design: Row Level Security protects the data. Env vars override them;
+// set EXPO_PUBLIC_SUPABASE_URL to "off" to run in "on this device" mode with no accounts.
+const envUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const url = envUrl === 'off' ? undefined : envUrl || 'https://xzrelpyikjtmmrbpcagg.supabase.co';
+const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_dpZkA-GFpBaQe5qHAg08Rw_5lc2nJWa';
+
+/** Where the web app lives: email links and invite links open here. */
+export function appUrl() {
+  if (Platform.OS === 'web' && typeof window !== 'undefined') return window.location.origin;
+  return process.env.EXPO_PUBLIC_APP_URL ?? 'https://anothen-app.vercel.app';
+}
 
 const isServer = Platform.OS === 'web' && typeof window === 'undefined';
 

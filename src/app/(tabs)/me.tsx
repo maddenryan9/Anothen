@@ -88,8 +88,14 @@ export default function Me() {
       <Eyebrow color={C.mute}>{'\n'}Account</Eyebrow>
       <Glass style={{ gap: 10, marginTop: 8 }}>
         <P muted style={{ fontSize: 14 }}>
-          {session ? `Signed in as ${session.user.email}. Progress syncs to your account.` : cloudEnabled ? 'Not signed in. Progress is saved on this device.' : 'Progress is saved on this device.'}
+          {session ? `Signed in as ${session.user.email}. Progress syncs to your account.` : cloudEnabled ? 'Progress is saved on this device. Create a free account to back it up and grow with friends.' : 'Progress is saved on this device.'}
         </P>
+        {!session && cloudEnabled ? (
+          <>
+            <Button small title="Create a free account" onPress={() => router.push('/signup')} />
+            <Button kind="ghost" small title="Sign in" onPress={() => router.push({ pathname: '/signup', params: { mode: 'signin' } })} />
+          </>
+        ) : null}
         {session ? <Button kind="ghost" small title="Sign out" onPress={async () => { await signOut(); router.replace('/welcome'); }} /> : null}
         {!session ? <Button kind="ghost" small title="Start over" onPress={() => confirm('Erase all progress on this device?', async () => { await resetAll(); router.replace('/welcome'); })} /> : null}
       </Glass>

@@ -41,7 +41,7 @@ export default function Join() {
   async function startNew(signIn = false) {
     await savePendingInvite(code);
     if (signIn) router.replace({ pathname: '/signup', params: { mode: 'signin' } });
-    else router.replace(state.name ? '/quiz' : '/welcome');
+    else router.replace(state.onboarded ? '/signup' : state.name ? '/quiz' : '/welcome');
   }
 
   const home = () => router.replace('/today');

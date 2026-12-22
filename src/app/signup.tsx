@@ -4,14 +4,16 @@ import { Text, View } from 'react-native';
 
 import { Button, Eyebrow, Field, Glass, H2, P, Screen } from '@/components/ui';
 import { useStore } from '@/lib/store';
-import { supabase } from '@/lib/supabase';
+import { appUrl, supabase } from '@/lib/supabase';
 import { C, F } from '@/lib/theme';
 
 export default function Signup() {
   const params = useLocalSearchParams<{ mode?: string }>();
   const [mode, setMode] = useState<'signup' | 'signin'>(params.mode === 'signin' ? 'signin' : 'signup');
-  const { update } = useStore();
-  const [name, setName] = useState('');
+  const { state, update } = useStore();
+  // Someone already using the app on this device is adding an account: keep their progress, skip the quiz.
+  const upgrading = state.onboarded;
+  const [name, setName] = useState(state.name);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -25,26 +27,28 @@ export default function Signup() {
       if (!email.includes('@') || password.length < 8) return setErr('Enter your email and a password of at least 8 characters.');
       setBusy(true);
       const res = mode === 'signup'
-        ? await supabase.auth.signUp({ email: email.trim(), password, options: { data: { display_name: name.trim() } } })
+        ? await supabase.auth.signUp({ email: email.trim(), password, options: { data: { display_name: name.trim() }, emailRedirectTo: appUrl() } })
         : await supabase.auth.signInWithPassword({ email: email.trim(), password });
       setBusy(false);
       if (res.error) return setErr(res.error.message);
       if (mode === 'signup' && !res.data.session) {
-        setInfo('Check your email to confirm your account, then sign in.');
+        if (upgrading) update((s) => { s.name = name.trim(); s.email = email.trim(); });
+        setInfo('Check your email and tap the link to confirm your account, then sign in here.');
         setMode('signin');
         return;
       }
       if (mode === 'signin') { router.replace('/'); return; }
     }
     update((s) => { s.name = name.trim(); s.email = email.trim(); });
-    router.replace('/quiz');
+    router.replace(upgrading ? '/today' : '/quiz');
   }
 
   return (
     <Screen edges={['top', 'bottom']}>
       <Glass style={{ marginTop: 40, gap: 16 }}>
-        <Eyebrow>{mode === 'signup' ? 'Step 1 of 3' : 'Welcome back'}</Eyebrow>
+        <Eyebrow>{mode === 'signin' ? 'Welcome back' : upgrading ? 'Free account' : 'Step 1 of 3'}</Eyebrow>
         <H2>{mode === 'signup' ? 'Create your Anothen account' : 'Sign in to Anothen'}</H2>
+        {mode === 'signup' && upgrading ? <P muted style={{ fontSize: 14 }}>Back up your progress and grow with friends. Everything you’ve done on this device comes with you.</P> : null}
         {mode === 'signup' ? <Field label="First name" value={name} onChangeText={setName} placeholder="Your name" autoComplete="given-name" /> : null}
         {supabase ? (
           <>
