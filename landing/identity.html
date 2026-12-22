@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What lie are you believing about yourself? A quiz from Anothen</title>
+<meta name="claude:search" content="A three-minute Christian identity quiz. A person answers twelve questions, sees which of six lies they have been believing about themselves and the truth that answers it, then gets seven days of verses, a step and a prayer. Dark page with a neon figure made of light.">
+<meta name="description" content="Twelve honest questions to find the lie you've been believing about yourself, and the truth of who you are in Christ.">
+<meta name="theme-color" content="#010206">
+<meta property="og:title" content="What lie are you believing about yourself?">
+<meta property="og:description" content="Twelve honest questions. Find the lie, then the truth of who you are in Christ.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.anothen.app/identity">
+<meta property="og:site_name" content="Anothen">
+<meta property="og:image" content="https://www.anothen.app/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.anothen.app/identity">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@500;600;700&family=Literata:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#010206;--ink:#eef9f3;--soft:#c9dbd6;--mute:#93a9a6;--neon:#c6ff3a;--n1:#f2ff3d;--n2:#a8ff3e;--n3:#22f59a;--line:rgba(198,255,58,.18)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+h1:focus,h2:focus{outline:0}
+.grad{background:linear-gradient(100deg,var(--n1),var(--n2) 45%,var(--n3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font:700 15px Sora,sans-serif;letter-spacing:.3em;text-decoration:none}
+.brand img{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(198,255,58,.5))}
+#count{font:600 14px Sora,sans-serif;color:var(--mute)}
+
+.stage{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;min-height:calc(100svh - 126px);padding-bottom:24px}
+.figure{align-self:stretch;position:relative;min-height:480px}
+.figure canvas{position:absolute;inset:0;width:100%;height:100%}
+
+h1{font:800 clamp(38px,5.4vw,72px)/1 Sora,sans-serif;letter-spacing:-.045em}
+h2{font:700 clamp(26px,3.4vw,42px)/1.14 Sora,sans-serif;letter-spacing:-.03em}
+.lede{font-size:19px;color:var(--soft);max-width:500px;margin:22px 0 30px}
+.fine{font-size:14px;color:var(--mute);margin-top:18px;max-width:500px}
+.btn{border:0;font:700 16px Sora,sans-serif;color:#061006;padding:17px 28px;border-radius:999px;white-space:nowrap;background:linear-gradient(100deg,var(--n1),#5cf77a);box-shadow:0 0 28px rgba(198,255,58,.4);transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 44px rgba(198,255,58,.6)}
+.btn[disabled]{opacity:.6}
+.opts{display:grid;gap:12px;margin-top:28px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:block;width:100%;text-align:left;min-height:60px;padding:16px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(8,18,20,.8);font-size:17px;line-height:1.4;transition:border-color .2s,background .2s,transform .2s}
+@media (hover:hover){.opt:hover{border-color:var(--neon);background:rgba(198,255,58,.08);transform:translateX(4px)}}
+.opt.on{border-color:var(--neon);background:rgba(198,255,58,.16)}
+.under{display:flex;justify-content:space-between;gap:16px;margin-top:16px;min-height:44px}
+.link{background:none;border:0;color:var(--mute);font-size:15px;min-height:44px;text-decoration:underline;text-decoration-color:rgba(147,169,166,.4);text-underline-offset:4px}
+.link:hover{color:var(--ink)}
+.in{animation:in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+.lead{font-size:16px;color:var(--mute);margin-bottom:10px}
+.lie{font:700 clamp(24px,3vw,36px)/1.2 Sora,sans-serif;letter-spacing:-.02em;color:var(--soft);margin-bottom:26px}
+.lie:focus{outline:0}
+.lie span{background:linear-gradient(#ff6b7d,#ff6b7d) 0 58%/100% 3px no-repeat;animation:strike .7s .5s both}
+@keyframes strike{from{background-size:0 3px}}
+#gate h2,#result h1{padding-bottom:.1em;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.04em}
+.tease{font-size:19px;color:var(--soft);margin-top:18px;max-width:560px}
+.box{margin-top:28px;padding:24px;border-radius:24px;border:1px solid var(--line);background:rgba(8,18,20,.85);max-width:600px}
+.box h3{font:700 20px/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.box p{color:var(--mute);font-size:15px;margin-top:6px}
+form{display:flex;gap:8px;margin-top:16px}
+form input{flex:1;font:500 16px Manrope,sans-serif;color:var(--ink);background:#02060a;border:1px solid var(--line);border-radius:999px;padding:0 20px;min-height:52px}
+form input::placeholder{color:#7d918e}
+.hp{position:absolute;left:-9999px}
+#note{min-height:22px;font-size:14px}#note.err{color:#ff8a9a}
+
+#result{max-width:820px;padding:48px 24px 88px}
+#result .tease{max-width:640px}
+.why{margin-top:26px;color:var(--soft);font-size:18px;max-width:660px}
+blockquote{margin:44px 0;font:400 clamp(24px,3.4vw,36px)/1.32 Literata,serif;letter-spacing:-.01em}
+blockquote cite{display:block;margin-top:14px;font:700 15px Manrope,sans-serif;color:var(--neon)}
+#result h2{font-size:28px;margin-top:52px}
+.steps{list-style:none;margin-top:10px}
+.steps li{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps b small{display:block;font:500 14px/1.4 Manrope,sans-serif;color:var(--mute)}
+.steps b{font:600 17px/1.55 Sora,sans-serif;color:var(--neon)}
+.steps span{color:var(--soft)}
+.heard{list-style:none;margin-top:16px;display:grid;gap:14px;max-width:660px}
+.heard li{display:grid;gap:2px}
+.heard small{font-size:14px;color:var(--mute)}
+.heard span{font:italic 400 21px/1.4 Literata,serif}
+.body{margin-top:12px;color:var(--soft);font-size:18px;max-width:660px}
+.pray{margin-top:14px;font:italic 400 20px/1.65 Literata,serif;color:var(--ink);max-width:680px}
+.second{margin-top:52px;color:var(--soft);max-width:660px}
+.next{margin-top:52px;padding:30px;border-radius:26px;color:#061006;background:linear-gradient(100deg,var(--n1),var(--n2) 50%,var(--n3))}
+#result .next h2{margin:0;font-size:26px;line-height:1.2}
+.next p{margin-top:8px;font-weight:600;max-width:600px}
+.acts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:28px}
+.care{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.care a{color:var(--ink)}
+footer{color:var(--mute);font-size:13px;padding:0 24px 32px;text-align:center}
+
+@media (max-width:900px){
+  nav .wrap{height:60px}
+  .stage{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0;padding-bottom:32px}
+  .figure{align-self:auto;flex:none;min-height:0;height:170px}
+  body[data-view=intro] .figure{height:min(33svh,270px)}
+  body[data-view=gate] .figure{height:110px}
+  .lie{margin-bottom:16px}
+  .lede{font-size:17px;margin:16px 0 22px}
+}
+@media (max-width:560px){
+  .opts{gap:10px;margin-top:20px}.opts.two{gap:8px}
+  .opts.two .opt{padding:12px 14px;font-size:15px}
+  form{flex-direction:column}
+  .steps li{grid-template-columns:1fr;gap:4px}
+  #result{padding-top:24px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="intro">
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" alt="">ANOTHEN</a>
+  <span id="count" aria-live="polite"></span>
+</div></nav>
+
+<main>
+<div class="wrap stage" id="stage">
+  <div class="figure" aria-hidden="true"><canvas id="body"></canvas></div>
+
+  <section id="intro">
+    <h1>What lie are you believing <span class="grad">about yourself?</span></h1>
+    <p class="lede">Most of us carry one. It sounds like our own voice, so we never think to question it. Answer twelve honest questions to find yours, and hear what God says about you instead.</p>
+    <button class="btn" id="start" type="button">Start the quiz</button>
+    <p class="fine">Takes about three minutes. Go with your first answer, not the one you know is right. This isn't a grade on your faith, and your answers never leave this page.</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <h2 id="q" tabindex="-1"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="under">
+      <button class="link" id="back" type="button">Back</button>
+      <button class="link" id="skip" type="button">None of these is me</button>
+    </div>
+  </section>
+
+  <section id="gate" hidden>
+    <p class="lead">The lie you may be believing:</p>
+    <p class="lie" id="glie" tabindex="-1"></p>
+    <p class="lead">The truth in Christ:</p>
+    <h2 class="grad" id="gtruth"></h2>
+    <p class="tease" id="gtease"></p>
+    <div class="box">
+      <h3>Get your full result</h3>
+      <p>See where this lie shows up in your answers, how it works on you, seven days of truth to speak over it, and a prayer.</p>
+      <form id="form" novalidate>
+        <input type="email" id="email" name="email_address" placeholder="Enter your email" autocomplete="email" required aria-label="Email address">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn" type="submit">Show me</button>
+      </form>
+      <p id="note" aria-live="polite">You'll also join the Anothen waitlist. We only save your email, never your answers.</p>
+    </div>
+    <div class="under"><button class="link" id="gback" type="button">Back</button></div>
+  </section>
+</div>
+
+<article class="wrap" id="result" hidden></article>
+</main>
+<footer>&copy; <span id="yr"></span> Anothen. Scripture quotations from the Berean Standard Bible (BSB).</footer>
+
+<script>
+// Same waitlist as index.html: a Kit form plus the "waitlist" table in Anothen's Supabase.
+const KIT_FORM_ID = "10357893";
+const SUPABASE_URL = "https://xzrelpyikjtmmrbpcagg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_dpZkA-GFpBaQe5qHAg08Rw_5lc2nJWa";
+// Signups are only sent from the real site, so previews never add test emails to the list.
+const LIVE = /(^|\.)anothen\.app$/.test(location.hostname);
+
+const LIES = {
+  past: {
+    lie: 'My past is who I am', truth: 'You are a new creation.',
+    tease: 'You believe God forgives. You\'re just not sure the old you is really gone.',
+    works: 'This lie takes something you did, or something done to you, and turns it into your name. Then it brings that name up every time God invites you into something new. So you stay near the back, hoping no one looks too closely.',
+    real: 'When you put your faith in Jesus, the old you was crucified with Him and a new you was raised. God didn\'t clean up the old version. He made you new. Your past can explain some of your scars, but it doesn\'t get to name you anymore.',
+    verse: 'Therefore if anyone is in Christ, he is a new creation. The old has passed away. Behold, the new has come!', ref: '2 Corinthians 5:17',
+    days: [['Romans 6:4', 'I was buried and raised with Christ. I walk in a new life.'], ['Psalm 103:12', 'God has removed my sins as far as the east is from the west.'], ['1 Corinthians 6:11', 'That\'s what I was. I am washed, set apart and made right with God.'], ['Isaiah 43:18-19', 'God is doing a new thing in me, and I won\'t live in the old one.'], ['Colossians 1:13-14', 'I\'ve been rescued from darkness. I belong to Jesus\' kingdom.'], ['Galatians 2:20', 'Christ lives in me. I live by faith in the One who loves me.'], ['2 Corinthians 5:17', 'I am a new creation. The old has passed away.']],
+    step: 'Write down the name your past has been calling you. Cross it out, write "new creation" over it, and tell one believer you trust what you crossed out.',
+    pray: 'Father, I\'ve been letting my past tell me who I am. Today I agree with You instead. Thank You that the old me died with Jesus and that You raised me to a new life. I let go of the names I\'ve been carrying, and I receive the name You gave me. Holy Spirit, when the old voice speaks, remind me whose I am. In Jesus\' name, amen.',
+    lesson: 'Made New'
+  },
+  earn: {
+    lie: 'I have to earn God\'s love', truth: 'You are loved before you do a thing.',
+    tease: 'You say grace is free, but you still live like there\'s a bill coming.',
+    works: 'This lie keeps you busy. On good days you feel close to God, and on bad days you feel like you owe Him. You serve, you try, you promise more, and rest feels like something you haven\'t earned yet. It turns a Father into a boss.',
+    real: 'God loved you when you had nothing to offer. Jesus took your sin and gave you His righteousness, and He said, "It is finished." There\'s nothing left for you to pay. You don\'t work for His love. You work from it.',
+    verse: 'For it is by grace you have been saved through faith, and this not from yourselves; it is the gift of God, not by works, so that no one can boast.', ref: 'Ephesians 2:8-9',
+    days: [['Romans 5:8', 'God loved me while I was still a sinner. He won\'t stop now.'], ['2 Corinthians 5:21', 'In Christ I have become the righteousness of God.'], ['John 19:30', 'It is finished. I have nothing left to pay.'], ['Titus 3:5', 'God saved me because of His mercy, not my good record.'], ['Romans 5:1', 'I have peace with God through Jesus.'], ['Matthew 11:28', 'I can come to Jesus tired, and He gives me rest.'], ['Ephesians 2:8-9', 'I am saved by grace. It\'s a gift, and I receive it.']],
+    step: 'Spend fifteen minutes with God this week without doing anything for Him. No list and no catching up. Just sit there and let Him love you.',
+    pray: 'Father, I\'m tired of trying to earn what You already gave me. Thank You that Jesus paid for all of it, and that You loved me before I did one good thing. I lay down my striving and I receive Your grace. Teach me to rest in You, and let everything I do come from Your love and not from fear. In Jesus\' name, amen.',
+    lesson: 'The Great Trade'
+  },
+  unwanted: {
+    lie: 'I\'m not really wanted', truth: 'You are chosen, and you are His.',
+    tease: 'You know God loves everybody. You\'re just not sure He\'d pick you.',
+    works: 'This lie watches for proof. An unanswered text, a full table, a prayer that\'s taking a while, and it says, "See?" So you pull back before anyone can leave, and you end up keeping God at arm\'s length too.',
+    real: 'God didn\'t end up with you. He chose you before the world was made, and He adopted you as His own son or daughter. You aren\'t a guest in His house hoping to be asked back. You\'re family, and He is glad you\'re His.',
+    verse: 'For you did not receive a spirit of slavery that returns you to fear, but you received the Spirit of sonship, by whom we cry, “Abba! Father!”', ref: 'Romans 8:15',
+    days: [['1 John 3:1', 'I am a child of God. That is what I am.'], ['Ephesians 1:4-5', 'God chose me before the world was made.'], ['Isaiah 43:1', 'God calls me by name. I am His.'], ['Zephaniah 3:17', 'God rejoices over me with singing.'], ['John 15:16', 'I didn\'t choose Jesus first. He chose me.'], ['Ephesians 2:19', 'I\'m not a stranger. I\'m a member of God\'s household.'], ['Romans 8:15', 'I am not a slave to fear. God is my Father.']],
+    step: 'Stop waiting to be invited. Ask one believer to coffee or a meal this week, and show up as someone who already belongs.',
+    pray: 'Abba, Father, part of me has been waiting for You to change Your mind about me. Thank You that You chose me on purpose and called me by name. I receive Your love as Your child. Heal the places where people made me feel unwanted, and help me stop pulling away. I belong to You. In Jesus\' name, amen.',
+    lesson: 'Adopted'
+  },
+  stuck: {
+    lie: 'I\'ll never change', truth: 'You are free, and He isn\'t finished.',
+    tease: 'You\'ve tried so many times that hope has started to feel naive.',
+    works: 'This lie keeps a list of every time you fell. It says the next try will end like the last one, so why bother? After a while you stop fighting, not because you want the old thing, but because you expect it.',
+    real: 'Your old self was crucified with Christ, so sin is no longer your master. The same Spirit who raised Jesus from the dead lives in you. Change was never meant to run on your willpower. God started this work in you, and He\'ll finish it.',
+    verse: 'So if the Son sets you free, you will be free indeed.', ref: 'John 8:36',
+    days: [['Romans 6:6', 'My old self was crucified with Christ. I\'m not a slave to sin.'], ['1 Corinthians 10:13', 'God always gives me a way out, and I can take it.'], ['Philippians 1:6', 'God started a good work in me, and He will finish it.'], ['2 Corinthians 3:18', 'The Spirit is changing me to look like Jesus.'], ['Romans 8:11', 'The Spirit who raised Jesus from the dead lives in me.'], ['Ezekiel 36:26', 'God has given me a new heart.'], ['John 8:36', 'The Son has set me free, and I am free indeed.']],
+    step: 'Tell one mature believer about the thing that keeps coming back. Ask them to pray for you out loud and to check in with you next week.',
+    pray: 'Jesus, I\'ve started to believe that this is just how I\'ll always be. I turn from that lie today. You set me free, and Your Spirit lives in me. Break the hold of what keeps pulling me back. When I fall, help me run to You and not away from You. I trust You to finish what You started in me. In Jesus\' name, amen.',
+    lesson: 'Free Indeed'
+  },
+  enough: {
+    lie: 'I\'m not enough', truth: 'You are His workmanship.',
+    tease: 'You keep measuring yourself against other people, and you keep coming up short.',
+    works: 'This lie loves comparison. It shows you someone more gifted, more disciplined or more spiritual, and tells you God must have meant to call them. So you hold back what He gave you, and you call it being humble.',
+    real: 'God never asked you to be enough on your own. His grace is enough, and His power works best where you feel weak. He made you with care, He put gifts in you, and He prepared good works that have your name on them.',
+    verse: 'But He said to me, “My grace is sufficient for you, for My power is perfected in weakness.”', ref: '2 Corinthians 12:9',
+    days: [['Ephesians 2:10', 'I am God\'s workmanship, made for good works.'], ['2 Corinthians 3:5', 'My ability comes from God.'], ['1 Peter 4:10', 'God has given me a gift, and someone needs it.'], ['Psalm 139:14', 'I am fearfully and wonderfully made.'], ['1 Corinthians 1:27', 'God loves to use people the world overlooks.'], ['2 Peter 1:3', 'God has given me everything I need to live for Him.'], ['2 Corinthians 12:9', 'His grace is enough for me. His power shows up in my weakness.']],
+    step: 'Do the thing you\'ve been waiting to feel ready for. Pray for someone out loud, sign up to serve, or share your story with one person this week.',
+    pray: 'Father, I\'ve spent so much time looking at what I don\'t have. Forgive me for calling Your work not enough. Thank You that You made me on purpose and that Your grace covers every place I\'m weak. Holy Spirit, fill me with Your power and show me who I can serve. I say yes before I feel ready. In Jesus\' name, amen.',
+    lesson: 'Gifted'
+  },
+  alone: {
+    lie: 'It\'s all on me', truth: 'You are held by a Father who stays.',
+    tease: 'You\'re the strong one. You\'re also more tired than anyone knows.',
+    works: 'This lie sounds responsible. It says if you don\'t hold it together, no one will. So you carry the weight, say you\'re fine, and only bring God the parts you\'ve already handled. It leaves you worn out and lonely, even in a full room.',
+    real: 'Jesus promised He wouldn\'t leave you as an orphan. The Holy Spirit lives in you, and your Father cares about the things that keep you up at night. You were never meant to carry this by yourself. You can put it in His hands, and He won\'t drop it.',
+    verse: 'Cast all your anxiety on Him, because He cares for you.', ref: '1 Peter 5:7',
+    days: [['Hebrews 13:5', 'God will never leave me or forsake me.'], ['John 14:16-18', 'I\'m not an orphan. The Holy Spirit is with me and in me.'], ['Psalm 55:22', 'I give God my burden, and He holds me up.'], ['Isaiah 41:10', 'I don\'t have to fear. God is holding me with His right hand.'], ['Galatians 6:2', 'I let other people help me carry this.'], ['Psalm 23:1', 'The Lord is my shepherd. He takes care of me.'], ['1 Peter 5:7', 'I give God what worries me, because He cares for me.']],
+    step: 'Name one thing you\'ve been carrying alone. Ask one person for real help with it this week, and let them give it.',
+    pray: 'Father, I\'ve been acting like it all depends on me, and I\'m tired. I give You what I\'ve been carrying, and I name it before You now. Thank You that You\'ve never left me and that Your Spirit lives in me. Teach me to lean on You, and show me the people You\'ve sent to help. I am not alone. In Jesus\' name, amen.',
+    lesson: 'Open Line'
+  }
+};
+
+// Every lie appears seven times across the first eleven questions, and once in the last (worth two).
+// The first question is repeated on index.html, which links to identity#start-1 to identity#start-4 in this order.
+const QUESTIONS = [
+  {q: 'You mess up in front of people. What\'s the first thing you hear inside?', a: [
+    ['past', 'There\'s the real me again'],
+    ['earn', 'Now I have to make up for it'],
+    ['unwanted', 'They\'ll be done with me now'],
+    ['enough', 'Someone better should\'ve done this']]},
+  {q: 'You wake up with a heavy heart. What do you tell yourself?', a: [
+    ['alone', 'Push through. No one\'s coming to help'],
+    ['stuck', 'Here we go again. This is just how I am'],
+    ['earn', 'I must have let God down somehow'],
+    ['unwanted', 'No one\'s really going to ask how I\'m doing']]},
+  {q: 'God puts something bold on your heart. What holds you back?', a: [
+    ['enough', 'I don\'t have what it takes'],
+    ['past', 'If people knew what I\'ve done, they\'d laugh'],
+    ['alone', 'I\'d end up carrying it all by myself'],
+    ['stuck', 'I\'d start strong and quit, like always']]},
+  {q: 'Someone gives you a real compliment. What happens inside?', a: [
+    ['earn', 'Good. Now I have to keep it up'],
+    ['enough', 'They\'re just being nice'],
+    ['past', 'You don\'t know the old me'],
+    ['alone', 'If they only knew how tired I am']]},
+  {q: 'You miss a week with God. What is it like coming back?', a: [
+    ['unwanted', 'I wonder if He even noticed I was gone'],
+    ['stuck', 'I knew I wouldn\'t stick with it'],
+    ['enough', 'I think of people who never miss, and I feel behind'],
+    ['earn', 'I do extra to make it right']]},
+  {q: 'An old struggle shows up again. What do you believe in that moment?', a: [
+    ['stuck', 'I\'m never going to be free of this'],
+    ['alone', 'I have to beat this on my own'],
+    ['unwanted', 'If anyone finds out, they\'ll leave'],
+    ['past', 'This is who I really am']]},
+  {q: 'You walk into a room full of believers. What are you thinking?', a: [
+    ['unwanted', 'They already have their people'],
+    ['past', 'I\'m the one with the history'],
+    ['alone', 'I\'m fine. I won\'t bother anyone with my stuff'],
+    ['earn', 'I\'d better look like I\'m doing well']]},
+  {q: 'A friend gets the breakthrough you\'ve been praying for. What\'s your quiet thought?', a: [
+    ['stuck', 'Things change for other people, not for me'],
+    ['enough', 'They must be stronger in faith than I am'],
+    ['unwanted', 'God has favorites, and I\'m not one'],
+    ['past', 'That doesn\'t happen for people with my past']]},
+  {q: 'What makes it hard for you to rest?', a: [
+    ['alone', 'If I stop, everything falls apart'],
+    ['earn', 'I feel guilty when I\'m not doing something for God'],
+    ['stuck', 'I\'m worn out from fighting the same battle'],
+    ['enough', 'Someone else is always doing more than me']]},
+  {q: 'Growing up, which of these did you feel most?', a: [
+    ['enough', 'Compared to someone else'],
+    ['unwanted', 'Left out or overlooked'],
+    ['past', 'Labeled by something that happened']]},
+  {q: 'When you picture God looking at you today, what do you see?', a: [
+    ['earn', 'He\'s waiting to see if I do better'],
+    ['alone', 'He\'s kind, but far away'],
+    ['stuck', 'He\'s tired of hearing the same apology']]},
+  {q: 'Read these slowly. Which one hits closest to home?', weight: 2, a: [
+    ['past', 'My past is who I am'],
+    ['earn', 'I have to earn God\'s love'],
+    ['unwanted', 'I\'m not really wanted'],
+    ['stuck', 'I\'ll never change'],
+    ['enough', 'I\'m not enough'],
+    ['alone', 'It\'s all on me']]}
+];
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+let at = 0, answers = [], unlocked = false;
+$('yr').textContent = new Date().getFullYear();
+
+// The figure of light from the landing page. Here each answer moves the light further down, and it ends fully alive.
+let grow = () => {};
+(() => {
+  const c = $('body'), x = c.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // an anatomical figure: lofted torso, limbs through their joints, head, hands and feet
+  const pts = [], D = 3400, K = 1.12;
+  const norm = v => { const l = Math.hypot(...v) || 1; return v.map(a => a / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  // joints: [x, y, z, half-width, half-depth]
+  const limb = (J, mirror) => {
+    for (let s = 0; s < J.length - 1; s++) {
+      const A = J[s], B = J[s + 1], d = [B[0] - A[0], B[1] - A[1], B[2] - A[2]], len = Math.hypot(...d);
+      const dir = norm(d), u = norm(cross(dir, Math.abs(dir[2]) > .7 ? [0, 1, 0] : [0, 0, 1])), v = cross(dir, u);
+      const n = Math.round(6.283 * (A[3] + B[3]) / 2 * len * D);
+      for (let i = 0; i < n; i++) {
+        const t = Math.random(), a = Math.random() * 6.283;
+        const e = t * t * (3 - 2 * t); // smooth between joint sizes
+        const rw = A[3] + (B[3] - A[3]) * e, rd = A[4] + (B[4] - A[4]) * e, cu = Math.cos(a) * rw, sv = Math.sin(a) * rd;
+        add(A[0] + d[0] * t + u[0] * cu + v[0] * sv, A[1] + d[1] * t + u[1] * cu + v[1] * sv, A[2] + d[2] * t + u[2] * cu + v[2] * sv, mirror);
+      }
+    }
+  };
+  const blob = (cx, cy, cz, rx, ry, rz, mirror) => {
+    const n = Math.round(12.57 * (rx * ry + ry * rz + rz * rx) / 3 * D);
+    for (let i = 0; i < n; i++) {
+      const u = Math.random() * 2 - 1, a = Math.random() * 6.283, s = Math.sqrt(1 - u * u);
+      add(cx + Math.cos(a) * s * rx, cy + u * ry, cz + Math.sin(a) * s * rz, mirror);
+    }
+  };
+  function add(px, py, pz, mirror) {
+    if (Math.random() < .35) py = Math.round(py / .035) * .035; // contour rings
+    pts.push(mk(px * K, py * K, pz * K));
+    if (mirror) pts.push(mk(-px * K, py * K, pz * K));
+  }
+  function mk(px, py, pz) {
+    return {x: px, y: py, z: pz, ox: (Math.random() - .5) * .12, oy: -Math.random() * .08, oz: (Math.random() - .5) * .12, f: Math.random() * 6.28};
+  }
+  limb([[0, .9, 0, .13, .09], [0, .98, 0, .165, .1], [0, 1.08, 0, .15, .095], [0, 1.16, 0, .13, .085], [0, 1.26, .005, .145, .095],
+    [0, 1.34, .01, .165, .105], [0, 1.42, 0, .185, .095], [0, 1.48, 0, .175, .08], [0, 1.53, 0, .09, .06]]); // torso
+  limb([[0, 1.52, 0, .05, .05], [0, 1.64, .01, .045, .045]]); // neck
+  blob(0, 1.75, .01, .085, .115, .1); blob(0, 1.68, .025, .062, .05, .07); // head, jaw
+  blob(.18, 1.45, 0, .06, .055, .06, true); // shoulders
+  limb([[.19, 1.46, 0, .05, .05], [.23, 1.25, 0, .048, .05], [.25, 1.12, .01, .036, .038], [.28, 1.0, .03, .04, .035], [.3, .88, .04, .026, .02]], true); // arms
+  blob(.315, .81, .045, .035, .065, .02, true); // open hands, palms forward
+  limb([[.085, .95, 0, .08, .085], [.09, .75, 0, .068, .07], [.095, .52, .01, .048, .05], [.095, .4, -.005, .055, .055], [.09, .12, 0, .032, .032]], true); // legs
+  blob(.095, .04, .05, .04, .03, .1, true); // feet
+  const lerp = (a, b, t) => a + (b - a) * t, TOP = 2.15;
+  let w = 0, h = 0, dpr = 1, scan = TOP, goal = TOP, running = false;
+  const draw = now => {
+    const T = reduce ? 0 : now / 1000;
+    scan = reduce ? goal : scan + (goal - scan) * .05;
+    const done = scan < .02, beatT = T % 1.1;
+    const beat = done && !reduce ? Math.max(Math.exp(-Math.pow(beatT - .1, 2) * 120), .7 * Math.exp(-Math.pow(beatT - .32, 2) * 140)) : 0;
+    const fine = Math.max(.5, Math.min(1, h / dpr / 380)); // smaller dots on a smaller figure
+    const S = h / 2.3, cx = w / 2, by = h * .94, rot = reduce ? .5 : T * .4, cs = Math.cos(rot), sn = Math.sin(rot);
+    x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h);
+    x.globalCompositeOperation = 'lighter';
+    const g = x.createRadialGradient(cx, by, 0, cx, by, S * .5);
+    g.addColorStop(0, `rgba(198,255,58,${.3 + beat * .3})`); g.addColorStop(1, 'rgba(198,255,58,0)');
+    x.fillStyle = g; x.beginPath(); x.ellipse(cx, by, S * .5, S * .09, 0, 0, 6.283); x.fill();
+    x.strokeStyle = 'rgba(198,255,58,.5)'; x.lineWidth = dpr; x.beginPath(); x.ellipse(cx, by, S * .36, S * .06, 0, 0, 6.283); x.stroke();
+    for (const p of pts) {
+      const m = p.y >= scan, sc = m ? 0 : 1; // below the light: scattered and grey
+      const px = p.x + p.ox * sc * (1 + .2 * Math.sin(T + p.f)), py = p.y + p.oy * sc, pz = p.z + p.oz * sc;
+      const X = px * cs + pz * sn, Z = -px * sn + pz * cs, persp = 1 / (1 + Z * .25);
+      let r = 130, gg = 146, b = 150, al = .16 + .1 * Math.sin(T * 3 + p.f), sz = (1.1 + (Z < 0 ? .5 : 0)) * dpr * fine;
+      if (m) {
+        const t = Math.min(1, p.y / 1.9);
+        r = lerp(34, 242, t); gg = lerp(245, 255, t); b = lerp(154, 61, t);
+        al = .24 + .2 * persp * (Z < 0 ? 1 : .6) + beat * .3; sz *= 1 + beat * .4;
+      }
+      x.fillStyle = `rgba(${r | 0},${gg | 0},${b | 0},${al})`;
+      x.fillRect(cx + X * S * persp - sz / 2, by - py * S * persp - sz / 2, sz, sz);
+    }
+    if (scan > .05 && scan < 2.1) {
+      const sy = by - scan * S, lg = x.createLinearGradient(cx - S * .7, 0, cx + S * .7, 0);
+      lg.addColorStop(0, 'rgba(242,255,61,0)'); lg.addColorStop(.5, 'rgba(242,255,61,.9)'); lg.addColorStop(1, 'rgba(242,255,61,0)');
+      x.fillStyle = lg; x.fillRect(cx - S * .7, sy - dpr, S * 1.4, 2 * dpr);
+    }
+  };
+  const loop = now => {
+    if (!c.offsetParent) { running = false; return; } // hidden on the result page
+    draw(now); requestAnimationFrame(loop);
+  };
+  const wake = () => { if (reduce) { if (w) draw(0); } else if (!running) { running = true; requestAnimationFrame(loop); } };
+  const sizer = new ResizeObserver(() => {
+    const r = c.getBoundingClientRect(); if (!r.width) return;
+    dpr = Math.min(devicePixelRatio || 1, 2); w = c.width = r.width * dpr; h = c.height = r.height * dpr; wake();
+  });
+  sizer.observe(c);
+  grow = n => { goal = n ? lerp(1.95, 0, n / QUESTIONS.length) : TOP; wake(); };
+})();
+
+function view(name) {
+  document.body.dataset.view = name;
+  ['intro', 'quiz', 'gate', 'result'].forEach(v => { $(v).hidden = v !== name; });
+  $('stage').hidden = name === 'result';
+  if (name !== 'quiz') $('count').textContent = '';
+  scrollTo(0, 0);
+}
+function replay(node) { node.classList.remove('in'); void node.offsetWidth; node.classList.add('in'); }
+
+function ask() {
+  const item = QUESTIONS[at], last = at === QUESTIONS.length - 1;
+  view('quiz'); grow(at);
+  $('count').textContent = `${at + 1} of ${QUESTIONS.length}`;
+  $('q').textContent = item.q;
+  $('opts').className = last ? 'opts two' : 'opts';
+  $('opts').replaceChildren(...item.a.map(([key, text]) => {
+    const b = el('button', text, 'opt'); b.type = 'button';
+    if (answers[at] === key) b.classList.add('on');
+    b.onclick = () => choose(key);
+    return b;
+  }));
+  $('skip').hidden = last;
+  replay($('quiz')); $('q').focus({preventScroll: true});
+}
+function choose(key) {
+  answers[at] = key;
+  if (++at < QUESTIONS.length) ask(); else finish();
+}
+function back() { if (at > 0) { at--; ask(); } else { view('intro'); grow(0); } }
+
+// Most points wins. A tie goes to the later answer, so the last question settles it.
+function rank() {
+  const pts = {}, last = {};
+  answers.forEach((k, i) => { if (k) { pts[k] = (pts[k] || 0) + (QUESTIONS[i].weight || 1); last[k] = i; } });
+  return Object.keys(pts).sort((a, b) => pts[b] - pts[a] || last[b] - last[a]).map(k => ({key: k, pts: pts[k]}));
+}
+
+function finish() {
+  grow(QUESTIONS.length);
+  if (unlocked) return show();
+  const b = LIES[rank()[0].key];
+  $('glie').replaceChildren(el('span', `“${b.lie}”`)); $('gtruth').textContent = b.truth; $('gtease').textContent = b.tease;
+  view('gate'); replay($('gate')); $('glie').focus({preventScroll: true});
+}
+
+function show() {
+  const [top, second] = rank(), b = LIES[top.key], r = $('result');
+  const lie = el('p', '', 'lie'); lie.append(el('span', `“${b.lie}”`));
+  const h = el('h1', b.truth, 'grad'); h.tabIndex = -1;
+  // their own words back to them: up to four answers that pointed to this lie
+  const heard = el('ul', '', 'heard');
+  QUESTIONS.slice(0, -1).map((item, i) => answers[i] === top.key && [item.q, item.a.find(o => o[0] === top.key)[1]]).filter(Boolean).slice(0, 4)
+    .forEach(([q, text]) => { const li = el('li'); li.append(el('small', q), el('span', `“${text}”`)); heard.append(li); });
+  const quote = el('blockquote', /[“”]/.test(b.verse) ? b.verse : `“${b.verse}”`); quote.append(el('cite', b.ref));
+  const days = el('ol', '', 'steps');
+  b.days.forEach(([ref, truth], i) => { const li = el('li'), d = el('b', `Day ${i + 1}`); d.append(el('small', ref)); li.append(d, el('span', truth)); days.append(li); });
+  r.replaceChildren(el('p', 'The lie you may be believing:', 'lead'), lie, el('p', 'The truth in Christ:', 'lead'), h);
+  if (heard.children.length) r.append(el('h2', 'Where it showed up in your answers'), heard);
+  r.append(el('h2', 'How this lie works on you'), el('p', b.works, 'body'), el('h2', 'What\'s actually true'), el('p', b.real, 'body'), quote,
+    el('h2', 'Seven days of truth'), el('p', 'You\'ve heard the lie a thousand times, so give the truth some repetition too. Each day, read the verse and say the line out loud, morning and night.', 'body'), days,
+    el('h2', 'One brave step'), el('p', b.step, 'body'), el('h2', 'Pray this'), el('p', b.pray, 'pray'));
+  if (second && second.pts > 2) {
+    const o = LIES[second.key];
+    r.append(el('p', `“${o.lie}” came up more than once too. The truth for that one: ${o.truth.replace(/^You/, 'you')} Start with the first, then come back to ${o.ref}.`, 'second'));
+  }
+
+  const next = el('div', '', 'next');
+  next.append(el('h2', 'You\'re on the Anothen waitlist'), el('p', `Anothen is an app that teaches you who you are in Christ, one short video lesson at a time. The lesson that answers this lie is "${b.lesson}." We'll email you when the app opens.`));
+  const acts = el('div', '', 'acts'), share = el('button', 'Share the quiz with a friend', 'btn'), again = el('button', 'Take it again', 'link');
+  share.type = again.type = 'button';
+  share.onclick = async () => {
+    const url = 'https://www.anothen.app/identity';
+    try {
+      if (navigator.share) await navigator.share({title: 'What lie are you believing about yourself?', text: 'This quiz showed me a lie I\'ve been believing, and what God says instead.', url});
+      else { await navigator.clipboard.writeText(url); share.textContent = 'Link copied'; }
+    } catch (e) { if (e.name !== 'AbortError') share.textContent = 'anothen.app/identity'; }
+  };
+  again.onclick = () => { at = 0; answers = []; ask(); };
+  acts.append(share, again);
+  const care = el('p', 'This quiz is a starting point, not a diagnosis. If you\'re thinking about hurting yourself, call or text ', 'care');
+  const tel = el('a', '988'); tel.href = 'tel:988';
+  const help = el('a', 'findahelpline.com'); help.href = 'https://findahelpline.com';
+  care.append(tel, ' in the US or Canada, or find help in your country at ', help, '. If someone is hurting you, please tell someone safe today.');
+  r.append(next, acts, care);
+  view('result'); replay(r); h.focus({preventScroll: true});
+}
+
+$('start').onclick = () => { at = 0; ask(); };
+$('back').onclick = back;
+$('gback').onclick = () => { at = QUESTIONS.length - 1; ask(); };
+$('skip').onclick = () => choose(null);
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const form = e.target, note = $('note'), btn = form.querySelector('button'), email = form.email_address.value.trim();
+  if (form.website.value) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { note.className = 'err'; note.textContent = 'Please enter a valid email.'; return; }
+  btn.disabled = true; btn.textContent = 'One second...';
+  try {
+    if (LIVE) {
+      const body = new FormData(); body.append('email_address', email);
+      const kit = fetch(`https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`, {method: 'POST', body, headers: {Accept: 'application/json'}})
+        .then(r => { if (!r.ok) throw new Error('kit ' + r.status); });
+      const db = fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {method: 'POST', headers: {apikey: SUPABASE_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal'}, body: JSON.stringify({email, source: 'identity-quiz'})})
+        .then(r => { if (!r.ok && r.status !== 409) throw new Error('db ' + r.status); }); // 409 = already on the list
+      const res = await Promise.allSettled([kit, db]);
+      res.forEach(x => x.status === 'rejected' && console.warn('waitlist', x.reason));
+      if (res.every(x => x.status === 'rejected')) throw new Error('both failed');
+    }
+    unlocked = true; show();
+  } catch (err) { note.className = 'err'; note.textContent = 'Something went wrong. Please try again.'; }
+  finally { btn.disabled = false; btn.textContent = 'Show me'; }
+});
+
+// arriving from the first question on the landing page
+grow(0);
+const from = /^#start-([1-4])$/.exec(location.hash);
+if (from) { history.replaceState(null, '', location.pathname); answers[0] = QUESTIONS[0].a[from[1] - 1][0]; at = 1; ask(); }
+</script>
+</body>
+</html>
