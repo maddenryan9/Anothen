@@ -19,7 +19,7 @@ export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 export const step01 = (lo: number, hi: number, x: number) => { const t = clamp((x - lo) / (hi - lo)); return t * t * (3 - 2 * t); };
 
 /** Radius of the mountain at a height, before any crags: a wide foot and a steep peak. */
-export const radius = (h: number) => 0.045 + 1.35 * Math.pow(Math.max(0, 1 - h), 1.28);
+export const radius = (h: number) => 0.05 + 1.34 * Math.pow(Math.max(0, 1 - h), 1.16);
 
 export function seeded(seed: number) {
   let s = seed;
@@ -50,11 +50,16 @@ function ridged(h: number, a: number) {
   }
   return sum / norm;
 }
-// Gentle meadows, a rugged ridge, a softer snowfield, quiet at the very top.
-const crag = (h: number) => (h < 0.44 ? 0.07 + h * 0.12 : h < 0.72 ? 0.12 + (h - 0.44) * 0.9 : Math.max(0.05, 0.37 - (h - 0.72) * 1.6));
+// Rolling meadows, a rugged ridge, a softer snowfield, quiet at the very top.
+const crag = (h: number) => (h < 0.44 ? 0.12 + h * 0.3 : h < 0.72 ? 0.25 + (h - 0.44) * 1.1 : Math.max(0.06, 0.558 - (h - 0.72) * 2));
 
 // The noise is slow, so it is worked out once on a grid and read back from there.
 export const ROWS = 170, COLS = 240, TOP = 0.985;
+// Big spurs and gullies running down from the summit, so the outline is a real mountain and not a cone.
+const buttress = (h: number, a: number) => {
+  const b = a + h * 0.7, spur = 1 - Math.abs(Math.sin(b * 2.5 + 0.6 + 0.5 * Math.sin(b * 2))), small = 1 - Math.abs(Math.sin(b * 5.5 + 2 * Math.sin(b)));
+  return ((spur - 0.36) * 0.26 + (small - 0.36) * 0.09) * step01(0.02, 0.4, h) * (1 - step01(0.82, 0.97, h)) + 0.05 * Math.sin(a * 2 + 1);
+};
 let grid: { r: Float32Array; crest: Float32Array } | null = null;
 export function heights() {
   if (grid) return grid;
@@ -64,7 +69,7 @@ export function heights() {
     for (let j = 0; j <= COLS; j++) {
       const a = ((j % COLS) / COLS) * Math.PI * 2, n = ridged(h, a), k = i * (COLS + 1) + j;
       crest[k] = n;
-      r[k] = radius(h) * (1 + 0.06 * Math.sin(3 * a + h * 9) + 0.035 * Math.sin(5 * a - h * 7) + crag(h) * (n - 0.45));
+      r[k] = radius(h) * (1 + buttress(h, a) + crag(h) * (n - 0.45));
     }
   }
   return (grid = { r, crest });

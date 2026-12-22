@@ -7,12 +7,14 @@ import { glowTexture, type Progress } from './world';
 
 // The checkpoints along the trail. They always face you and stay the same size
 // on screen, so they are easy to tap at any zoom:
-//   green with a check = finished · gold and pulsing = where you are · small with a lock = not open yet
-// Milestones and stage finales are hexagons.
+//   neon green with a check = finished · bright and pulsing = where you are · dark with a lock = not open yet
+// They are hexagons like the logo and the streak marks. Milestones and stage finales have a gold edge.
 
 type Look = 'done' | 'here' | 'locked';
-const FACE: Record<Look, string> = { done: '#2fb457', here: '#ffc93c', locked: '#e8eef5' };
-const RIM: Record<Look, string> = { done: '#ffffff', here: '#ffffff', locked: '#6d8096' };
+const FACE: Record<Look, string> = { done: '#5cf77a', here: '#d6ff3a', locked: '#0a1714' };
+const RIM: Record<Look, string> = { done: '#0b2a18', here: '#0b1f0c', locked: '#6f8f88' };
+const MARK: Record<Look, string> = { done: '#04210f', here: '#0a1c04', locked: '#a9c2bc' };
+const GOLD = '#ffd27a';
 const PX: Record<Look, number> = { done: 16, here: 23, locked: 12.5 };
 
 const shape = (pts: [number, number][]) => new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))));
@@ -25,9 +27,9 @@ function icons(): Record<Look, THREE.BufferGeometry[]> {
 }
 
 export function buildMarkers(scene: THREE.Scene, start: Progress) {
-  const disc = new THREE.CircleGeometry(1, 36), hexagon = new THREE.CircleGeometry(1.12, 6, Math.PI / 6), glow = glowTexture();
+  const hexagon = new THREE.CircleGeometry(1.12, 6, Math.PI / 6), glow = glowTexture();
   const ic = icons();
-  const flat = (color: string, order: number) => ({ mat: new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false, fog: false }), order });
+  const flat = (color: string, order: number) => ({ mat: new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }), order });
   const all = LESSONS.map((l, i) => {
     const { h, a } = NODES[i], g = new THREE.Group(), special = l.milestone || l.finale;
     g.position.copy(surf(h, a, 0.03)).y += 0.045;
@@ -39,16 +41,15 @@ export function buildMarkers(scene: THREE.Scene, start: Progress) {
       g.add(m);
       return m;
     };
-    const base = special ? hexagon : disc;
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: '#ffd23f', transparent: true, depthTest: false, depthWrite: false, fog: false }));
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, color: '#b6ff3a', transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
     halo.renderOrder = 20;
     halo.scale.setScalar(5);
     g.add(halo);
-    const pulse = add(new THREE.RingGeometry(0.92, 1, 40), '#ffffff', 21, 0);
-    const rim = add(base, '#ffffff', 22, 0, 1.2), face = add(base, '#ffffff', 23, 0);
-    const marks = (Object.keys(ic) as Look[]).map((k) => ({ k, parts: ic[k].map((geo) => add(geo, k === 'done' ? '#ffffff' : k === 'here' ? '#5a3a00' : '#5c6f86', 24, 0)) }));
+    const pulse = add(new THREE.RingGeometry(1.04, 1.12, 6, 1, Math.PI / 6), '#d6ff3a', 21, 0);
+    const rim = add(hexagon, '#ffffff', 22, 0, special ? 1.24 : 1.16), face = add(hexagon, '#ffffff', 23, 0);
+    const marks = (Object.keys(ic) as Look[]).map((k) => ({ k, parts: ic[k].map((geo) => add(geo, MARK[k], 24, 0)) }));
     scene.add(g);
-    return { g, halo, pulse, rim, face, marks, normal: new THREE.Vector3(Math.cos(a), 0.35, Math.sin(a)).normalize(), look: 'locked' as Look, shown: 0, pop: 1 };
+    return { g, special, halo, pulse, rim, face, marks, normal: new THREE.Vector3(Math.cos(a), 0.35, Math.sin(a)).normalize(), look: 'locked' as Look, shown: 0, pop: 1 };
   });
 
   const set = (s: Progress, first = false) => all.forEach((m, i) => {
@@ -56,7 +57,7 @@ export function buildMarkers(scene: THREE.Scene, start: Progress) {
     if (look !== m.look && !first) m.pop = 0;
     m.look = look;
     m.face.material.color.set(FACE[look]);
-    m.rim.material.color.set(RIM[look]);
+    m.rim.material.color.set(m.special ? GOLD : RIM[look]);
     m.halo.visible = m.pulse.visible = look === 'here';
     m.marks.forEach((x) => x.parts.forEach((p) => { p.visible = x.k === look; }));
   });
@@ -68,7 +69,7 @@ export function buildMarkers(scene: THREE.Scene, start: Progress) {
     /** unitsPerPx: world size of one screen pixel, one unit from the eye. near: 0 far away .. 1 zoomed in. */
     tick: (t: number, dt: number, camera: THREE.PerspectiveCamera, unitsPerPx: number, near: number) => all.forEach((m) => {
       toEye.copy(camera.position).sub(m.g.position);
-      const dist = toEye.length(), facing = step01(0.02, 0.22, toEye.divideScalar(dist).dot(m.normal));
+      const dist = toEye.length(), facing = step01(0.12, 0.34, toEye.divideScalar(dist).dot(m.normal));
       m.shown = facing;
       m.pop = Math.min(1, m.pop + dt * 1.6);
       m.g.visible = facing > 0.01;

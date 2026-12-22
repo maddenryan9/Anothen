@@ -46,18 +46,19 @@ export default function Journey() {
   const fsDone = fs.lessons.filter((id) => isDone(state, id)).length;
 
   return (
-    <View style={{ flex: 1, backgroundColor: '#5f9fd8' }}>
+    <View style={{ flex: 1, backgroundColor: C.bg }}>
       <MountainMap progress={progress} active={focused} sheet={!!peek} onTapLesson={openLesson} onView={setView} pin={pin} pinOpacity={pinOpacity} handle={map} />
 
       {/* the one label on the map: where you are */}
       <Animated.View pointerEvents="none" style={{ position: 'absolute', left: -PIN_W / 2, top: 34, width: PIN_W, alignItems: 'center', opacity: pinOpacity, transform: pin.getTranslateTransform() }}>
         <View style={{ backgroundColor: 'rgba(4,16,30,0.82)', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, alignItems: 'center' }}>
-          <Text style={{ fontFamily: F.bodyBold, fontSize: 11, color: C.gold }}>You are here</Text>
+          <Text style={{ fontFamily: F.bodyBold, fontSize: 11, color: C.cyan }}>You are here</Text>
           <Text numberOfLines={1} style={{ fontFamily: F.display, fontSize: 14, color: '#fff' }}>{cur.title}</Text>
         </View>
       </Animated.View>
 
-      <LinearGradient pointerEvents="none" colors={['rgba(6,26,52,0.55)', 'rgba(6,26,52,0.3)', 'rgba(6,26,52,0)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 210 }} />
+      <LinearGradient pointerEvents="none" colors={['rgba(1,2,6,0.72)', 'rgba(1,2,6,0.36)', 'rgba(1,2,6,0)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 210 }} />
+      <LinearGradient pointerEvents="none" colors={['rgba(1,2,6,0)', 'rgba(1,2,6,0.7)']} style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 260 }} />
       <SafeAreaView edges={['top']} pointerEvents="box-none" style={{ position: 'absolute', top: 0, left: 0, right: 0 }}>
         <View pointerEvents="box-none" style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 10 }}>
           <View style={{ flexDirection: 'row', gap: 6 }}>
