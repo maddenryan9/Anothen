@@ -163,6 +163,8 @@ export function MountainMap({ progress, active, sheet, onTapLesson, onView, pin,
     renderer.setPixelRatio(1);
     renderer.setSize(W, H, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.3;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false; // only redrawn when the light or the plants move
