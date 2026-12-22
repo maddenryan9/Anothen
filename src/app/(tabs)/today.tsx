@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 import { GrowingWithCard } from '@/components/circle';
 import { Logo } from '@/components/logo';
@@ -10,6 +11,8 @@ import { StreakChip } from '@/components/streak';
 import { TodayCards } from '@/components/today-cards';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { STAGE_BY_ID, STEPS } from '@/content';
+import { ABOUT } from '@/content/about';
+import { minutesLeft } from '@/content/lesson-time';
 import { takePendingInvite } from '@/lib/circle';
 import { currentLesson, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK, TAGLINE } from '@/lib/theme';
@@ -29,7 +32,7 @@ export default function Today() {
   const stepIdx = STEPS.findIndex((x) => x.key === nStep);
   const allDone = isDone(state, l.id);
   const count = stepsDone(state, l.id);
-  const light = lightLevel(state);
+  const mins = allDone ? 0 : minutesLeft(l, p.steps);
 
   // An invite link opened before the app was set up waits until now.
   useEffect(() => {
@@ -37,16 +40,13 @@ export default function Today() {
   }, []);
 
   return (
-    <Screen glow={look.glow} glow2={`rgba(${look.rgb},0.06)`} light={light}>
+    <Screen glow={look.glow} glow2={`rgba(${look.rgb},0.06)`} light={lightLevel(state)}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <Logo size={34} />
           <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 20, letterSpacing: 1 }}>ANOTHEN</Text>
         </View>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          <StreakChip />
-          <Stat label="✦" value={`${Math.round(light * 100)}%`} color={look.color} />
-        </View>
+        <StreakChip />
       </View>
 
       <Eyebrow color={look.color}>{greet()}{state.name ? `, ${state.name}` : ''}</Eyebrow>
@@ -62,9 +62,17 @@ export default function Today() {
                   {stage.land.toUpperCase()} · LESSON {l.num}{l.milestone ? ' · MILESTONE' : l.finale ? ' · STAGE FINALE' : ''}
                 </Text>
                 <Text style={{ fontFamily: F.displayHeavy, color: C.ink, fontSize: 30, lineHeight: 36 }}>{l.title}</Text>
-                <P muted style={{ fontSize: 15 }}>{l.bigIdea}</P>
               </View>
               <StepRing done={p.steps} color={look.color} size={72} />
+            </View>
+            <View style={{ gap: 8 }}>
+              <P style={{ fontSize: 16 }}>{ABOUT[l.id] ?? l.bigIdea}</P>
+              {mins ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+                  <Clock color={look.color} />
+                  <Text style={{ fontFamily: F.bodyBold, color: look.color, fontSize: 14 }}>About {mins} min{count ? ' left' : ''}</Text>
+                </View>
+              ) : null}
             </View>
             <View style={{ flexDirection: 'row', gap: 4 }}>
               {STEPS.map((x) => (
@@ -87,11 +95,11 @@ export default function Today() {
   );
 }
 
-function Stat({ label, value, color }: { label: string; value: string; color: string }) {
+function Clock({ color }: { color: string }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderColor: C.line, backgroundColor: C.glass, borderRadius: 999, paddingVertical: 6, paddingHorizontal: 11 }}>
-      <Text style={{ color, fontSize: 13 }}>{label}</Text>
-      <Text style={{ fontFamily: F.bodyBold, color: C.ink, fontSize: 13 }}>{value}</Text>
-    </View>
+    <Svg width={15} height={15} viewBox="0 0 16 16" fill="none" stroke={color} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <Circle cx={8} cy={8} r={6.6} />
+      <Path d="M8 4.4V8l2.4 1.6" />
+    </Svg>
   );
 }

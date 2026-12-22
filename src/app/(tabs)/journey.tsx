@@ -73,7 +73,6 @@ export default function Journey() {
         <View pointerEvents="box-none" style={{ width: '100%', maxWidth: MAX_W, alignSelf: 'center', paddingHorizontal: 16, paddingTop: 8 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
             <Eyebrow color={look.color}>Your climb</Eyebrow>
-            <Text style={{ fontFamily: F.bodyBold, color: C.gold, fontSize: 12 }}>✦ Light {Math.round(light * 100)}%</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
             {STAGES.map((s, si) => {
