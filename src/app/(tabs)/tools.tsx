@@ -5,13 +5,14 @@ import { Pressable, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { MiniCountdown, SeasonOrb } from '@/components/seasons-ui';
-import { BookIcon, CardsIcon, CrownIcon, HandsIcon, Rise } from '@/components/tools-ui';
+import { BookIcon, CardsIcon, CrownIcon, HandsIcon, HeartIcon, Rise } from '@/components/tools-ui';
 import { Eyebrow, Glass, H1, Screen } from '@/components/ui';
 import { tap } from '@/lib/feel';
 import { useStore } from '@/lib/store';
 import { C, F } from '@/lib/theme';
 import { TOTAL_CHAPTERS } from '@/content/bible';
 import { featured } from '@/content/seasons';
+import { CALM } from '@/content/struggles';
 import { DECLARATIONS } from '@/content/tools';
 import { MASTERED, activePrayers, answeredPrayers, readSet, verseDeck } from '@/lib/tools';
 
@@ -35,6 +36,10 @@ export default function Tools() {
         <Rise delay={240}>
           <ToolCard href="/tools/declarations" color="#ffd27a" title="Who I am in Christ" icon={<CrownIcon c="#ffd27a" />}
             line={`${DECLARATIONS.length} declarations to speak over your life`} />
+        </Rise>
+        <Rise delay={260}>
+          <ToolCard href="/tools/struggles" color={CALM} title="I’m struggling with…" icon={<HeartIcon c={CALM} />}
+            line="Scripture, a prayer and a next step for hard days" />
         </Rise>
         <Rise delay={280}>
           <ToolCard href="/tools/gospel" color={C.gold} title="Share the gospel" icon={<CrossIcon c={C.gold} />}
