@@ -36,6 +36,8 @@ stage rooms with live chat, and the testimony wall with "Praise God" reactions. 
 keeps each person's progress and journal private, and a room only opens once you reach its stage
 (the Summit circle opens after Summit Story).
 
+The community area (rooms and testimony wall) is hidden for now: `COMMUNITY_ON` in `src/lib/community.ts`.
+
 ## Daily 60-second moment
 
 Today opens with a short moment: one verse, a one-line prayer and one question, drawn from the

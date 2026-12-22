@@ -1,16 +1,20 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { BackRow } from '@/components/tools-ui';
 import { Button, Chip, Eyebrow, Field, Glass, H1, P, Screen } from '@/components/ui';
 import { LESSON_BY_ID } from '@/content';
-import { ROOMS, roomOpen, useWall } from '@/lib/community';
+import { COMMUNITY_ON, ROOMS, roomOpen, useWall } from '@/lib/community';
 import { tap } from '@/lib/feel';
 import { currentLesson, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
 
-export default function Community() {
+export default function CommunityRoute() {
+  return COMMUNITY_ON ? <Community /> : <Redirect href="/tools" />;
+}
+
+function Community() {
   const [view, setView] = useState<'rooms' | 'wall'>('rooms');
   return (
     <Screen glow="rgba(255,43,214,0.14)" glow2="rgba(198,255,58,0.06)">

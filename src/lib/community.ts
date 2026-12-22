@@ -4,6 +4,10 @@ import { isDone, stageOpen, useStore, type AppState } from './store';
 import { supabase } from './supabase';
 import type { StageId } from './theme';
 
+// Community (stage rooms + testimony wall) is hidden for now. Set to true to bring it all back;
+// lesson 1's challenge wording in lessons.json used to point at the Garden room.
+export const COMMUNITY_ON: boolean = false;
+
 export type Room = { id: string; name: string; pinned: string; stage?: StageId };
 export const ROOMS: Room[] = [
   { id: 'rooted', name: 'Garden room', pinned: 'What did God show you today?', stage: 'rooted' },
