@@ -9,7 +9,7 @@ export const VIDEO_IDS: Record<string, string | null> = {
   'the-exchange': '9ef4d2510ce98806b9e116bdbc6c84dd',
   adopted: null,
   'turn-around': 'be13f67be8d48bd51744951470dc4dec',
-  'fire-power': null,
+  'fire-power': '1a01276160f9ba28a68f5cc7a6864336',
   // Seasons: one short video per day, keyed "<season>-<day>", e.g. 'fire-1' for 21 Days of Fire day 1.
   'fire-1': null,
 };
@@ -19,6 +19,7 @@ export const VIDEO_SECONDS: Record<string, number> = {
   'made-new': 282,
   'the-exchange': 237,
   'turn-around': 254,
+  'fire-power': 218,
 };
 
 function streamBase(lessonId: string): string | null {
