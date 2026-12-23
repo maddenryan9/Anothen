@@ -7,9 +7,10 @@ const CUSTOMER_CODE = process.env.EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE || 'yasmvx
 export const VIDEO_IDS: Record<string, string | null> = {
   'made-new': '4edec6cfeca9306c93344c0bf4264133',
   'the-exchange': '9ef4d2510ce98806b9e116bdbc6c84dd',
-  adopted: null,
-  'turn-around': null,
-  'fire-power': null,
+  adopted: '474015f9b0b42ac9e47509a466482d97',
+  'turn-around': 'be13f67be8d48bd51744951470dc4dec',
+  'fire-power': '1a01276160f9ba28a68f5cc7a6864336',
+  'daily-bread': '1b2f8fa5418ac3be74269d54fcb0f010',
   // Seasons: one short video per day, keyed "<season>-<day>", e.g. 'fire-1' for 21 Days of Fire day 1.
   'fire-1': null,
 };
@@ -18,6 +19,10 @@ export const VIDEO_IDS: Record<string, string | null> = {
 export const VIDEO_SECONDS: Record<string, number> = {
   'made-new': 282,
   'the-exchange': 237,
+  adopted: 243,
+  'turn-around': 254,
+  'fire-power': 218,
+  'daily-bread': 240,
 };
 
 function streamBase(lessonId: string): string | null {
