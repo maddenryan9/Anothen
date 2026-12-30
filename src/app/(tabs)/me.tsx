@@ -8,6 +8,7 @@ import { LESSONS, LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
 import { FriendAvatar } from '@/components/circle';
 import { MAX_CIRCLE, useCircle } from '@/lib/circle';
 import { BADGES, earnedBadges } from '@/lib/badges';
+import { PRIVACY_URL, SUPPORT_URL, openPage } from '@/lib/links';
 import { currentLesson, doneCount, isDone, useStore } from '@/lib/store';
 import { cloudEnabled } from '@/lib/supabase';
 import { C, F, STAGE_LOOK } from '@/lib/theme';
@@ -97,6 +98,11 @@ export default function Me() {
         ) : null}
         {session ? <Button kind="ghost" small title="Sign out" onPress={async () => { await signOut(); router.replace('/welcome'); }} /> : null}
         {!session ? <Button kind="ghost" small title="Start over" onPress={() => confirm('Erase all progress on this device?', async () => { await resetAll(); router.replace('/welcome'); })} /> : null}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 22 }}>
+          <TextLink title="Support" onPress={() => openPage(SUPPORT_URL)} />
+          <TextLink title="Privacy policy" onPress={() => openPage(PRIVACY_URL)} />
+          {session ? <TextLink title="Delete account" color={C.danger} onPress={() => router.push('/delete-account')} /> : null}
+        </View>
       </Glass>
 
       {!session ? (
@@ -113,6 +119,14 @@ export default function Me() {
         </>
       ) : null}
     </Screen>
+  );
+}
+
+function TextLink({ title, onPress, color = C.mute }: { title: string; onPress: () => void; color?: string }) {
+  return (
+    <Pressable accessibilityRole="link" onPress={onPress} style={{ paddingVertical: 12 }}>
+      <Text style={{ fontFamily: F.bodySemi, fontSize: 14, color }}>{title}</Text>
+    </Pressable>
   );
 }
 

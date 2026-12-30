@@ -3,12 +3,13 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { Button, Eyebrow, Field, Glass, H2, P, Screen } from '@/components/ui';
+import { PRIVACY_URL, openPage } from '@/lib/links';
 import { useStore } from '@/lib/store';
 import { appUrl, supabase } from '@/lib/supabase';
 import { C, F } from '@/lib/theme';
 
 export default function Signup() {
-  const params = useLocalSearchParams<{ mode?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; next?: string }>();
   const [mode, setMode] = useState<'signup' | 'signin'>(params.mode === 'signin' ? 'signin' : 'signup');
   const { state, update } = useStore();
   // Someone already using the app on this device is adding an account: keep their progress, skip the quiz.
@@ -37,7 +38,12 @@ export default function Signup() {
         setMode('signin');
         return;
       }
-      if (mode === 'signin') { router.replace('/'); return; }
+      if (mode === 'signin') {
+        // Came from the delete-account page: go back to it, now signed in.
+        if (params.next === 'delete-account' && router.canGoBack()) router.back();
+        else router.replace(params.next === 'delete-account' ? '/delete-account' : '/');
+        return;
+      }
     }
     update((s) => { s.name = name.trim(); s.email = email.trim(); });
     router.replace(upgrading ? '/today' : '/quiz');
@@ -61,6 +67,12 @@ export default function Signup() {
         {err ? <Text style={{ color: C.danger, fontFamily: F.bodySemi }}>{err}</Text> : null}
         {info ? <Text style={{ color: C.mint, fontFamily: F.bodySemi }}>{info}</Text> : null}
         <Button title={mode === 'signup' ? 'Continue' : 'Sign in'} onPress={submit} loading={busy} />
+        {supabase && mode === 'signup' ? (
+          <Text style={{ fontFamily: F.body, fontSize: 13, lineHeight: 19, color: C.mute, textAlign: 'center' }}>
+            Your journal is private to you. See our{' '}
+            <Text accessibilityRole="link" onPress={() => openPage(PRIVACY_URL)} style={{ color: C.cyan, fontFamily: F.bodySemi }}>Privacy Policy</Text>.
+          </Text>
+        ) : null}
         {supabase ? (
           <View style={{ alignItems: 'center' }}>
             <Button kind="ghost" small title={mode === 'signup' ? 'I already have an account' : 'Create a new account'} onPress={() => setMode(mode === 'signup' ? 'signin' : 'signup')} />

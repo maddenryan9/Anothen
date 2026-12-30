@@ -77,6 +77,8 @@ type Ctx = {
   saveMoment: (momentId: string, answer: string) => void;
   signOut: () => Promise<void>;
   resetAll: () => Promise<void>;
+  /** Deletes the signed-in account and everything saved with it. Throws if the server didn't do it. */
+  deleteAccount: () => Promise<void>;
 };
 
 const StoreCtx = createContext<Ctx | null>(null);
@@ -275,10 +277,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState(fresh());
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    if (!supabase || !session) throw new Error('Sign in first');
+    // Finish any waiting save first, so nothing is written after the account is gone.
+    if (timer.current) { clearTimeout(timer.current); timer.current = null; await flush(); }
+    const { error } = await supabase.rpc('delete_my_account');
+    if (error) throw new Error(error.message);
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+    // Clear this device too: progress, prayer list, map position, pending invite and the old sign-in.
+    const keys = await AsyncStorage.getAllKeys().catch(() => []);
+    await AsyncStorage.multiRemove(keys.filter((k) => k.startsWith('anothen-') || k.startsWith('sb-'))).catch(() => {});
+    setSession(null);
+    setState(fresh());
+  }, [session, flush]);
+
   const value = useMemo<Ctx>(() => ({
-    ready, synced: !session || syncedFor === session.user.id, state, session, update, updateTools, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll,
+    ready, synced: !session || syncedFor === session.user.id, state, session, update, updateTools, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll, deleteAccount,
     progressOf: (id) => state.progress[id] ?? emptyProgress(),
-  }), [ready, syncedFor, state, session, update, updateTools, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll]);
+  }), [ready, syncedFor, state, session, update, updateTools, setStep, patchProgress, saveJournal, completeLesson, saveMoment, signOut, resetAll, deleteAccount]);
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }

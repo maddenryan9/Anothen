@@ -59,12 +59,12 @@ export function Glass({ children, style, accent }: { children: ReactNode; style?
   return <View style={[s.glass, accent ? { borderColor: accent } : null, style]}>{children}</View>;
 }
 
-type BtnKind = 'primary' | 'ghost' | 'gold' | 'magenta';
+type BtnKind = 'primary' | 'ghost' | 'gold' | 'magenta' | 'danger';
 export function Button({ title, onPress, kind = 'primary', disabled, loading, style, small }: {
   title: string; onPress?: () => void; kind?: BtnKind; disabled?: boolean; loading?: boolean; style?: StyleProp<ViewStyle>; small?: boolean;
 }) {
   const grad: Record<BtnKind, [string, string]> = {
-    primary: ['#f2ff3d', '#5cf77a'], gold: ['#ffe7a8', '#ffc44d'], magenta: ['#ff6be6', '#ff2bd6'], ghost: ['transparent', 'transparent'],
+    primary: ['#f2ff3d', '#5cf77a'], gold: ['#ffe7a8', '#ffc44d'], magenta: ['#ff6be6', '#ff2bd6'], danger: ['#ff9aa8', '#ff6b81'], ghost: ['transparent', 'transparent'],
   };
   const ghost = kind === 'ghost';
   return (

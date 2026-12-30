@@ -64,6 +64,14 @@ Lesson videos are vertical 9:16. Until a video is uploaded, each lesson shows a 
 2. Paste it next to the lesson in `src/content/videos.ts`.
 3. Set `EXPO_PUBLIC_CF_STREAM_CUSTOMER_CODE` in `.env` (the `xxxx` in `customer-xxxx.cloudflarestream.com`).
 
+## Deleting an account, privacy and support
+
+Me → Account → Delete account opens `/delete-account` (also usable on the web), which calls the
+`delete_my_account()` database function and then clears the device. New tables that hold personal
+data must reference `auth.users` with `on delete cascade` so they are covered. The privacy policy and
+support pages live on anothen.app (`landing/` on `main`); their links are in `src/lib/links.ts`. Update
+the privacy policy whenever the app starts storing or sharing something new.
+
 ## Editing lesson content
 
 All lesson text lives in `src/content/lessons.json`, generated from the Anothen lesson guide.
