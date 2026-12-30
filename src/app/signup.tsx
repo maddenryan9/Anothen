@@ -67,6 +67,11 @@ export default function Signup() {
         {err ? <Text style={{ color: C.danger, fontFamily: F.bodySemi }}>{err}</Text> : null}
         {info ? <Text style={{ color: C.mint, fontFamily: F.bodySemi }}>{info}</Text> : null}
         <Button title={mode === 'signup' ? 'Continue' : 'Sign in'} onPress={submit} loading={busy} />
+        {supabase && mode === 'signin' ? (
+          <Text accessibilityRole="link" onPress={() => router.push({ pathname: '/forgot-password', params: { email: email.trim() } })} style={{ color: C.cyan, fontFamily: F.bodySemi, fontSize: 14, textAlign: 'center', paddingVertical: 8 }}>
+            Forgot password?
+          </Text>
+        ) : null}
         {supabase && mode === 'signup' ? (
           <Text style={{ fontFamily: F.body, fontSize: 13, lineHeight: 19, color: C.mute, textAlign: 'center' }}>
             Your journal is private to you. See our{' '}
