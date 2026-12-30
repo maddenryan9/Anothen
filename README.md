@@ -72,6 +72,12 @@ data must reference `auth.users` with `on delete cascade` so they are covered. T
 support pages live on anothen.app (`landing/` on `main`); their links are in `src/lib/links.ts`. Update
 the privacy policy whenever the app starts storing or sharing something new.
 
+## Forgot password
+
+Sign in → Forgot password emails a code (`/forgot-password`). It needs custom SMTP in Supabase
+(Authentication → Emails), because Supabase's built-in email only reaches project members, and the
+"Reset password" template must be `supabase/templates/recovery.html`, which shows the code.
+
 ## Editing lesson content
 
 All lesson text lives in `src/content/lessons.json`, generated from the Anothen lesson guide.
