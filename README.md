@@ -56,6 +56,21 @@ code and then sees the person's progress, never their journal or moment answers.
 on Today when someone needs a nudge (3+ days away), seems stuck (10+ days on one lesson) or just
 finished a lesson, with one-tap encouragements. A mentor can walk with several people.
 
+## Church groups
+
+A pastor gets one link and QR code for their church (`/church/CODE`). Whoever opens it can choose to join,
+and the pastor's page (Me → Your church group) lists members' names and how many have joined. It never shows
+lessons, progress or email addresses: the app has no direct access to the two tables, only to the functions in
+`supabase/migrations/20270101190000_church_groups.sql`.
+
+Groups are set up by hand in the Supabase SQL editor, once the pastor has an Anothen account:
+
+```sql
+select start_church_group('pastor@example.com', 'Church name');
+```
+
+Running it again with a new name renames the group and keeps the same link.
+
 ## Lesson videos (Cloudflare Stream)
 
 Lesson videos are vertical 9:16. Until a video is uploaded, each lesson shows a placeholder card.
