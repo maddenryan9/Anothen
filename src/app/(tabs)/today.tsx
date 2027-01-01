@@ -14,6 +14,7 @@ import { STAGE_BY_ID, STEPS } from '@/content';
 import { ABOUT } from '@/content/about';
 import { minutesLeft } from '@/content/lesson-time';
 import { takePendingInvite } from '@/lib/circle';
+import { pendingChurch } from '@/lib/church';
 import { currentLesson, isDone, lightLevel, nextStep, stepsDone, useStore } from '@/lib/store';
 import { C, F, STAGE_LOOK, TAGLINE } from '@/lib/theme';
 
@@ -23,7 +24,7 @@ function greet() {
 }
 
 export default function Today() {
-  const { state, progressOf } = useStore();
+  const { state, session, progressOf } = useStore();
   const l = currentLesson(state);
   const stage = STAGE_BY_ID[l.stage];
   const look = STAGE_LOOK[l.stage];
@@ -38,6 +39,11 @@ export default function Today() {
   useEffect(() => {
     takePendingInvite().then((code) => { if (code) router.push({ pathname: '/join/[code]', params: { code } }); });
   }, []);
+  // So does a church link, until there's an account to join with.
+  const signedIn = !!session;
+  useEffect(() => {
+    if (signedIn) pendingChurch().then((p) => { if (p) router.push({ pathname: '/church/[code]', params: { code: p.code } }); });
+  }, [signedIn]);
 
   return (
     <Screen glow={look.glow} glow2={`rgba(${look.rgb},0.06)`} light={lightLevel(state)}>

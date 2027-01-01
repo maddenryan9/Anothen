@@ -14,6 +14,7 @@ const GONE = [
   'Your journal and My Story',
   'Your prayer list and everything else saved on this device',
   'Your connections and the cheers you’ve sent and received',
+  'Your place in your church’s group',
 ];
 
 const back = () => (router.canGoBack() ? router.back() : router.replace('/me'));

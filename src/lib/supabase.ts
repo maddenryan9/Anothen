@@ -9,10 +9,13 @@ const envUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const url = envUrl === 'off' ? undefined : envUrl || 'https://xzrelpyikjtmmrbpcagg.supabase.co';
 const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_dpZkA-GFpBaQe5qHAg08Rw_5lc2nJWa';
 
+/** The public web app. Use this for links that get printed or posted, so a preview address never ends up on them. */
+export const PUBLIC_URL = process.env.EXPO_PUBLIC_APP_URL ?? 'https://anothen-app.vercel.app';
+
 /** Where the web app lives: email links and invite links open here. */
 export function appUrl() {
   if (Platform.OS === 'web' && typeof window !== 'undefined') return window.location.origin;
-  return process.env.EXPO_PUBLIC_APP_URL ?? 'https://anothen-app.vercel.app';
+  return PUBLIC_URL;
 }
 
 const isServer = Platform.OS === 'web' && typeof window === 'undefined';

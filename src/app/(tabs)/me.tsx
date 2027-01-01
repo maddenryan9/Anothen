@@ -6,6 +6,7 @@ import { BadgeTile } from '@/components/badge';
 import { Button, Eyebrow, Glass, H1, P, Screen } from '@/components/ui';
 import { LESSONS, LESSON_BY_ID, STAGE_BY_ID, STEPS } from '@/content';
 import { FriendAvatar } from '@/components/circle';
+import { useChurch } from '@/lib/church';
 import { MAX_CIRCLE, useCircle } from '@/lib/circle';
 import { BADGES, earnedBadges } from '@/lib/badges';
 import { PRIVACY_URL, SUPPORT_URL, openPage } from '@/lib/links';
@@ -21,6 +22,7 @@ function confirm(msg: string, ok: () => void) {
 export default function Me() {
   const { state, session, signOut, resetAll, patchProgress } = useStore();
   const circle = useCircle();
+  const { church } = useChurch();
   const cur = currentLesson(state);
   const look = STAGE_LOOK[cur.stage];
   const earned = earnedBadges(state);
@@ -65,6 +67,19 @@ export default function Me() {
           <Text style={{ color: C.magenta, fontFamily: F.bodyBold }}>→</Text>
         </Glass>
       </Pressable>
+
+      {church ? (
+        <Pressable onPress={() => router.push('/church')} style={{ marginTop: 12 }}>
+          <Glass style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Eyebrow>{church.role === 'pastor' ? 'Your church group' : 'Your church'}</Eyebrow>
+              <Text style={{ fontFamily: F.display, color: C.ink, fontSize: 16 }}>{church.name}</Text>
+              {church.role === 'pastor' ? <Text style={{ fontFamily: F.body, color: C.mute, fontSize: 13 }}>{church.count} joined</Text> : null}
+            </View>
+            <Text style={{ color: C.cyan, fontFamily: F.bodyBold }}>→</Text>
+          </Glass>
+        </Pressable>
+      ) : cloudEnabled ? <View style={{ alignItems: 'center' }}><TextLink title="Have a church code?" onPress={() => router.push('/church')} /></View> : null}
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 26 }}>
         <Eyebrow>Badges</Eyebrow>
